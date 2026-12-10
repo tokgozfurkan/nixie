@@ -1,12 +1,15 @@
 # MSF radio-controlled Nixie clock
 
 A four-tube IN-12 Nixie clock that sets itself from the UK MSF 60 kHz time signal,
-with a DS3231 RTC keeping time between syncs. The design is split across two boards:
+with a DS3231 RTC keeping time between syncs. The v1 design is split across two boards,
+and a single combined board is in progress:
 
 - **Power board:** USB-C 5 V in, 160 V flyback supply (LT3757), four IN-12 tubes
   driven by K155ID1 BCD decoders.
 - **Signal board:** ATmega328P, DS3231 RTC and a Canaduino MSF receiver. It drives
   the power board over a 16-pin header.
+- **Combined board (work in progress):** power and signal stages on one PCB, with the
+  schematic split into Power, Time and Process sheets.
 
 ## Repository layout
 
@@ -19,6 +22,7 @@ hardware/
     v1/                As-ordered v1 fab data: Gerbers, BOM, schematic PDF
   signal/              Signal board: KiCad 10 project
     v1/                As-ordered v1 fab data: Gerbers, BOM, schematic PDF
+  combined/            Combined board (work in progress): KiCad 10 project
   easyeda/             Original EasyEDA Pro exports the KiCad projects were imported from
 docs/
   FLASHING.md          How to flash the ATmega328P over ISP
@@ -32,6 +36,8 @@ docs/
   signal 2024-06). Each board's `v1/` folder holds exactly what was sent to the fab.
 - Both boards have since been imported into KiCad 10 (`hardware/power`, `hardware/signal`)
   for further development. Run *Update PCB from Schematic* once after import (see below).
+- The combined board (`hardware/combined`) is work in progress: parts are placed but not
+  yet routed, and some parts (e.g. the B1 coin-cell holder) are not on the PCB yet.
 - Known issues and planned changes for the combined board are listed in
   [docs/firmware-and-design-review.md](docs/firmware-and-design-review.md).
 
@@ -46,5 +52,9 @@ The KiCad projects were imported from EasyEDA Pro with two corrections:
   to their schematic symbols by reference designator. Mounting holes, the HV warning
   label and loose copper pads are marked *board only*.
 
-Each project keeps its own symbol and footprint library (`nixie_power`, `nixie_signal`),
+EasyEDA drawing frames came across as schematic symbols; they are marked *not on board*
+and *not in BOM*.
+
+Each project keeps its own symbol and footprint library (`nixie_power`, `nixie_signal`,
+`nixie_combined`),
 so the projects open without any global library setup.

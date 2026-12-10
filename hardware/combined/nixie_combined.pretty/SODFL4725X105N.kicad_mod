@@ -1,0 +1,228 @@
+(footprint "SODFL4725X105N"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "7521c241-6eba-4c6c-8d03-8b68256c3d9e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "171b6b32-d13d-4a03-98d4-dab5ed2031ca")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "721c1ea0-8709-45fb-9d7c-82c4b7589370")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5e9e6be5-34f9-4c2f-9925-17251ca3658a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.85 -1.091)
+		(end -1.85 -1.27)
+		(stroke
+			(width 0.254)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "19c111c5-36fe-45cc-b86b-6afaa64be1bb")
+	)
+	(fp_line
+		(start -1.85 1.25)
+		(end -1.85 1.091)
+		(stroke
+			(width 0.254)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "bfcb1c56-83ed-4375-80e2-39b0a0e92d2c")
+	)
+	(fp_line
+		(start -1.85 1.25)
+		(end 1.85 1.25)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "e971ba8b-2ecb-4b1f-a60e-09c81b120dd0")
+	)
+	(fp_line
+		(start -1.778 -1.27)
+		(end 1.85 -1.25)
+		(stroke
+			(width 0.2)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "b4db50ea-9e2d-41cb-9f37-7a0fdee426ed")
+	)
+	(fp_line
+		(start -1.2545 -1.267)
+		(end -1.2545 1.25)
+		(stroke
+			(width 0.254)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "07c6fdc3-e035-4272-b292-0fdaf6a40d00")
+	)
+	(fp_line
+		(start -2.785 -1.5)
+		(end 2.785 -1.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "f16c9612-9c55-485f-8f03-232765afee8a")
+	)
+	(fp_line
+		(start -2.785 1.5)
+		(end -2.785 -1.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "1dcbfb82-9b55-4c78-b767-543bf3cb64cf")
+	)
+	(fp_line
+		(start -1.85 -1.25)
+		(end 1.85 -1.25)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "cf40c96b-7985-4a8b-8711-801215deddaf")
+	)
+	(fp_line
+		(start -1.85 -0.69)
+		(end -1.29 -1.25)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "5987a5f6-6cbd-4b25-ab1f-e7011341ba07")
+	)
+	(fp_line
+		(start -1.85 1.25)
+		(end -1.85 -1.25)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "a04597de-d333-4251-9022-f477c0bce126")
+	)
+	(fp_line
+		(start 1.85 -1.25)
+		(end 1.85 1.25)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "8da437e3-713a-4157-be76-20ac676e3541")
+	)
+	(fp_line
+		(start 1.85 1.25)
+		(end -1.85 1.25)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "8d9264df-4691-4acc-9b20-e4dbd013879d")
+	)
+	(fp_line
+		(start 2.785 -1.5)
+		(end 2.785 1.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "72473edb-aa32-49ff-8e7c-a0f9b65612ed")
+	)
+	(fp_line
+		(start 2.785 1.5)
+		(end -2.785 1.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Dwgs.User")
+		(uuid "9be4c6e4-3a7f-486b-b31a-f43046c53ee2")
+	)
+	(fp_rect
+		(start -2.885 -1.11)
+		(end 2.885 1.11)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "14cbe612-002b-418e-b872-82c916df8c03")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "5e8f5588-5188-4418-aa33-18be40ebb2f2")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -2.075 0 90)
+		(size 1.72 1.12)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "b952a039-6223-4092-a4c3-67edf5709257")
+	)
+	(pad "2" smd rect
+		(at 2.075 0 90)
+		(size 1.72 1.12)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "f84592c9-97c7-4e6f-9bd6-d3d5032336d8")
+	)
+	(embedded_fonts no)
+)
