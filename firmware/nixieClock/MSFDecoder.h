@@ -3,7 +3,7 @@
 // Pulse-classification core based on MSFTime by Jarkman (01/2011),
 // http://www.jarkman.co.uk/catalog/robots/msftime.htm — all kudos to Jarkman.
 //
-// Reworked for the nixie signal board (ATmega328PB):
+// Reworked for the nixie signal board (ATmega328P):
 //   * uses a pin-change interrupt instead of INT0/INT1, so the receiver can
 //     sit on PC3/A3 as routed on the PCB (set MSF_PCINT_VECTOR to the PCINT
 //     group of the pin you use)

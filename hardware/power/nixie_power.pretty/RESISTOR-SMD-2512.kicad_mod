@@ -1,0 +1,128 @@
+(footprint "RESISTOR-SMD-2512"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "7c8862d8-9392-4b69-93a2-95ed6c9e9779")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "6059ef5e-c206-45c1-82fa-13fc70eb03cc")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "820c289e-4695-4ee4-8cd7-c44ce8d2b074")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1e4fa8e9-94f2-4f48-b152-b5adf8ce2488")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.7845 -2.032)
+		(end 2.8035 -2.032)
+		(stroke
+			(width 0.254)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "924384e6-3726-4e7e-b3c4-7698fa3a61e9")
+	)
+	(fp_line
+		(start -2.7845 2.032)
+		(end -2.7845 -2.032)
+		(stroke
+			(width 0.254)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "56bcb1ce-cbaa-48ee-84ee-4ed8c9d49618")
+	)
+	(fp_line
+		(start 2.8035 -2.032)
+		(end 2.8035 2.032)
+		(stroke
+			(width 0.254)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "e47dcc01-b69d-4961-8ada-eb7843e4201f")
+	)
+	(fp_line
+		(start 2.8035 2.032)
+		(end -2.7845 2.032)
+		(stroke
+			(width 0.254)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "5a6284d9-b011-4471-8373-ff14bdc38841")
+	)
+	(fp_rect
+		(start -3.784 -2)
+		(end 3.784 2)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "413f85c2-9afb-4b73-94da-be8f0f4148bb")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "e44e67c2-ffe6-4269-bd17-bb63fe4fb5f6")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -2.734 0)
+		(size 1.6 3.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "dd55b0c3-5d2b-461a-9a23-8bab9503c99b")
+	)
+	(pad "2" smd rect
+		(at 2.734 0)
+		(size 1.6 3.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "94411607-3a6a-4d68-b139-f6cc60a50ac5")
+	)
+	(embedded_fonts no)
+)

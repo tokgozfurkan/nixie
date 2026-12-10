@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "nixie_power") (type "KiCad") (uri "${KIPRJMOD}/nixie_power.pretty") (options "") (descr "Imported from EasyEDA Pro"))
+)

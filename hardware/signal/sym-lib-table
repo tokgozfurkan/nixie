@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "nixie_signal") (type "KiCad") (uri "${KIPRJMOD}/nixie_signal.kicad_sym") (options "") (descr "Imported from EasyEDA Pro"))
+)

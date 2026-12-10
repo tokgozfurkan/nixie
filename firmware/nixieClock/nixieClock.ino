@@ -3,9 +3,9 @@
   =================================================
 
   Hardware (this repo):
-    * Signal board: ATmega328PB @ 16 MHz, DS3231 RTC on I2C (A4/A5),
+    * Signal board: ATmega328P @ 16 MHz, DS3231 RTC on I2C (A4/A5),
       Canaduino v3 MSF receiver with its inverted /OUT wired to the MCU
-      (assumed A3/PC3 — see MSF_PIN), 16-pin header carrying 4x4 BCD
+      on A2/PC2 (TQFP pin 25), 16-pin header carrying 4x4 BCD
       lines to the power board.
     * Power board: LT3757 flyback boost to 160 V, 4x IN-12A tubes, each
       behind a K155ID1 BCD decoder. Any BCD input > 9 blanks that tube,
@@ -31,10 +31,14 @@
       65 min if the time is not set.
     * A 4 s watchdog recovers from any hang; I2C has a bus timeout.
 
-  Flashing (IMPORTANT — the chip is an ATmega328PB, not a plain 328P):
+  Flashing (see docs/FLASHING.md for the full procedure):
+    * The fitted chip is a plain ATmega328P (signature 1E 95 0F), NOT the
+      328PB the BOM lists — verified 2026-08-29 against avrdude.
     * Install MiniCore in the Arduino IDE boards manager:
       https://mcudude.github.io/MiniCore/package_MCUdude_MiniCore_index.json
-    * Board: ATmega328 / Variant: 328PB / Clock: external 16 MHz.
+    * Board: ATmega328 / Variant: 328P / Clock: external 16 MHz.
+    * The board has no ISP or UART header: program it with an Arduino Nano
+      running ArduinoISP, via Sketch -> Upload Using Programmer.
     * Libraries: Wire (built in) and "DS3231" by Andrew Wickert
       (NorthernWidget) — the same one the earlier sketches used.
 
@@ -45,8 +49,7 @@
     3. Send 'm': raw MSF pulse monitor. With reception you should see one
        off-pulse per second near 100/200/300 ms (500 ms once a minute).
        If the widths look inverted (~700-900 ms), flip
-       MSF_PULSE_ACTIVE_HIGH. If nothing arrives, try MSF_PIN A2 — the
-       schematic is ambiguous between PC2 and PC3.
+       MSF_PULSE_ACTIVE_HIGH.
     4. Give it 2-5 min of good reception: you should see "MSF frame ok"
        and then "RTC set from MSF".
     5. If your final TUBE_PINS mapping uses pins 0/1 (the UART pins), set
@@ -62,10 +65,12 @@
 // ============================ CONFIGURATION ============================
 
 #define ENABLE_SERIAL   1       // set 0 for the final flash if TUBE_PINS uses pins 0/1
-#define ENABLE_WATCHDOG 1       // needs a modern bootloader (MiniCore is fine)
+#define ENABLE_WATCHDOG 0       // needs a modern bootloader (MiniCore is fine)
+                                // 0 while bench-testing; set back to 1 for the final flash
 #define SERIAL_BAUD     115200
 
-#define MSF_PIN               A3    // PC3 per schematic; try A2 if silent
+#define MSF_PIN               A2    // PC2 / TQFP pin 25 — verified on hardware
+                                    // 2026-08-29 (an LED sits on PC3/pin 26)
 #define MSF_PULSE_ACTIVE_HIGH true  // /OUT: HIGH while the carrier is off
 // If you move MSF_PIN off the A0-A5 port, also change MSF_PCINT_VECTOR
 // in MSFDecoder.h (PCINT0_vect for D8-D13, PCINT2_vect for D0-D7).
@@ -538,6 +543,9 @@ void setup()
 #if defined(WIRE_HAS_TIMEOUT)
   Wire.setWireTimeout(25000, true); // never let a stuck bus hang the loop
 #endif
+  rtc.setClockMode(false); // force 24 h: a DS3231 left in 12 h mode by an
+                           // earlier sketch would otherwise display 1-12
+                           // hours until the first radio sync
 
   msf.begin(MSF_PIN, MSF_PULSE_ACTIVE_HIGH);
 

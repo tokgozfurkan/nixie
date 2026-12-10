@@ -1,0 +1,13 @@
+# Claude Code / Konnect EDA local files
+.claude/
+.mcp.json
+
+# KiCad: local history, backups, caches and per-user UI state
+.history/
+*-backups/
+fp-info-cache
+*.kicad_prl
+_autosave-*
+*.lck
+~*.lck
+*.bak
