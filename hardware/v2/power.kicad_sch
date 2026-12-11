@@ -4796,7 +4796,7 @@
 				)
 			)
 		)
-		(property "Source" "JLCPCB (extended)"
+		(property "Source" "Hand-solder (buy from LCSC)"
 			(at 38.1 101.6 0)
 			(hide yes)
 			(effects

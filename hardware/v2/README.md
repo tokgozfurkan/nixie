@@ -64,11 +64,10 @@ the tube.
 Plan: order **5 PCBs from JLCPCB with 2 assembled** (economic PCBA). `bom-v2.csv` is grouped by the
 **Source** field on every part:
 
-- **JLCPCB assembles:** all cheap passives as *basic* parts, 74HC595D, 32.768 kHz crystal, TVS, 1N4148W, LED;
-  MMBTA42 and ATmega328P (*preferred*, no fee); USB-C (the only *extended* part, ~$3 fee, kept on JLCPCB because
-  its 0.5 mm pins are hard to hand-solder). About $5.40 of parts per board for 2 boards.
-- **You hand-solder, bought from LCSC (same C-numbers, ship with the JLCPCB order):** CH340C (C84681),
-  PCF8563T (C22396389), 1.1 A polyfuse (C126818). About $1 per board.
+- **JLCPCB assembles (no extended-part fees):** all cheap passives as *basic* parts, 74HC595D, 32.768 kHz crystal,
+  TVS, 1N4148W, LED; MMBTA42 and ATmega328P (*preferred*, no fee). About $5.20 of parts per board for 2 boards.
+- **You hand-solder, bought from LCSC (same C-numbers, ship with the JLCPCB order):** USB-C TYPE-C-31-M-12
+  (C165948), CH340C (C84681), PCF8563T (C22396389), 1.1 A polyfuse (C126818). About $1.20 per board.
 - **You hand-solder from your v1 stock:** LT3757, DA2032, IRLR3110Z, RFN1LAM6S, 20 mΩ sense, 2× 220 nF/250 V,
   140 kΩ (RT, kept identical to v1), 16 MHz HC-49S crystal, 4-pin MSF header.
 - **Bought separately:** IN-12A ×4, Eaton KR-5R5V224-R supercap (0.22 F 5.5 V, 5 mm pitch; RS 180-4260,
