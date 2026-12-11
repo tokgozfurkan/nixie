@@ -3894,7 +3894,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f9999454-a4b5-498c-b952-551e42ae8146")
+		(uuid "c592feb7-538d-4a4b-94c2-ba302b76eae9")
 	)
 	(text "HV SUPPLY"
 		(exclude_from_sim no)
@@ -3905,159 +3905,159 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "765e8bda-3833-46d7-aaba-851e4dbe9a3d")
+		(uuid "7948ab09-6ba2-486a-aaa7-ebb739868e3a")
 	)
 	(junction
 		(at 228.6 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "f8b309e8-13e9-4166-888a-7604b801b6d0")
+		(uuid "3fffda70-9768-48ec-a4af-a7ff2e4ca133")
 	)
 	(junction
 		(at 119.38 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "0b9833a8-0164-4b45-803c-26089ef2d9d9")
+		(uuid "97dd05a1-a390-40ba-ae25-e14f4741e9c6")
 	)
 	(junction
 		(at 58.42 99.06)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "12d2b6f9-22b2-4a74-bb91-72f6c5c4ca18")
+		(uuid "78747f75-f17e-4709-8196-9fea97615930")
 	)
 	(junction
 		(at 220.98 152.4)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "cbe05f36-0024-494d-b1a4-c3969b20cdc4")
+		(uuid "3640ca37-f4dc-4aa6-b046-bda71f4bb010")
 	)
 	(junction
 		(at 154.94 152.4)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "df52bd16-f0a1-49d5-b1f1-42431d023c26")
+		(uuid "861a7225-44e2-4c1d-b1e5-289bdda4d574")
 	)
 	(junction
 		(at 292.1 114.3)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "9b70da6f-f677-4b93-9d89-20178ba225ae")
+		(uuid "c25b7da0-ed4f-4dda-a862-d70327549457")
 	)
 	(junction
 		(at 281.94 114.3)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "b482acb4-f4ca-4051-9aed-e9c94e2f897c")
+		(uuid "d21a3adc-c3e7-4ff5-8374-bba7f57913af")
 	)
 	(junction
 		(at 127.0 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "d80d3f40-d420-4c25-b97b-6ecd1ddc6781")
+		(uuid "1fa001c1-6bcd-44cb-82ac-ed9dbb8637c2")
 	)
 	(junction
 		(at 228.6 129.54)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "1b91199a-9d01-4b51-b1ec-15a702010745")
+		(uuid "9edf1309-5a8b-4827-8d1f-c93198fc47d1")
 	)
 	(junction
 		(at 58.42 104.14)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "5f3b5e41-66ae-4927-a69b-9babe20619f2")
+		(uuid "6981fe3a-8a9c-41ac-9c97-2d891cee7ad8")
 	)
 	(junction
 		(at 208.28 152.4)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "4bd03a19-5b24-42e4-ba41-aefc827bb57f")
+		(uuid "889fd62d-381c-4d16-9902-ea382d114256")
 	)
 	(junction
 		(at 170.18 172.72)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "9c893da9-d51c-493e-923b-59b2badfd282")
+		(uuid "9133751d-c722-4388-9398-5b8caa3fe70e")
 	)
 	(junction
 		(at 302.26 114.3)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "e11131a6-d364-47ae-bf0d-6627df5cc832")
+		(uuid "ebaa3a23-192e-494b-81df-41df3fb3d4de")
 	)
 	(junction
 		(at 228.6 106.68)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "1c3dfffd-2261-4eaf-bfb5-6db07a160a15")
+		(uuid "e196ae18-393a-4a9e-bd60-269cc3761075")
 	)
 	(junction
 		(at 170.18 142.24)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "cda84629-afde-4b75-bf20-3abacc1e401a")
+		(uuid "8285e297-0000-406f-8399-e289f3cc3945")
 	)
 	(junction
 		(at 53.34 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "d156f82a-7e31-4b6d-9ad0-90ef053e4f50")
+		(uuid "6ca7ba79-e276-41b4-9fae-4b350f63bf82")
 	)
 	(junction
 		(at 238.76 167.64)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "79976a7f-7963-47a3-8e98-f7582698e55b")
+		(uuid "6cf71663-357a-48cc-81ba-1115e050c611")
 	)
 	(junction
 		(at 71.12 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "b38532a7-4c43-4536-b8da-c89f4ae7942c")
+		(uuid "ccea7c7a-4e6a-4ee3-843e-e6f3c08089d1")
 	)
 	(junction
 		(at 228.6 127.0)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "43a8cd02-3826-4683-b92b-67b44a3a3778")
+		(uuid "82a29d54-ec24-482e-8ab7-e576ab19f9f9")
 	)
 	(junction
 		(at 228.6 111.76)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "5d665302-a112-4d07-b390-bfb1d7167cd1")
+		(uuid "a8f7dd4a-ae4e-48ac-bec3-1534849b8e31")
 	)
 	(junction
 		(at 228.6 109.22)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "05835f6f-1211-4289-9748-c485a73fc971")
+		(uuid "6ee73a8d-f43b-42c3-9712-939941e6606f")
 	)
 	(junction
 		(at 309.88 114.3)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "61812206-c4a4-4cd6-bd45-9f03cd786639")
+		(uuid "61982032-7abc-4c1e-8cba-6c20d801c16e")
 	)
 	(junction
 		(at 38.1 124.46)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "c8bdf8dd-d053-4de1-a71b-329f5170fc13")
+		(uuid "866ef6c2-9104-44ab-850c-2ef4ba91b5f3")
 	)
 	(junction
 		(at 101.6 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "74278f12-1f0f-4172-a24f-c110ba306928")
+		(uuid "991ce5ac-c010-4920-bc2d-dfaa1a191678")
 	)
 	(no_connect
 		(at 53.34 114.3)
-		(uuid "b91744c4-41a2-41bc-8925-c827d8954e5c")
+		(uuid "5802a1b6-58cb-4144-a12c-8e352ecb86cb")
 	)
 	(no_connect
 		(at 53.34 116.84)
-		(uuid "cba00d02-18fe-44b9-a8c4-0cc540b09515")
+		(uuid "129cde1a-b4fc-4906-a0cf-51fa1e90e46b")
 	)
 	(wire
 		(pts
@@ -4067,7 +4067,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2724e1a3-0160-4e08-82a5-2b442b006ca9")
+		(uuid "6acb2156-4472-47dd-9da3-08afd9f250a1")
 	)
 	(wire
 		(pts
@@ -4077,7 +4077,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0f99e36f-4fb2-4ec4-8f94-4ff3c2cedcb4")
+		(uuid "914531a0-8cab-4125-beae-4607511dc341")
 	)
 	(wire
 		(pts
@@ -4087,7 +4087,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "123bde88-4ef8-4ff0-a1d9-039bbacfd966")
+		(uuid "1aad6931-8b7e-4aa6-8ce7-69c94d0f8d0b")
 	)
 	(wire
 		(pts
@@ -4097,7 +4097,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "70d740e2-3151-481c-8195-8af94d94f2bf")
+		(uuid "4399e004-0879-4db4-98a3-1d6539c69dd2")
 	)
 	(wire
 		(pts
@@ -4107,7 +4107,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e4160512-101e-4263-866f-7f3ac79ec477")
+		(uuid "23445af9-4525-44a9-83c8-fab116308a98")
 	)
 	(wire
 		(pts
@@ -4117,7 +4117,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c3bfcb27-0862-4e5a-9cfc-eb0729b04be1")
+		(uuid "3b6bbcff-a28a-47b7-94b2-53d213713e4b")
 	)
 	(wire
 		(pts
@@ -4127,7 +4127,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4a061e4d-d3d6-425b-b267-61d99915ea01")
+		(uuid "8f4d6546-809e-4e46-9101-49fbc95ef3bc")
 	)
 	(wire
 		(pts
@@ -4137,7 +4137,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c6248dcf-9421-4bea-9046-b9f7c61066f3")
+		(uuid "f957d8c0-cccd-4601-b8ad-1e942c9e9f4f")
 	)
 	(wire
 		(pts
@@ -4147,7 +4147,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "20dc68d3-d448-42d8-93f4-f67a738158cf")
+		(uuid "f2ef904b-22a3-4476-8fc9-d25e2354119a")
 	)
 	(wire
 		(pts
@@ -4157,7 +4157,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0f46d841-f135-42b8-9549-d05ab92d2fd0")
+		(uuid "4dc0af96-39f7-4f49-87b4-96f0f7369e55")
 	)
 	(wire
 		(pts
@@ -4167,7 +4167,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cf18ed3a-e764-4de1-b180-f9d3d010607d")
+		(uuid "d538df4b-78bc-45b9-83ed-3642c5783504")
 	)
 	(wire
 		(pts
@@ -4177,7 +4177,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "30e40097-5b31-49fd-b35a-77f7e5b11d5e")
+		(uuid "9ccae08e-3e38-4d41-863b-950f188891b4")
 	)
 	(wire
 		(pts
@@ -4187,7 +4187,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "42fc9746-6615-446b-be95-8878b6f223e5")
+		(uuid "5b596d1f-b52b-4e0b-bd37-b25bfa04026e")
 	)
 	(wire
 		(pts
@@ -4197,7 +4197,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "92b96492-c1b8-423b-b03e-3e40b9a0b82c")
+		(uuid "d874ae99-890a-4f84-b991-d6c54a0854e8")
 	)
 	(wire
 		(pts
@@ -4207,7 +4207,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "19a52826-2724-4081-8983-8221a04bd1e7")
+		(uuid "6fbffce4-0616-4b62-8d0d-71149e1e6456")
 	)
 	(wire
 		(pts
@@ -4217,7 +4217,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "abc81b97-9d94-4ecb-843b-1f8d22c9683a")
+		(uuid "10ec9d86-b69c-4770-9a68-5f78661aa679")
 	)
 	(wire
 		(pts
@@ -4227,7 +4227,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bab60fcd-449d-452c-aa18-853a70401d23")
+		(uuid "21b98304-bf1d-44b1-ba30-a38f2b661a87")
 	)
 	(wire
 		(pts
@@ -4237,7 +4237,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4a139434-1478-4609-b963-ee4fc0da49d0")
+		(uuid "4deb1cb0-7387-4b5f-9849-695a05e50cb3")
 	)
 	(wire
 		(pts
@@ -4247,7 +4247,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6ef3dc70-d25d-49af-a32a-c5f14a258a8b")
+		(uuid "ae2c52b1-81fa-46ce-9bca-c5623bcfca22")
 	)
 	(wire
 		(pts
@@ -4257,7 +4257,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fa06bd6b-7d98-432b-ba62-f3a28c0c07a4")
+		(uuid "84e1c04c-34e6-4fea-bfc0-9156c1b2a537")
 	)
 	(wire
 		(pts
@@ -4267,7 +4267,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2085987a-42ed-470a-98ce-d41a3b8570ca")
+		(uuid "93cf59d3-0488-4dcf-a7b9-f3030b48e339")
 	)
 	(wire
 		(pts
@@ -4277,7 +4277,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "787be2e3-4257-48df-b82d-09bdf3ea2cf1")
+		(uuid "7929774d-7d65-4a2e-93c1-7fc542d9eab3")
 	)
 	(wire
 		(pts
@@ -4287,7 +4287,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3233b648-e61b-4314-9ff9-6e4e79a33d01")
+		(uuid "4441a678-f2a9-4dc9-a8cc-f278c97590de")
 	)
 	(wire
 		(pts
@@ -4297,7 +4297,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fa2724a5-0168-432d-b481-3859d7e4ef5e")
+		(uuid "20e9c130-3a7c-429b-8ce4-2d55bb7845ec")
 	)
 	(wire
 		(pts
@@ -4307,7 +4307,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d3a4036c-f8d0-4961-895d-f8e351595a76")
+		(uuid "253a610c-85ca-49ef-95a2-894fe12ea884")
 	)
 	(wire
 		(pts
@@ -4317,7 +4317,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "460e9366-9ffa-46fb-81cf-4025e0710640")
+		(uuid "44c8c96f-9bb8-48de-8545-6429bdbd0e7b")
 	)
 	(wire
 		(pts
@@ -4327,7 +4327,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "760d4b45-f655-403b-8d15-54778542fa6f")
+		(uuid "53770b6a-a53a-446a-ba9e-6f683d474d7b")
 	)
 	(wire
 		(pts
@@ -4337,7 +4337,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "47855b98-0624-41cd-93d0-c0f600a756a2")
+		(uuid "7dd1d4cf-bcf7-43f9-bc87-738577321877")
 	)
 	(wire
 		(pts
@@ -4347,7 +4347,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "417b9e7f-5769-464e-a97d-fdeaeaba1186")
+		(uuid "dc030a7c-4750-4602-9137-00a3a4eb6879")
 	)
 	(wire
 		(pts
@@ -4357,7 +4357,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f139d96e-caed-407b-b3dc-f92c13fc5626")
+		(uuid "0cea6d27-fa31-4fad-ae51-ce4e11b0aa26")
 	)
 	(wire
 		(pts
@@ -4367,7 +4367,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ee9a772c-fb51-428a-82ad-b2d7ae0dee9d")
+		(uuid "30c78b1d-5772-46bc-8898-29c04c69697e")
 	)
 	(wire
 		(pts
@@ -4377,7 +4377,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8f94b8b5-3cac-4c56-89bc-02f91e1a7931")
+		(uuid "4126a4f2-9784-4f56-ae6c-96dd5e8cd47a")
 	)
 	(wire
 		(pts
@@ -4387,7 +4387,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9b20d97d-396d-4321-9039-3b755f4da3fa")
+		(uuid "a6a862a6-f503-42a2-b5b3-2c494b5cb38e")
 	)
 	(wire
 		(pts
@@ -4397,7 +4397,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "184386dc-0aa0-4643-86c2-5c4343046d56")
+		(uuid "23e17ad7-14e1-4c54-a12f-7f974fe1200f")
 	)
 	(wire
 		(pts
@@ -4407,7 +4407,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d577fa7e-cc07-43b4-968d-a0fd3781d7ad")
+		(uuid "3ba91a7f-d8d2-4cec-9b9f-73fe126c8b0c")
 	)
 	(wire
 		(pts
@@ -4417,7 +4417,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "67699c94-c95f-4ac9-919f-38bdafcd2cd6")
+		(uuid "4e6b505f-c031-46f8-83ed-deeaf0baee44")
 	)
 	(wire
 		(pts
@@ -4427,7 +4427,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a2ec8a1d-bcb3-4aa3-8bee-abda8e57c0ca")
+		(uuid "5ac884ca-f8d3-44e2-bf64-159dfe16f218")
 	)
 	(wire
 		(pts
@@ -4437,7 +4437,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "10f653b0-b071-4110-833d-0dafcd5f5b1c")
+		(uuid "a6284f33-e708-4b66-be0d-b4268ead3cac")
 	)
 	(wire
 		(pts
@@ -4447,7 +4447,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7a82a319-37a9-4a93-9692-99258fb1ebe5")
+		(uuid "af56f4d0-9edf-46d2-b0bb-7007dba1eaad")
 	)
 	(wire
 		(pts
@@ -4457,7 +4457,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "423c0c3d-58e5-47a6-bbaa-0b7aadbc882a")
+		(uuid "ada5b118-4b64-42a1-8174-dccbc13a951a")
 	)
 	(wire
 		(pts
@@ -4467,7 +4467,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d8855061-495c-435d-bae9-972a9762a05f")
+		(uuid "53e5b7a4-09fd-4922-9591-86bb72ef634c")
 	)
 	(wire
 		(pts
@@ -4477,7 +4477,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "97e972ba-42b1-498d-9b04-77eca1cae45b")
+		(uuid "03de8933-2582-44fa-b2df-41ee7ecf2983")
 	)
 	(wire
 		(pts
@@ -4487,7 +4487,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d775fdc7-b32b-422a-9dc7-b7d3432eed19")
+		(uuid "1c984355-0b6e-4466-8816-9bdaae87a691")
 	)
 	(wire
 		(pts
@@ -4497,7 +4497,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "556429f5-f586-428d-adf0-f6cfbb0b8d17")
+		(uuid "7366645d-7f30-4edf-a45e-ead35e7bf681")
 	)
 	(wire
 		(pts
@@ -4507,7 +4507,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b41feb05-d085-491f-9e5e-d6de468a9c3f")
+		(uuid "9329411d-3941-473a-b441-c4c3c0f2c10b")
 	)
 	(wire
 		(pts
@@ -4517,7 +4517,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7c8c432e-e425-47aa-8679-ff212b35e93a")
+		(uuid "f0a18400-f885-4ef9-814c-65bc6dc0720c")
 	)
 	(wire
 		(pts
@@ -4527,7 +4527,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "84a4dfb7-9d43-4815-9f94-892a830948e1")
+		(uuid "e800f27c-1e4a-4fc9-a812-f765a0ca50cc")
 	)
 	(wire
 		(pts
@@ -4537,7 +4537,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3378c16e-88e7-4e78-8af3-752b4b108ce1")
+		(uuid "1bc41da0-ac4b-4308-896b-0d808102f1c8")
 	)
 	(wire
 		(pts
@@ -4547,7 +4547,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f28fcdf5-438f-4ae9-8e90-d1c0857b1156")
+		(uuid "5b85e1fa-3883-4513-b11c-e6a77b576e69")
 	)
 	(wire
 		(pts
@@ -4557,7 +4557,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c12b7d5f-0109-4ec9-98c9-dcdcb5c3134b")
+		(uuid "af85d459-df28-4e60-ae56-ad7191372d34")
 	)
 	(wire
 		(pts
@@ -4567,7 +4567,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "316cfb59-05a7-4f33-a809-3aa10432f986")
+		(uuid "6978f2a4-5968-4839-9cc2-415bfebcde00")
 	)
 	(wire
 		(pts
@@ -4577,7 +4577,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6ffafdff-92fe-411e-b707-d0405df8cdd3")
+		(uuid "721e5f4e-278c-41f0-947f-8c428d104693")
 	)
 	(wire
 		(pts
@@ -4587,7 +4587,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ac65d1e0-6b13-42b8-813e-0524185233d4")
+		(uuid "45b6a337-26d5-4e12-8ab3-917e9fed8635")
 	)
 	(wire
 		(pts
@@ -4597,7 +4597,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5acf7442-7ba6-4df2-a92c-e7cb7feb781e")
+		(uuid "7d5feb46-f640-42b1-845a-823f3219e525")
 	)
 	(wire
 		(pts
@@ -4607,7 +4607,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ab0fd904-25de-4fd9-9417-5812acf33e27")
+		(uuid "770e149b-a491-466f-a8e4-5981703f483c")
 	)
 	(wire
 		(pts
@@ -4617,7 +4617,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7f0c431b-9587-4ff8-b748-757f5042809d")
+		(uuid "fb33d782-8ab2-4545-b8f9-59ac3d449e58")
 	)
 	(wire
 		(pts
@@ -4627,7 +4627,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d0283ee0-b83a-4666-b121-9d746d2fdfee")
+		(uuid "72bf4305-8682-48ef-ad7d-0cf6c87f4afb")
 	)
 	(wire
 		(pts
@@ -4637,7 +4637,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f879e686-44bd-4175-9a75-fe5b920375ce")
+		(uuid "09e21cda-f0fb-4362-a01a-40f366b07774")
 	)
 	(wire
 		(pts
@@ -4647,7 +4647,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8a8a6c4b-ca75-4a89-a722-18c96200ee6f")
+		(uuid "e05c5362-f729-46d6-b6d9-3f9f070a0d49")
 	)
 	(wire
 		(pts
@@ -4657,7 +4657,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d7c16831-9904-499a-b4af-86ac23384d77")
+		(uuid "c04a4b2c-fb0b-4926-9ea7-f6fc925192aa")
 	)
 	(wire
 		(pts
@@ -4667,7 +4667,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7ba2f890-ec05-458f-a75d-aa7692831f13")
+		(uuid "9aeac560-a68f-4074-ba10-2beb6b290e06")
 	)
 	(global_label "USB_DM"
 		(shape bidirectional)
@@ -4679,7 +4679,7 @@
 				)
 				(justify left)
 			)
-		(uuid "4194a09f-023b-44bb-bd77-6be7684b0a09")
+		(uuid "2aa55fc7-15cf-492c-877e-8c2ea9fb8fcc")
 	)
 	(global_label "USB_DP"
 		(shape bidirectional)
@@ -4691,7 +4691,7 @@
 				)
 				(justify left)
 			)
-		(uuid "8ac55178-2a85-4422-a381-0b17a41999d6")
+		(uuid "c34f1e05-a731-47da-8cec-f8b0ee87b788")
 	)
 	(label "VBUS"
 		(at 63.5 86.36 0)
@@ -4702,7 +4702,7 @@
 				)
 				(justify left bottom)
 			)
-		(uuid "b3da51f6-04b9-4306-9461-e08342411f4e")
+		(uuid "9f2353b1-9343-4000-9e97-a648bc6fd281")
 	)
 	(label "HV_SHDN"
 		(at 165.1 152.4 0)
@@ -4713,7 +4713,7 @@
 				)
 				(justify left bottom)
 			)
-		(uuid "981103bb-2b3a-4ea0-968d-335c287fca9c")
+		(uuid "d2da1a03-172e-43bf-8f83-dd5343583ff8")
 	)
 	(global_label "HV_EN"
 		(shape bidirectional)
@@ -4725,7 +4725,7 @@
 				)
 				(justify right)
 			)
-		(uuid "15f292fe-e501-45a8-ab27-dccdb7e077e7")
+		(uuid "3272b774-5ac7-4815-b129-5382f93ae858")
 	)
 	(symbol
 		(lib_id "Connector:USB_C_Receptacle_USB2.0_16P")
@@ -4734,7 +4734,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4bc3ca77-4273-4646-bd1a-6f589c614f81")
+		(uuid "eb0dfcff-6a98-4647-916b-818cce6cc47a")
 		(property "Reference" "J1"
 			(at 38.1 79.375 0)
 			(effects
@@ -4796,7 +4796,7 @@
 				)
 			)
 		)
-		(property "Source" "JLCPCB"
+		(property "Source" "JLCPCB (extended)"
 			(at 38.1 101.6 0)
 			(hide yes)
 			(effects
@@ -4821,7 +4821,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "2a47910b-c489-41a0-903b-421661cec46d")
+		(uuid "a54d88c6-b6da-4171-825e-953f3755f41c")
 		(property "Reference" "#PWR001"
 			(at 38.1 130.81 0)
 			(hide yes)
@@ -4873,7 +4873,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "5b5eb210-2e04-4981-b1b5-3b778efe5b1b")
+		(uuid "35d83ec0-ae91-47ee-9ada-75949904fa90")
 		(property "Reference" "R1"
 			(at 93.98 97.79 0)
 			(effects
@@ -4962,7 +4962,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "bc9c184a-a0a0-405b-bb85-dd8e7b029423")
+		(uuid "1570851c-5bca-4f7c-b4de-de87999bf1f8")
 		(property "Reference" "#PWR002"
 			(at 91.44 109.22 0)
 			(hide yes)
@@ -5014,7 +5014,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2ea469bf-f5b0-461e-8b48-6cb58822b9e0")
+		(uuid "6a98fc1a-e3be-4234-b42e-abce730ece23")
 		(property "Reference" "R2"
 			(at 86.36 97.79 0)
 			(effects
@@ -5103,7 +5103,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "b3cc3ab6-5304-419f-8363-68b1da6042a7")
+		(uuid "1444b49a-a1e9-438f-a08c-c08977a82a05")
 		(property "Reference" "#PWR003"
 			(at 83.82 109.22 0)
 			(hide yes)
@@ -5155,7 +5155,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f85660bd-0257-4d1d-b0c2-228cf55541ba")
+		(uuid "1937e5dc-64cc-4b02-a3b9-92569862ffb1")
 		(property "Reference" "F1"
 			(at 85.09 83.185 90)
 			(effects
@@ -5217,7 +5217,7 @@
 				)
 			)
 		)
-		(property "Source" "JLCPCB"
+		(property "Source" "JLCPCB (extended)"
 			(at 85.09 86.36 0)
 			(hide yes)
 			(effects
@@ -5242,7 +5242,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "e4623ed6-d7a2-450f-b055-fdad7cc14d1d")
+		(uuid "80533e32-160b-4223-98ba-baf4a66f7de2")
 		(property "Reference" "#FLG001"
 			(at 71.12 84.455 0)
 			(hide yes)
@@ -5303,7 +5303,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b6a74376-3ef1-4f7d-8d57-c49c55f7198d")
+		(uuid "3628de52-d973-458a-b3ff-663e92f87871")
 		(property "Reference" "D1"
 			(at 109.22 88.9 90)
 			(effects
@@ -5390,7 +5390,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "2d959784-9800-478c-bad3-dc6cbdd7d961")
+		(uuid "b8fe8702-dbef-4380-96ac-3967093329ff")
 		(property "Reference" "#PWR004"
 			(at 101.6 100.33 0)
 			(hide yes)
@@ -5442,7 +5442,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2ccb4a7e-d404-4a0e-9376-f5366678f983")
+		(uuid "f4adeabc-15b1-4604-a24c-1f29cc0c2b81")
 		(property "Reference" "C4"
 			(at 121.92 88.9 0)
 			(effects
@@ -5488,7 +5488,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C93059"
+		(property "LCSC" "C13585"
 			(at 119.38 90.17 0)
 			(hide yes)
 			(effects
@@ -5497,7 +5497,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206X106M250NT"
+		(property "MPN" "CL31A106KBHNNNE"
 			(at 119.38 90.17 0)
 			(hide yes)
 			(effects
@@ -5506,7 +5506,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "JLCPCB"
 			(at 119.38 90.17 0)
 			(hide yes)
 			(effects
@@ -5531,7 +5531,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "fb840070-dec7-440f-9cc1-3879d3027ac1")
+		(uuid "a1172ebb-f00b-4a2f-81c9-9d7d62b4fb5e")
 		(property "Reference" "#PWR005"
 			(at 119.38 100.33 0)
 			(hide yes)
@@ -5583,7 +5583,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "ef1a1638-24a7-417d-af66-a9a4707ae4c9")
+		(uuid "eb28ac1d-75b9-482d-a14f-72791ac95138")
 		(property "Reference" "#FLG002"
 			(at 127.0 88.265 0)
 			(hide yes)
@@ -5644,7 +5644,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "837d1d63-48ac-4575-b2ab-e1d572ca582e")
+		(uuid "7747a62a-769f-4880-be05-a8e663d8ab82")
 		(property "Reference" "#PWR006"
 			(at 134.62 90.17 0)
 			(hide yes)
@@ -5696,7 +5696,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "75d3750a-2c6b-4876-a18d-c2da272d29b2")
+		(uuid "d4c99184-4fb7-40d6-8844-2e0265e10814")
 		(property "Reference" "#PWR007"
 			(at 147.32 100.33 0)
 			(hide yes)
@@ -5748,7 +5748,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "94ad009d-f76f-4080-90b9-8e3cc1e5e51d")
+		(uuid "07bb038b-120e-468a-93e7-64570fb8991b")
 		(property "Reference" "#FLG003"
 			(at 147.32 92.075 0)
 			(hide yes)
@@ -5809,7 +5809,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8fac7d28-0e73-4a18-a83e-ee0bef8a1b83")
+		(uuid "dfe82839-3009-4603-9312-faea8ab814d5")
 		(property "Reference" "U2"
 			(at 180.34 138.43 0)
 			(effects
@@ -5871,7 +5871,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock) (JLCPCB alt: LT3757IMSE#PBF)"
+		(property "Source" "Owned stock (hand-solder)"
 			(at 190.5 152.4 0)
 			(hide yes)
 			(effects
@@ -5896,7 +5896,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "e7ee19c0-3ab1-48d9-b5c0-db2e9fdbffcd")
+		(uuid "67a0fd6f-70ea-47f5-86ea-4e5a07542217")
 		(property "Reference" "#PWR008"
 			(at 170.18 140.97 0)
 			(hide yes)
@@ -5948,7 +5948,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a3ad9487-a532-49c3-a477-c3fd9c87e191")
+		(uuid "daac0700-5b2d-479f-b60e-de7f86b7a85c")
 		(property "Reference" "R4"
 			(at 148.59 149.225 90)
 			(effects
@@ -6035,7 +6035,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "704ad067-5f27-4c58-b06a-1b30716d514e")
+		(uuid "2b59423d-56e2-488d-bc4c-6055c1554eaf")
 		(property "Reference" "R3"
 			(at 157.48 154.94 0)
 			(effects
@@ -6124,7 +6124,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "c6793746-ab8c-48bd-a6dc-c538c3871ab8")
+		(uuid "0e202d78-14c0-4a0d-b9dd-d009465348db")
 		(property "Reference" "#PWR009"
 			(at 154.94 166.37 0)
 			(hide yes)
@@ -6176,7 +6176,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "aec67fe3-f0cb-4704-a466-3ac84370b270")
+		(uuid "4aade86b-5b9b-43a8-b2b1-634b06c21dda")
 		(property "Reference" "C5"
 			(at 147.32 181.61 0)
 			(effects
@@ -6222,7 +6222,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C464972"
+		(property "LCSC" "C24497"
 			(at 144.78 182.88 0)
 			(hide yes)
 			(effects
@@ -6231,7 +6231,7 @@
 				)
 			)
 		)
-		(property "MPN" "FN31X104K500PXG"
+		(property "MPN" "CL31B104KBCNNNC"
 			(at 144.78 182.88 0)
 			(hide yes)
 			(effects
@@ -6240,7 +6240,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "JLCPCB"
 			(at 144.78 182.88 0)
 			(hide yes)
 			(effects
@@ -6265,7 +6265,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "caed46e4-0752-4cc4-8ee7-aae74162b1ed")
+		(uuid "4a9d729d-3162-4892-b1e5-551210af2819")
 		(property "Reference" "#PWR010"
 			(at 144.78 193.04 0)
 			(hide yes)
@@ -6317,7 +6317,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "45d3effe-7ca0-497e-89b6-2647468b5751")
+		(uuid "8c92b67c-bcc2-4b33-a997-a66f8ab1c9d8")
 		(property "Reference" "R6"
 			(at 160.02 181.61 0)
 			(effects
@@ -6381,7 +6381,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "Owned stock (hand-solder)"
 			(at 157.48 182.88 0)
 			(hide yes)
 			(effects
@@ -6406,7 +6406,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "51d7f133-0f07-4e05-a4d0-4e3248c09b53")
+		(uuid "31c43362-6c15-4829-9971-b308dc35f8d4")
 		(property "Reference" "#PWR011"
 			(at 157.48 193.04 0)
 			(hide yes)
@@ -6458,7 +6458,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "15b2de3b-20a9-40dc-8781-131ea0ff5414")
+		(uuid "328c8020-c538-43a0-8764-ba681880e1be")
 		(property "Reference" "C7"
 			(at 182.88 175.26 0)
 			(effects
@@ -6477,7 +6477,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 181.3052 180.34 0)
 			(hide yes)
 			(effects
@@ -6504,7 +6504,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1884"
+		(property "LCSC" "C1790"
 			(at 180.34 176.53 0)
 			(hide yes)
 			(effects
@@ -6513,7 +6513,7 @@
 				)
 			)
 		)
-		(property "MPN" "1206CG101J500NT"
+		(property "MPN" "0805 100pF C0G"
 			(at 180.34 176.53 0)
 			(hide yes)
 			(effects
@@ -6522,7 +6522,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "JLCPCB"
 			(at 180.34 176.53 0)
 			(hide yes)
 			(effects
@@ -6547,7 +6547,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "7371e33b-38ba-444c-b51e-a7f37ee6c5d9")
+		(uuid "7581f090-a963-4ff0-997d-18def630e7c2")
 		(property "Reference" "#PWR012"
 			(at 180.34 186.69 0)
 			(hide yes)
@@ -6599,7 +6599,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "cfe3569a-47f0-4264-b60e-7d4d77d73593")
+		(uuid "f9a59b76-a2eb-4bed-a745-0f22c2995817")
 		(property "Reference" "R5"
 			(at 172.72 175.26 0)
 			(effects
@@ -6645,7 +6645,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C104602"
+		(property "LCSC" "C17902"
 			(at 170.18 176.53 0)
 			(hide yes)
 			(effects
@@ -6654,7 +6654,7 @@
 				)
 			)
 		)
-		(property "MPN" "RTT06103JTP"
+		(property "MPN" "1206W4F1002T5E"
 			(at 170.18 176.53 0)
 			(hide yes)
 			(effects
@@ -6663,7 +6663,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "JLCPCB"
 			(at 170.18 176.53 0)
 			(hide yes)
 			(effects
@@ -6688,7 +6688,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a127dfbd-aa3b-4252-8687-892cf39d4617")
+		(uuid "c3b6d1d7-8b7f-4d18-b170-8718bc851f9d")
 		(property "Reference" "C6"
 			(at 172.72 182.88 0)
 			(effects
@@ -6707,7 +6707,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 171.1452 187.96 0)
 			(hide yes)
 			(effects
@@ -6734,7 +6734,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C382228"
+		(property "LCSC" "C1729"
 			(at 170.18 184.15 0)
 			(hide yes)
 			(effects
@@ -6743,7 +6743,7 @@
 				)
 			)
 		)
-		(property "MPN" "FM31X223K631EEG"
+		(property "MPN" "0805 22nF X7R"
 			(at 170.18 184.15 0)
 			(hide yes)
 			(effects
@@ -6752,7 +6752,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "JLCPCB"
 			(at 170.18 184.15 0)
 			(hide yes)
 			(effects
@@ -6777,7 +6777,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "227e238e-c301-4431-84ce-51b216759e1b")
+		(uuid "030aef52-d458-4d4c-be9c-ccc45eaa3b61")
 		(property "Reference" "#PWR013"
 			(at 170.18 194.31 0)
 			(hide yes)
@@ -6829,7 +6829,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "ae3ee81c-b184-4921-925f-e906a71c2cad")
+		(uuid "ca6ea36a-520a-4923-aa22-f2768ffa7bbb")
 		(property "Reference" "#PWR014"
 			(at 195.58 181.61 0)
 			(hide yes)
@@ -6881,7 +6881,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "e53c4352-f46c-418b-a0cd-c3358da5f6de")
+		(uuid "f3eafe70-3d76-4506-ba88-e1b2381a2c51")
 		(property "Reference" "#PWR015"
 			(at 198.12 181.61 0)
 			(hide yes)
@@ -6933,7 +6933,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "12fabd6d-3cea-453f-a386-97fce6f212ec")
+		(uuid "cd260327-d973-4cf9-ac73-adeff18f7e7c")
 		(property "Reference" "Q1"
 			(at 224.79 140.97 0)
 			(effects
@@ -6997,7 +6997,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "Owned stock (hand-solder)"
 			(at 218.44 142.24 0)
 			(hide yes)
 			(effects
@@ -7022,7 +7022,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a5f20e58-942b-46ab-87ca-a225dfd1f1a9")
+		(uuid "824aa2f1-be76-4252-8787-c4b8b48174f1")
 		(property "Reference" "R11"
 			(at 213.36 149.225 90)
 			(effects
@@ -7066,7 +7066,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C881297"
+		(property "LCSC" "C17958"
 			(at 213.36 152.4 0)
 			(hide yes)
 			(effects
@@ -7075,7 +7075,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR1206J22R0P05Z"
+		(property "MPN" "1206 22R 1%"
 			(at 213.36 152.4 0)
 			(hide yes)
 			(effects
@@ -7084,7 +7084,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "JLCPCB"
 			(at 213.36 152.4 0)
 			(hide yes)
 			(effects
@@ -7109,7 +7109,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ae257fce-ca47-470f-adc3-5afb8017372b")
+		(uuid "fb8e8be1-b26b-46b0-a2e8-46f22fea5793")
 		(property "Reference" "C8"
 			(at 210.82 154.94 0)
 			(effects
@@ -7128,7 +7128,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 209.2452 160.02 0)
 			(hide yes)
 			(effects
@@ -7155,7 +7155,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C382228"
+		(property "LCSC" "C1729"
 			(at 208.28 156.21 0)
 			(hide yes)
 			(effects
@@ -7164,7 +7164,7 @@
 				)
 			)
 		)
-		(property "MPN" "FM31X223K631EEG"
+		(property "MPN" "0805 22nF X7R"
 			(at 208.28 156.21 0)
 			(hide yes)
 			(effects
@@ -7173,7 +7173,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "JLCPCB"
 			(at 208.28 156.21 0)
 			(hide yes)
 			(effects
@@ -7198,7 +7198,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "0e3a97c4-e9ef-4ae4-9621-4d0f2160ecf2")
+		(uuid "03c0d4ee-56d6-4e44-8b2c-4f963c765b6b")
 		(property "Reference" "#PWR016"
 			(at 208.28 166.37 0)
 			(hide yes)
@@ -7250,7 +7250,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1385be63-a979-47e1-a6e2-b8046111e249")
+		(uuid "43d87fed-9a91-44a7-83d2-8c44011cc142")
 		(property "Reference" "R10"
 			(at 223.52 154.94 0)
 			(effects
@@ -7314,7 +7314,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "Owned stock (hand-solder)"
 			(at 220.98 156.21 0)
 			(hide yes)
 			(effects
@@ -7339,7 +7339,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "5dc54760-85d9-4dfb-a801-5e3107664d9f")
+		(uuid "14bb7145-6bf1-47ce-8ebd-7f4db491489d")
 		(property "Reference" "#PWR017"
 			(at 220.98 166.37 0)
 			(hide yes)
@@ -7391,7 +7391,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2bbb7f54-4475-47cd-83e9-d45771c92b6b")
+		(uuid "2f96d8fb-426f-4413-b596-29619b2bc2b3")
 		(property "Reference" "R9"
 			(at 241.3 170.18 0)
 			(effects
@@ -7437,7 +7437,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C104602"
+		(property "LCSC" "C17902"
 			(at 238.76 171.45 0)
 			(hide yes)
 			(effects
@@ -7446,7 +7446,7 @@
 				)
 			)
 		)
-		(property "MPN" "RTT06103JTP"
+		(property "MPN" "1206W4F1002T5E"
 			(at 238.76 171.45 0)
 			(hide yes)
 			(effects
@@ -7455,7 +7455,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "JLCPCB"
 			(at 238.76 171.45 0)
 			(hide yes)
 			(effects
@@ -7480,7 +7480,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "45911146-6328-4280-b8d0-bb10c8298dfa")
+		(uuid "17c0fad0-16fb-4a55-ba7f-024a422330be")
 		(property "Reference" "R8"
 			(at 241.3 162.56 0)
 			(effects
@@ -7490,7 +7490,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "63.4k"
+		(property "Value" "120k"
 			(at 241.3 165.1 0)
 			(effects
 				(font
@@ -7499,7 +7499,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 236.982 163.83 0)
 			(hide yes)
 			(effects
@@ -7526,7 +7526,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5153981"
+		(property "LCSC" "C25808"
 			(at 238.76 163.83 0)
 			(hide yes)
 			(effects
@@ -7535,7 +7535,7 @@
 				)
 			)
 		)
-		(property "MPN" "FRC1206F6342TS"
+		(property "MPN" "0603 120k 1%"
 			(at 238.76 163.83 0)
 			(hide yes)
 			(effects
@@ -7544,7 +7544,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "JLCPCB"
 			(at 238.76 163.83 0)
 			(hide yes)
 			(effects
@@ -7569,7 +7569,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0f1e0abe-3896-4968-9e89-8e7f4c353dfd")
+		(uuid "20985a6d-b258-48c5-a9c6-ebbefabd386b")
 		(property "Reference" "R7"
 			(at 241.3 154.94 0)
 			(effects
@@ -7615,7 +7615,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C280037"
+		(property "LCSC" "C17927"
 			(at 238.76 156.21 0)
 			(hide yes)
 			(effects
@@ -7624,7 +7624,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR-06JL7----1M"
+		(property "MPN" "1206 1M 1%"
 			(at 238.76 156.21 0)
 			(hide yes)
 			(effects
@@ -7633,7 +7633,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "JLCPCB"
 			(at 238.76 156.21 0)
 			(hide yes)
 			(effects
@@ -7658,7 +7658,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "cfb2c5e4-5ab7-4706-95f1-f762a45abd8a")
+		(uuid "087f0a9e-3c31-45e0-813d-d1722b3f395d")
 		(property "Reference" "#PWR018"
 			(at 238.76 181.61 0)
 			(hide yes)
@@ -7710,7 +7710,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "c519c955-0910-4bc6-9be2-2305f9215537")
+		(uuid "cce8cebb-1eb9-415f-9237-adc6d06502fa")
 		(property "Reference" "#PWR019"
 			(at 238.76 151.13 0)
 			(hide yes)
@@ -7771,7 +7771,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1ba59030-148e-4d8c-8ec2-2333420f0047")
+		(uuid "b03f4064-23f5-4e96-888f-f464ffe06875")
 		(property "Reference" "T1"
 			(at 246.38 101.6 0)
 			(effects
@@ -7817,7 +7817,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C7938441"
 			(at 246.38 119.38 0)
 			(hide yes)
 			(effects
@@ -7835,7 +7835,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "Owned stock (hand-solder)"
 			(at 246.38 119.38 0)
 			(hide yes)
 			(effects
@@ -7860,7 +7860,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "242fc7ea-315a-4ff2-8516-30923060a706")
+		(uuid "54380b7c-63ac-4b66-87ab-05e0c3cc0c4e")
 		(property "Reference" "#PWR020"
 			(at 228.6 105.41 0)
 			(hide yes)
@@ -7912,7 +7912,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8e69cacc-4911-4032-948e-f06eb3b94408")
+		(uuid "3cde1975-640f-4529-9abb-af26dc8f3700")
 		(property "Reference" "C11"
 			(at 193.04 110.49 0)
 			(effects
@@ -7922,7 +7922,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47uF"
+		(property "Value" "22uF"
 			(at 193.04 113.03 0)
 			(effects
 				(font
@@ -7931,7 +7931,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 			(at 191.4652 115.57 0)
 			(hide yes)
 			(effects
@@ -7958,7 +7958,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2918513"
+		(property "LCSC" "C12891"
 			(at 190.5 111.76 0)
 			(hide yes)
 			(effects
@@ -7967,7 +7967,7 @@
 				)
 			)
 		)
-		(property "MPN" "CS3225X5R476K160NRL"
+		(property "MPN" "CL31A226KAHNNNE"
 			(at 190.5 111.76 0)
 			(hide yes)
 			(effects
@@ -7976,7 +7976,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "JLCPCB"
 			(at 190.5 111.76 0)
 			(hide yes)
 			(effects
@@ -8001,7 +8001,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "73f10de8-1254-49c0-85a5-dc7abdef2f33")
+		(uuid "369de8a9-a5a5-4bde-9c6c-503a4c42e88a")
 		(property "Reference" "#PWR021"
 			(at 190.5 111.76 0)
 			(hide yes)
@@ -8053,7 +8053,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "6adf5e92-cf0e-4951-bd5f-5b1fb0436f18")
+		(uuid "c6031398-53d3-43bf-bf83-50016f3a6cfa")
 		(property "Reference" "#PWR022"
 			(at 190.5 121.92 0)
 			(hide yes)
@@ -8105,7 +8105,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "fe5b3b36-8ea6-4c3f-969c-ebc3fd914546")
+		(uuid "b553fffd-0f1d-41f1-9511-ccb4147b028b")
 		(property "Reference" "C12"
 			(at 203.2 110.49 0)
 			(effects
@@ -8115,7 +8115,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47uF"
+		(property "Value" "22uF"
 			(at 203.2 113.03 0)
 			(effects
 				(font
@@ -8124,7 +8124,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 			(at 201.6252 115.57 0)
 			(hide yes)
 			(effects
@@ -8151,7 +8151,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2918513"
+		(property "LCSC" "C12891"
 			(at 200.66 111.76 0)
 			(hide yes)
 			(effects
@@ -8160,7 +8160,7 @@
 				)
 			)
 		)
-		(property "MPN" "CS3225X5R476K160NRL"
+		(property "MPN" "CL31A226KAHNNNE"
 			(at 200.66 111.76 0)
 			(hide yes)
 			(effects
@@ -8169,7 +8169,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "JLCPCB"
 			(at 200.66 111.76 0)
 			(hide yes)
 			(effects
@@ -8194,7 +8194,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "36b350ad-96a1-44b9-8180-ee60c5607dbe")
+		(uuid "1a140cf0-8f06-4fae-9c7b-3fa874165224")
 		(property "Reference" "#PWR023"
 			(at 200.66 111.76 0)
 			(hide yes)
@@ -8246,7 +8246,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "55c4a01f-17cc-4cf4-bcdc-dea1af90aee0")
+		(uuid "ac85b963-8d50-481e-88d1-750de8978b6b")
 		(property "Reference" "#PWR024"
 			(at 200.66 121.92 0)
 			(hide yes)
@@ -8298,7 +8298,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "9b26e688-aeed-438a-90b6-af28d2ebe970")
+		(uuid "2970d589-9c4f-4fe1-87e1-1683fe0566ca")
 		(property "Reference" "C13"
 			(at 213.36 110.49 0)
 			(effects
@@ -8308,7 +8308,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47uF"
+		(property "Value" "22uF"
 			(at 213.36 113.03 0)
 			(effects
 				(font
@@ -8317,7 +8317,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 			(at 211.7852 115.57 0)
 			(hide yes)
 			(effects
@@ -8344,7 +8344,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2918513"
+		(property "LCSC" "C12891"
 			(at 210.82 111.76 0)
 			(hide yes)
 			(effects
@@ -8353,7 +8353,7 @@
 				)
 			)
 		)
-		(property "MPN" "CS3225X5R476K160NRL"
+		(property "MPN" "CL31A226KAHNNNE"
 			(at 210.82 111.76 0)
 			(hide yes)
 			(effects
@@ -8362,7 +8362,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "JLCPCB"
 			(at 210.82 111.76 0)
 			(hide yes)
 			(effects
@@ -8387,7 +8387,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "352324ab-dac5-43f9-b84c-eb3a871cae3a")
+		(uuid "f4999e2f-656e-43d7-baba-7d3a98bcbd5f")
 		(property "Reference" "#PWR025"
 			(at 210.82 111.76 0)
 			(hide yes)
@@ -8439,7 +8439,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "3264b4be-f4d3-4c5a-aaf7-21fcaf907817")
+		(uuid "4fc45e24-38ef-41fc-8286-f67242251ffd")
 		(property "Reference" "#PWR026"
 			(at 210.82 121.92 0)
 			(hide yes)
@@ -8491,7 +8491,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "156f1856-6990-4c46-9f6a-2bd45d2c2200")
+		(uuid "ef7a58f9-155b-45bb-802a-2c8f26c94b2e")
 		(property "Reference" "C14"
 			(at 223.52 110.49 0)
 			(effects
@@ -8501,7 +8501,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47uF"
+		(property "Value" "22uF"
 			(at 223.52 113.03 0)
 			(effects
 				(font
@@ -8510,7 +8510,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric_Pad1.33x2.70mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
 			(at 221.9452 115.57 0)
 			(hide yes)
 			(effects
@@ -8537,7 +8537,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2918513"
+		(property "LCSC" "C12891"
 			(at 220.98 111.76 0)
 			(hide yes)
 			(effects
@@ -8546,7 +8546,7 @@
 				)
 			)
 		)
-		(property "MPN" "CS3225X5R476K160NRL"
+		(property "MPN" "CL31A226KAHNNNE"
 			(at 220.98 111.76 0)
 			(hide yes)
 			(effects
@@ -8555,7 +8555,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "JLCPCB"
 			(at 220.98 111.76 0)
 			(hide yes)
 			(effects
@@ -8580,7 +8580,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "53f0984b-5666-4fd3-a68b-8f8e0ecf2be1")
+		(uuid "739823fb-6420-4f29-b5ed-6f2be1229094")
 		(property "Reference" "#PWR027"
 			(at 220.98 111.76 0)
 			(hide yes)
@@ -8632,7 +8632,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "91e747ae-9891-4dbf-96c0-4893cde8b27e")
+		(uuid "d6e08aaf-62fc-4554-84ef-24a48d132c2e")
 		(property "Reference" "#PWR028"
 			(at 220.98 121.92 0)
 			(hide yes)
@@ -8684,7 +8684,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "dfd3b7cd-2b58-4ee0-b40c-e7aba31ce2af")
+		(uuid "8fcadc38-2728-47f2-a114-7d97ceb2a0bf")
 		(property "Reference" "D2"
 			(at 271.78 111.125 0)
 			(effects
@@ -8764,7 +8764,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "Owned stock (hand-solder)"
 			(at 271.78 114.3 0)
 			(hide yes)
 			(effects
@@ -8789,7 +8789,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "1013952a-895e-4128-bf9b-78b14efa2655")
+		(uuid "6bdf5346-6d1d-41ec-b6bf-3c7ec3e6bf05")
 		(property "Reference" "#PWR029"
 			(at 266.7 133.35 0)
 			(hide yes)
@@ -8841,7 +8841,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "5308ef99-8767-4a82-b150-ff131dce1522")
+		(uuid "09273876-b59a-447d-a8fd-0e55eb1d1197")
 		(property "Reference" "C9"
 			(at 284.48 116.84 0)
 			(effects
@@ -8905,7 +8905,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "Owned stock (hand-solder)"
 			(at 281.94 118.11 0)
 			(hide yes)
 			(effects
@@ -8930,7 +8930,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7c6a3e67-7f0c-4498-9d83-1cee4b475049")
+		(uuid "3f15ed42-ccc9-4570-ab18-2602c18b2352")
 		(property "Reference" "C10"
 			(at 294.64 116.84 0)
 			(effects
@@ -8994,7 +8994,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned (v1 stock)"
+		(property "Source" "Owned stock (hand-solder)"
 			(at 292.1 118.11 0)
 			(hide yes)
 			(effects
@@ -9019,7 +9019,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "8dee7a34-26d2-4147-bd15-14b32bb0fbbf")
+		(uuid "c1086fdb-3f6b-4b63-89ff-98b107258528")
 		(property "Reference" "#PWR030"
 			(at 281.94 128.27 0)
 			(hide yes)
@@ -9071,7 +9071,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "87a969c9-61da-491f-bf59-195cec531d64")
+		(uuid "2051bd66-bffc-4ab2-be51-7c2348479829")
 		(property "Reference" "#PWR031"
 			(at 292.1 128.27 0)
 			(hide yes)
@@ -9123,7 +9123,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "8578d380-fba7-4bd8-b555-11594de29d4f")
+		(uuid "1744b05b-d383-42dd-a67c-e0558f1f7e8c")
 		(property "Reference" "#PWR032"
 			(at 302.26 118.11 0)
 			(hide yes)
@@ -9184,7 +9184,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "d83b3ec5-7b92-42ad-9c60-0dddb676ca5e")
+		(uuid "0f61c16a-d866-45c6-92fb-1bf71bcfde53")
 		(property "Reference" "#FLG004"
 			(at 309.88 116.205 0)
 			(hide yes)
@@ -9245,7 +9245,7 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "d18a29b0-77b9-45f4-91e2-5113e71a16e3")
+		(uuid "bedf0373-f6e3-4155-a635-1ac4918415b0")
 		(property "Reference" "TP1"
 			(at 317.5 107.442 0)
 			(effects
