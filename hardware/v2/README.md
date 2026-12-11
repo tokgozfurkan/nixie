@@ -59,17 +59,22 @@ undefined at power-up, but the tubes stay dark because `HV_EN` is pulled low unt
 tube `N(b/10 + 1)`, digit `b % 10`. Exactly one bit per tube is set for a digit; all bits off blanks
 the tube.
 
-## Bill of materials
+## Bill of materials and ordering
 
-`bom-v2.csv` is grouped by the **Source** field on every part:
+Plan: order **5 PCBs from JLCPCB with 2 assembled** (economic PCBA). `bom-v2.csv` is grouped by the
+**Source** field on every part:
 
-- **JLCPCB assembles (143 parts, ~$6.10 per board for a 5-board order):** all cheap passives as JLCPCB *basic*
-  parts, 74HC595D, 32.768 kHz crystal, TVS, 1N4148W, LED; MMBTA42 and ATmega328P are *preferred* parts (no fee).
-  Only four *extended* parts carry the ~$3 per-order fee: USB-C, polyfuse, CH340C, PCF8563 (~$12 per order).
+- **JLCPCB assembles:** all cheap passives as *basic* parts, 74HC595D, 32.768 kHz crystal, TVS, 1N4148W, LED;
+  MMBTA42 and ATmega328P (*preferred*, no fee); USB-C (the only *extended* part, ~$3 fee, kept on JLCPCB because
+  its 0.5 mm pins are hard to hand-solder). About $5.40 of parts per board for 2 boards.
+- **You hand-solder, bought from LCSC (same C-numbers, ship with the JLCPCB order):** CH340C (C84681),
+  PCF8563T (C22396389), 1.1 A polyfuse (C126818). About $1 per board.
 - **You hand-solder from your v1 stock:** LT3757, DA2032, IRLR3110Z, RFN1LAM6S, 20 mΩ sense, 2× 220 nF/250 V,
   140 kΩ (RT, kept identical to v1), 16 MHz HC-49S crystal, 4-pin MSF header.
-- **Bought separately:** IN-12A ×4, 0.22 F 5.5 V coin supercap (JLCPCB stocks none), 2×3 ISP pin header.
+- **Bought separately:** IN-12A ×4, Eaton KR-5R5V224-R supercap (0.22 F 5.5 V, 5 mm pitch; RS 180-4260,
+  Farnell 2909048), 2×3 ISP pin header, Canaduino MSF receiver module.
 
+Only parts whose Source starts with "JLCPCB" go into the JLCPCB BOM/placement files.
 Every part has `LCSC`, `MPN` and `Source` fields in the schematic and on its footprint (hidden on the PCB).
 
 ## Not done yet / to decide
