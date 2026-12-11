@@ -1,6 +1,6 @@
 # Nixie clock v2: single board, cost-reduced
 
-Status: **schematic complete, footprints assigned, PCB not laid out yet.**
+Status: **schematic complete, PCB placed (115 × 87 mm, single-sided, 4× M3), not routed yet.**
 ERC: 0 errors / 0 warnings. Schematic ↔ PCB parity: 0 issues (162 footprints, 199 nets).
 
 v2 merges the v1 power and signal boards into one board. Compared with the work-in-progress
@@ -37,6 +37,67 @@ The flyback itself (LT3757, IRLR3110Z, DA2032, RFN1LAM6S, 20 mΩ sense, compensa
 2× 220 nF/250 V output) is the v1 circuit with the same values, except the output voltage (180.8 V) and the input
 capacitors (4× 22 µF 1206 basic instead of 4× 47 µF 1210). The LT3757 now has a
 cleanly drawn symbol in `nixie_v2.kicad_sym`, with the same pins and footprint.
+
+## Architectural decisions
+
+Goal: a clock that sets itself from MSF with no buttons, is cheap to have assembled, and recovers on its own.
+Each decision lists the options that were considered and why they were rejected.
+
+### System
+
+| Decision | Considered instead | Why |
+|---|---|---|
+| **Time source: MSF radio, no buttons.** The RTC keeps time; MSF only corrects it | ESP32-C3 + Wi-Fi NTP | MSF has no setup and no Wi-Fi credentials. NTP stays an option if reception is poor where the clock lives |
+| **Keep the v1 LT3757 + DA2032 flyback unchanged** (except the setpoint and input caps) | MC34063 / UC3843 boost with a plain inductor (≈ $6–10 cheaper) | 5 V → 180 V is the hardest part of the design and the v1 supply is proven. The parts are already owned. A cheaper boost should be prototyped on its own board first |
+| **Keep ATmega328P at 16 MHz** | ATmega32U4, RP2040, CH32V003 | The firmware (MSF decoder, sync logic) already runs on it. The alternatives mean porting or rewriting for a saving of about $2 |
+| **One board** | Keep the two v1 boards | Removes the 16-pin header and jumpers, gives one ground and one USB-C |
+
+### Subsystems
+
+| Decision | Considered instead | Why |
+|---|---|---|
+| **Display: 5× 74HC595 + 40× MMBTA42, static drive** | K155ID1 direct (16 pins); K155ID1 + 2× 595; HV5622; multiplexing | All parts are JLCPCB basic or preferred, nothing obsolete, nothing to hand-solder, 3 MCU pins. HV5622 costs more and availability varies. Multiplexing adds high-side HV switching, flicker and timing-critical firmware |
+| **No `~OE` PWM dimming** (`~OE` tied to GND) | PWM on `~OE`; 40 base pull-downs | With `~OE` high the 595 outputs float and so do the transistor bases (unpredictable glow). Blanking by shifting zeros plus night-off with `HV_EN` covers it |
+| **RTC: PCF8563 + crystal + 0.22 F supercap** | DS3231 chip; DS3231 module on a header; no RTC | Time is right straight after a power cut, with no coin cell to replace. Accuracy doesn't matter because MSF corrects it daily. Without an RTC the display blinks until the next MSF fix |
+| **Supercap charged through 1N4148W + 1 kΩ** | Schottky (B5819W) | A Schottky's reverse leakage would empty the supercap in about a day |
+| **HV switched by the MCU (`HV_EN` → `SHDN`, 100 kΩ pull-down)** | SW2 slide switch | HV stays off until the firmware has cleared the shift registers. Allows night-off, which also gives the receiver quiet conditions to sync |
+| **Fixed 180.8 V setpoint, single 1 MΩ + 120 kΩ / 10 kΩ chain** | Trimmer; 171.7 V; split top resistor | IN-12 needs up to ~170 V to strike, so 171.7 V had no margin. A fixed divider uses basic parts; retune by changing R8. A split top resistor (fail-safe against an open 1 MΩ) was offered and declined |
+| **Anode resistors 12 kΩ as 10 kΩ + 2 kΩ 1206** | Single 12 kΩ 0805 (basic); single 12 kΩ 1206 (extended) | The 0805 runs near its power limit. A 1206 12 kΩ costs a $3 extended fee |
+| **MSF receiver off-board on J3** with RC-filtered 5 V, series 1 kΩ and PDN | Receiver on the board (v1) | The ferrite antenna needs distance from the 100 kHz flyback. PDN lets the firmware power-cycle a hung receiver |
+| **CH340C + DTR auto-reset on the same USB-C, plus 2×3 ISP header** | ISP-only; native-USB MCU | Normal Arduino upload through the case. ISP burns Optiboot once and is there for recovery |
+| **USB-C: 16-pin, 5.1 kΩ CC pull-downs, 1.1 A polyfuse, SMBJ6.5CA** | v1 6-pin with CC open | v1 gets no power from C-to-C cables or USB-C chargers |
+| **MCU pins 3/6 tied to GND/VCC** | Leave unconnected (328PB pinout) | Required for a 328P; a 328PB still works |
+
+### Manufacturing
+
+| Decision | Considered instead | Why |
+|---|---|---|
+| **JLCPCB economic PCBA, 5 PCBs with 2 assembled; only basic or preferred parts placed by JLCPCB** | Let JLCPCB place everything | Each extended part type costs $3 per order. Moving to basic values took the fees from 17 types to 0 |
+| **Hand-solder the expensive or extended parts** (LT3757, DA2032, IRLR3110Z, RFN1LAM6S, sense resistor, 250 V caps from v1 stock; USB-C, CH340C, PCF8563, polyfuse from LCSC) | JLCPCB assembles them | Parts already owned; no extended fees |
+| **All parts on the top side** | Parts on both sides | Economic PCBA assembles one side only; standard PCBA for two sides costs more than the area saved. One-sided probing and rework |
+| **Hand-solder footprints** (`_HandSolder` pads) | Standard pads | Many parts are hand-fitted or reworked |
+
+### Layout (placement)
+
+| Decision | Why |
+|---|---|
+| **115 × 87 mm, tubes along the top at 20.3 mm pitch with a 25.4 mm gap between hours and minutes** | The tube row with its drivers sets the width. Pitch is the same as v1 |
+| **Each tube's 10 base resistors + MMBTA42 in a block directly under it**, in bit order | Short, parallel cathode traces |
+| **74HC595 chain in a row under the drivers**, 100 nF beside each | Short output fan-out to the base resistors |
+| **Flyback in the bottom-left corner; MSF connector J3 in the top-right corner** | Maximum distance between the noise source and the receiver lead |
+| **Q1 drain tab against T1's drain pins; sense resistor at Q1's source; U2 GATE/SENSE pins facing Q1** | Small switching loop; gate trace 6.5 mm |
+| **Input caps under T1**, between its +5V pins and the sense resistor's GND | The primary current loop closes beneath the transformer (v1 had the caps ~55 mm away) |
+| **Feedback divider's low end (R8/R9) at U2; the 1 MΩ high end runs to the HV output** | The high-impedance FBX node stays short; v1 had it 54 mm from the IC |
+| **USB-C on the bottom edge between the flyback and the CH340C** | +5V reaches the flyback input caps and the logic directly |
+
+Routing still to apply: an HV net class for `+170V` and the 40 cathode nets (the reviewer recommends
+≥ 1.5 mm clearance where space allows, at least 0.6 mm), a GND pour, and an HV warning on the silkscreen.
+
+## How v2 was generated
+
+The schematic sheets were generated by `tools/build_sch.py` and the PCB footprints by `tools/mkpcb.py`
+(see [tools/README.md](tools/README.md)). The placement was then done with Konnect. Both scripts overwrite
+files: rerunning `build_sch.py` replaces the schematic, and `mkpcb.py` replaces the whole PCB, placement included.
 
 ## MCU pin map (ATmega328P, for the firmware)
 
@@ -78,9 +139,12 @@ Every part has `LCSC`, `MPN` and `Source` fields in the schematic and on its foo
 
 ## Not done yet / to decide
 
-1. **PCB layout.** All footprints are in `nixie-v2.kicad_pcb` with nets, but not placed or routed.
-   Recommended: flyback in one corner with a 170 V net class (≥ 0.6 mm clearance), tubes in a row,
-   J3 at the opposite edge from T1.
+1. **PCB routing.** Placement is done: tubes in a row along the top, each with its 10 base resistors +
+   MMBTA42 below it, the 74HC595 chain under the drivers, the flyback in the bottom-left corner, USB-C
+   on the bottom edge, CH340C and MCU bottom-right, RTC and the MSF connector J3 in the top-right corner
+   (the corner furthest from T1). The flyback input caps sit under T1 so the primary current loop closes
+   beneath the transformer. All parts are on the top side: JLCPCB economic PCBA assembles one side only.
+   Still to do: routing, with a 170 V net class (≥ 0.6 mm clearance) and a GND pour.
 2. **Firmware changes for v2:** 40-bit shift-out instead of 16 GPIOs, `HV_EN` and the start-up order above,
    PCF8563 driver (and disabling CLKOUT, which defaults to 32.768 kHz), LED on PD7, receiver PDN
    power-cycling, shift-chain self-test on PB0.

@@ -1,0 +1,86 @@
+# KiCad, Konnect and FreeCAD workflow notes
+
+How this repo's hardware is worked on with KiCad 10, the Konnect EDA MCP server and FreeCAD, and
+the problems already hit along the way. Written for whoever (person or AI agent) works on the
+hardware next.
+
+## Tools on the dev machine (Windows)
+
+| Tool | Where / how |
+|---|---|
+| KiCad 10.0.8 | `%LOCALAPPDATA%\Programs\KiCad\10.0\`. CLI: `bin\kicad-cli.exe`. Python with `pcbnew`: `bin\python.exe` |
+| Konnect EDA MCP (v0.25 beta) | KiCad plugin at `Documents\KiCad\10.0\3rdparty\plugins\com_github_mixelpixx_konnect\bin\konnect.exe`, registered in `.mcp.json` (gitignored). `konnect.exe init --project <repo>` installs its skills, agents and hooks into `.claude/` |
+| JLCPCB parts database (Konnect) | `%APPDATA%\konnect\jlcpcb.db` (SQLite, table `components`: `LCSC`, `MFR_Part`, `Package`, `Library_Type` basic/preferred/extended, `Price`, `Stock`, `Price_Breaks` as `"lo-hi:price,..."`) |
+| KiCad JLCPCB Tools (Bouni) | Installed from the release zip (*Plugin and Content Manager → Install from File*) because KiCad's package server was down |
+| easyeda2kicad | `uv tool install easyeda2kicad`; `easyeda2kicad --full --lcsc_id C25804 --output <lib> --project-relative` |
+| FreeCAD 26.3 + MCP | neka-nat/freecad-mcp: add-on in `%APPDATA%\FreeCAD\v26-3\Mod\FreeCADMCP`, server `uvx freecad-mcp`, RPC on `127.0.0.1:9875` (start it from the *MCP Addon* workbench, or tick Auto-Start). Parts Library in `%APPDATA%\FreeCAD\v26-3\Mod\parts_library` |
+
+MCP servers are read only when Claude Code starts: after editing `.mcp.json`, reload the window and
+approve the server. FreeCAD must be running with its RPC server on before the `freecad` tools connect.
+
+## Konnect
+
+- **Toolsets load on demand.** Only the project and config tools are there at start. Load others with
+  `load_toolset` (e.g. `pcb_board`, `pcb_components`, `placement`, `schematic`, `library`). After a while
+  tools can drop out of the session; reload them with ToolSearch / `load_toolset`.
+- **File mode vs live mode.** With KiCad's IPC API off or the board not open, Konnect edits the saved
+  file (`"source": "file"`). That is fine, but reload the file in KiCad afterwards and never edit a
+  board in KiCad and with Konnect at the same time.
+- **Useful tools:** `set_component_placements` (batch x/y/rotation; one write), `set_board_size`
+  (replaces the Edge.Cuts rectangle), `add_mounting_hole`, `score_placement` (runs DRC for courtyard
+  and edge problems), `get_board_2d_view` (3D-render top view), `update_symbols_from_library`,
+  `search_jlcpcb_parts` / `get_jlcpcb_part`, `run_erc`.
+- **`score_placement` false positives:** it treats any 100 nF cap as decoupling and flags it when it is
+  far from "its" IC, even when the cap is a soft-start, V3 or DTR cap. Connectors more than 10 mm
+  from an edge are flagged even when they are internal headers (ISP). Hard failures (courtyard
+  overlap, copper too close to the edge) are the ones that matter.
+
+## kicad-cli commands
+
+```sh
+kicad-cli sch erc --severity-all --format json -o erc.json board.kicad_sch
+kicad-cli pcb drc --schematic-parity --severity-error --format json -o drc.json board.kicad_pcb
+kicad-cli sch export netlist --format kicadxml -o net.xml board.kicad_sch
+kicad-cli sch export bom --fields 'Source,${QUANTITY},Value,Reference,Footprint,LCSC,MPN' \
+    --group-by 'Source,Value,Footprint,LCSC' --exclude-dnp -o bom.csv board.kicad_sch
+kicad-cli pcb import ...   # PCB only; kicad-cli cannot import schematics
+```
+
+The DRC JSON has `violations`, `unconnected_items` and `schematic_parity`. Unconnected items are
+expected before routing.
+
+## Pitfalls already hit
+
+- **A broken symbol makes a sub-sheet fail to load, and ERC then reports 0 errors.** Always check
+  the component count in the exported netlist after editing symbols or sheets.
+- **Net names containing `/`** (KiCad auto-names such as `Net-(U3-XTAL1/PB6)`) caused schematic ↔ PCB
+  parity errors. Give those nets explicit labels.
+- **Field angles on rotated symbols:** KiCad stores a field's angle relative to the symbol, so the stored
+  angle is `(display_angle + symbol_rotation) % 180`. Getting it wrong makes reference text vertical.
+- **Embedded symbol drift:** the schematic embeds a copy of each library symbol. If the copy differs
+  from the library, ERC raises `lib_symbol_mismatch` (40 warnings for the MMBTA42s in v2). Fix with
+  Konnect `update_symbols_from_library` on one reference.
+- **EasyEDA Pro import:** Pro 4.x saves `.epro2`, which KiCad 10 can't read; export the older `.epro`.
+  EasyEDA Pro also exports SMD pads with a bogus 0.001 mm hole, which KiCad imports as through-hole pads;
+  convert them back to SMD. Schematics import only from KiCad's project window, not `kicad-cli`.
+- **KiCad's package server (`repository.kicad.org`) was down** (503). Third-party repos then fail to add
+  too. Install the plugin zip from its GitHub release instead.
+- **FreeCAD Parts Library on Windows:** one folder name contains `:`. Clone with that path skipped and
+  `core.protectNTFS=false` for that repo only.
+- **`pcbnew` scripts that create a board from scratch** (e.g. `hardware/v2/tools/mkpcb.py`) wipe
+  placement, routing and the outline. Use them only before layout.
+
+## JLCPCB assembly rules used in this project
+
+- **Economic PCBA** (minimum 2 assembled boards) assembles **one side only**. Keep every part on the top.
+- **Basic and preferred parts** have no setup fee. **Extended parts cost $3 per unique part per order.**
+  Prefer basic values; hand-solder anything expensive or extended (buy from LCSC with the same C-number).
+- Every part in the v2 schematic has `LCSC`, `MPN` and `Source` fields. `Source` starting with "JLCPCB"
+  means JLCPCB assembles it; everything else is hand-soldered.
+
+## Schematic style the owner wants
+
+- Real wires; labels only when the wires would be very long. Two sheets (power, signal) are easier to read than many small ones.
+- No sentences or explanations on the schematic, only short block titles. Explanations go in the README.
+- Blocks close together. No separate blocks for pull-ups or the receiver; draw them at the MCU pins.
+- Don't mark fitted parts DNP. Keep custom fields hidden on the PCB so the silkscreen shows only references.
