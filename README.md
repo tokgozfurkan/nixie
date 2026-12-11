@@ -50,8 +50,8 @@ docs/
   complete and the PCB is placed (115 × 87 mm), but it is superseded by v3.
 - `hardware/v3` is v2 with the display multiplexed: one socketed K155ID1 drives all four tubes'
   cathodes and four MMBTA42/MMBTA92 switches select the tube. The display drops from 90 parts
-  to 26, and the board from 115 × 87 mm to 96 × 63 mm with the bulky hand-soldered parts on the
-  back. Schematic is complete and the PCB is placed; routing is next.
+  to 30, and the board from 115 × 87 mm to 96 × 63 mm with the bulky hand-soldered parts on the
+  back. HV is 200 V. Schematic is complete and the PCB is placed; routing is next.
 - Known issues and planned changes for the combined board are listed in
   [docs/firmware-and-design-review.md](docs/firmware-and-design-review.md).
 

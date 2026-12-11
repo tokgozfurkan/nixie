@@ -15,6 +15,7 @@ hardware next.
 | easyeda2kicad | `uv tool install easyeda2kicad`; `easyeda2kicad --full --lcsc_id C25804 --output <lib> --project-relative` |
 | FreeCAD 26.3 + MCP | neka-nat/freecad-mcp: add-on in `%APPDATA%\FreeCAD\v26-3\Mod\FreeCADMCP`, server `uvx freecad-mcp`, RPC on `127.0.0.1:9875` (start it from the *MCP Addon* workbench, or tick Auto-Start). Parts Library in `%APPDATA%\FreeCAD\v26-3\Mod\parts_library` |
 
+
 MCP servers are read only when Claude Code starts: after editing `.mcp.json`, reload the window and
 approve the server. FreeCAD must be running with its RPC server on before the `freecad` tools connect.
 
@@ -85,6 +86,20 @@ expected before routing.
   footprint is its top-side rotation-0 form mirrored top-to-bottom; at rotation 180 it is mirrored
   left-to-right. So a connector whose opening faces the bottom edge on top (J1) needs rotation 180 on
   the back. Check pad positions with `get_component_pads` after flipping.
+- **Konnect `update_pcb_from_schematic` doesn't copy custom fields or Description.** New or changed
+  footprints come without `LCSC`/`MPN`/`Source` (or keep old values), and DRC parity reports
+  `footprint_symbol_field_mismatch`. Use KiCad's own *Update PCB from Schematic*, or sync the fields from
+  the netlist with KiCad's Python while KiCad is closed.
+- **Konnect can't move footprint reference text** (`edit_component` only sets the value). Silkscreen
+  de-overlap was done with KiCad's Python with KiCad closed. Useful facts for that: a field's
+  `GetBoundingBox()` is padded (1 mm text gives a 1.7 mm-tall box); `GetEffectiveTextShape().BBox()` is
+  the real glyph extent. `min_silk_clearance` is 0 here, so DRC flags only true overlaps. Footprint text
+  angles follow the footprint: a part placed at 180° gets upside-down text unless the angle is reset.
+- **KiCad's Python loses `board.GetDrawings()` after `Remove`/`Add` in the same session**
+  ("'SwigPyObject' object is not iterable"): save and reload the board before iterating again.
+- **Silkscreen artwork through Konnect:** `import_svg_logo` imports filled shapes only (strokes are
+  dropped), so draw lines as thin rectangles; it worked for the HV outline before it was replaced by
+  real line segments.
 - **Every schematic regeneration re-embeds library symbols**, so run `update_symbols_from_library`
   again after each `build_sch.py` run.
 

@@ -5,7 +5,7 @@ from collections import Counter
 import gensheet as g
 
 U = g.U
-POWER_LIB = {'+5V': 'power:+5V', 'GND': 'power:GND', '+170V': 'nixie_v3:+170V', 'PWR_FLAG': 'power:PWR_FLAG'}
+POWER_LIB = {'+5V': 'power:+5V', 'GND': 'power:GND', '+200V': 'nixie_v3:+200V', 'PWR_FLAG': 'power:PWR_FLAG'}
 
 
 class Counters:

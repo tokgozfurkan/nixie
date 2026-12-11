@@ -325,7 +325,7 @@
 			)
 		)
 		(property "Value" "LT3757"
-			(at -10.16 -20.32 0)
+			(at -2.54 13.97 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -537,7 +537,7 @@
 				)
 			)
 			(pin input line
-				(at 5.08 -22.86 90)
+				(at -2.54 -22.86 90)
 				(length 5.08)
 				(name "SYNC"
 					(effects
@@ -555,7 +555,7 @@
 				)
 			)
 			(pin power_in line
-				(at 7.62 -22.86 90)
+				(at 0 -22.86 90)
 				(length 5.08)
 				(name "GND"
 					(effects
@@ -1731,7 +1731,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "+170V"
+	(symbol "+200V"
 		(power global)
 		(pin_numbers
 			(hide yes)
@@ -1756,7 +1756,7 @@
 				)
 			)
 		)
-		(property "Value" "+170V"
+		(property "Value" "+200V"
 			(at 0 3.556 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1810,7 +1810,7 @@
 				)
 			)
 		)
-		(symbol "+170V_0_1"
+		(symbol "+200V_0_1"
 			(polyline
 				(pts
 					(xy -0.762 1.27) (xy 0 2.54)
@@ -1848,7 +1848,7 @@
 				)
 			)
 		)
-		(symbol "+170V_1_1"
+		(symbol "+200V_1_1"
 			(pin power_in line
 				(at 0 0 90)
 				(length 0)

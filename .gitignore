@@ -11,3 +11,4 @@ _autosave-*
 *.lck
 ~*.lck
 *.bak
+__pycache__/

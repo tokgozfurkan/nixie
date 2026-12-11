@@ -14,14 +14,16 @@ the schematic scripts run on any Python 3.
 ## Regenerating the schematic
 
 The PCB is placed, so only the schematic may be regenerated. Symbol UUIDs are kept, so update the PCB
-afterwards in KiCad (*Update PCB from Schematic*) or with Konnect `update_pcb_from_schematic`.
+afterwards in KiCad (*Update PCB from Schematic*), or with Konnect `update_pcb_from_schematic` followed by a
+field sync: Konnect's update does not copy the custom fields (LCSC, MPN, Source) or Description onto
+new or changed footprints, so DRC parity then reports `footprint_symbol_field_mismatch`.
 
 ```sh
 python -I tools/build_sch.py
 # Re-embed the transistor symbols (else ERC reports 8 lib_symbol_mismatch warnings):
 #   Konnect: update_symbols_from_library(schematic="signal.kicad_sch", references=["Q2", "Q6"])
 kicad-cli sch erc --severity-all nixie-v3.kicad_sch
-kicad-cli sch export netlist --format kicadxml -o net.xml nixie-v3.kicad_sch   # expect 90 components
+kicad-cli sch export netlist --format kicadxml -o net.xml nixie-v3.kicad_sch   # expect 97 components
 kicad-cli pcb drc --schematic-parity nixie-v3.kicad_pcb
 ```
 
