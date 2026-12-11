@@ -23,6 +23,8 @@ hardware/
   signal/              Signal board: KiCad 10 project
     v1/                As-ordered v1 fab data: Gerbers, BOM, schematic PDF
   combined/            Combined board (work in progress): KiCad 10 project
+  v2/                  Single-board v2: shift-register drivers, PCF8563, USB programming
+                       (schematic done, layout pending; see hardware/v2/README.md)
   easyeda/             Original EasyEDA Pro exports the KiCad projects were imported from
 docs/
   FLASHING.md          How to flash the ATmega328P over ISP
@@ -38,6 +40,9 @@ docs/
   for further development. Run *Update PCB from Schematic* once after import (see below).
 - The combined board (`hardware/combined`) is work in progress: parts are placed but not
   yet routed, and some parts (e.g. the B1 coin-cell holder) are not on the PCB yet.
+- `hardware/v2` is the cost-reduced single-board successor: 74HC595 + MMBTA42 instead of
+  K155ID1, PCF8563 + supercap instead of DS3231, USB-C programming via CH340C. Schematic and
+  footprints are complete; the PCB is not laid out yet.
 - Known issues and planned changes for the combined board are listed in
   [docs/firmware-and-design-review.md](docs/firmware-and-design-review.md).
 

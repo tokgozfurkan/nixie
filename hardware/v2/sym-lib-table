@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "nixie_v2") (type "KiCad") (uri "${KIPRJMOD}/nixie_v2.kicad_sym") (options "") (descr "Nixie v2 custom parts (IN-12A, LT3757, DA2032)"))
+)
