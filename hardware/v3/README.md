@@ -11,6 +11,7 @@ which tube is lit. The display goes from 90 parts to 30, and the board from 115 
 (bulky hand-soldered parts on the back). The HV supply runs at **200 V**, as the IN-12A datasheet
 recommends, with a drain snubber and a split feedback divider.
 
+Case: a walnut block with brass feet and the MSF antenna inside, designed in FreeCAD; see [case/README.md](case/README.md).
 
 ## Sheets
 

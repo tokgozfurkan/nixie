@@ -1,0 +1,4 @@
+*.FCBak
+render/meshes/
+render/*.blend
+render/*.blend1

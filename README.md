@@ -29,6 +29,7 @@ hardware/
   v3/                  Single-board v3: v2 with a multiplexed K155ID1 display (current work;
                        schematic done, placed, not routed; see hardware/v3/README.md)
     tools/             Scripts that generated the v3 schematic and initial PCB
+    case/              Walnut case (FreeCAD script, CNC STEP files, printed MSF fixtures)
   easyeda/             Original EasyEDA Pro exports the KiCad projects were imported from
 docs/
   FLASHING.md          How to flash the ATmega328P over ISP
