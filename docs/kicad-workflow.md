@@ -69,10 +69,29 @@ expected before routing.
   `core.protectNTFS=false` for that repo only.
 - **`pcbnew` scripts that create a board from scratch** (e.g. `hardware/v2/tools/mkpcb.py`) wipe
   placement, routing and the outline. Use them only before layout.
+- **Konnect file mode refuses footprints with a `point` item** (`set_component_placements`: "holds a
+  `point` item, which this edit does not handle"). KiCad 10's `Package_DIP:*_Socket` footprints have one
+  (U5 in v3). With KiCad closed, move such a part with KiCad's Python (`SetPosition`, `board.Save`), or
+  open the board in KiCad so Konnect works live.
+- **Some Konnect tools are live-only** (`get_component_list`, `edit_component`): they need KiCad running
+  with the board open. With KiCad closed, read placements with KiCad's Python (read-only).
+- **`add_mounting_hole` doesn't mark holes *board only*.** DRC parity then reports "Extra footprint"
+  for each hole as a *warning*, which `--severity-error` hides (v2 has four). v3's holes are marked
+  board-only, so its parity is 0 at every severity.
+- **Konnect `create_symbol` writes each property on one line.** The generators' parser
+  (`gensheet.lib_symbol`) expects KiCad's multi-line layout; reformat the symbol (as done for K155ID1
+  in `nixie_v3.kicad_sym`) before using it from `build_sch.py`.
+- **Back-side orientation** (Konnect `flip_component` and KiCad's own flip alike): at rotation 0 a back-side
+  footprint is its top-side rotation-0 form mirrored top-to-bottom; at rotation 180 it is mirrored
+  left-to-right. So a connector whose opening faces the bottom edge on top (J1) needs rotation 180 on
+  the back. Check pad positions with `get_component_pads` after flipping.
+- **Every schematic regeneration re-embeds library symbols**, so run `update_symbols_from_library`
+  again after each `build_sch.py` run.
 
 ## JLCPCB assembly rules used in this project
 
-- **Economic PCBA** (minimum 2 assembled boards) assembles **one side only**. Keep every part on the top.
+- **Economic PCBA** (minimum 2 assembled boards) assembles **one side only**. Keep every JLCPCB-placed
+  part on the top. Hand-soldered parts may go on the back (v3 does this to save area).
 - **Basic and preferred parts** have no setup fee. **Extended parts cost $3 per unique part per order.**
   Prefer basic values; hand-solder anything expensive or extended (buy from LCSC with the same C-number).
 - Every part in the v2 schematic has `LCSC`, `MPN` and `Source` fields. `Source` starting with "JLCPCB"

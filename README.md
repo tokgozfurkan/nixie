@@ -26,6 +26,9 @@ hardware/
   v2/                  Single-board v2: shift-register drivers, PCF8563, USB programming
                        (schematic done, placed, not routed; see hardware/v2/README.md)
     tools/             Scripts that generated the v2 schematic and initial PCB
+  v3/                  Single-board v3: v2 with a multiplexed K155ID1 display (current work;
+                       schematic done, placed, not routed; see hardware/v3/README.md)
+    tools/             Scripts that generated the v3 schematic and initial PCB
   easyeda/             Original EasyEDA Pro exports the KiCad projects were imported from
 docs/
   FLASHING.md          How to flash the ATmega328P over ISP
@@ -44,7 +47,11 @@ docs/
   yet routed, and some parts (e.g. the B1 coin-cell holder) are not on the PCB yet.
 - `hardware/v2` is the cost-reduced single-board successor: 74HC595 + MMBTA42 instead of
   K155ID1, PCF8563 + supercap instead of DS3231, USB-C programming via CH340C. Schematic is
-  complete and the PCB is placed (115 × 87 mm); routing is next.
+  complete and the PCB is placed (115 × 87 mm), but it is superseded by v3.
+- `hardware/v3` is v2 with the display multiplexed: one socketed K155ID1 drives all four tubes'
+  cathodes and four MMBTA42/MMBTA92 switches select the tube. The display drops from 90 parts
+  to 26, and the board from 115 × 87 mm to 96 × 63 mm with the bulky hand-soldered parts on the
+  back. Schematic is complete and the PCB is placed; routing is next.
 - Known issues and planned changes for the combined board are listed in
   [docs/firmware-and-design-review.md](docs/firmware-and-design-review.md).
 
