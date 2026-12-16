@@ -1,8 +1,9 @@
 # Nixie clock v3: single board, multiplexed K155ID1 display
 
 Status: **schematic complete, PCB placed (96 × 63 mm, parts on both sides, 4× M3), not routed yet.**
-ERC: 0 errors / 0 warnings. DRC: no errors; silkscreen warnings and two missing LCSC fields (on C25/C26)
-are open until the final cleanup pass before routing. 99 footprints + 4 board-only holes.
+ERC: 0 errors / 0 warnings. DRC: no errors, schematic parity clean; one silkscreen warning (C26's reference
+at the board edge) and two missing LCSC fields (on C25/C26) are open until the final cleanup pass before
+routing. 109 footprints + 4 board-only holes.
 
 v3 is [v2](../v2/README.md) with a different display driver. v2 drove each tube statically with
 5× 74HC595 + 40× MMBTA42 + 40 base resistors (90 parts). v3 **multiplexes** the tubes: one K155ID1
@@ -17,8 +18,8 @@ Case: a walnut block with brass feet and the MSF antenna inside, designed in Fre
 
 | Sheet | Contents |
 |---|---|
-| `power.kicad_sch` | USB-C input (polyfuse, TVS, CC pull-downs) and the 5 V → 200 V LT3757 flyback with drain RC snubber and local VIN/INTVCC bypass |
-| `signal.kicad_sch` | CH340C USB serial, ATmega328P with crystal, MSF receiver connector, LED and ISP header, PCF8563 RTC, the K155ID1 cathode driver, four anode switches and the four IN-12A tubes |
+| `power.kicad_sch` | USB-C input (vertical receptacle; polyfuse, TVS, CC pull-downs) and the 5 V → 200 V LT3757 flyback with drain RC snubber and local VIN/INTVCC bypass |
+| `signal.kicad_sch` | CH340C USB serial, ATmega328P with crystal, HV sense divider, MSF receiver connector, status and MSF LEDs, ISP header, PCF8563 RTC, the K155ID1 cathode driver, four anode switches with anode pull-downs and the four IN-12A tubes |
 
 Between the sheets: `USB_DP`, `USB_DM` and `HV_EN` (global labels), plus `+5V`, `GND` and `+200V` (power symbols).
 
@@ -33,8 +34,20 @@ Between the sheets: `USB_DP`, `USB_DM` and `HV_EN` (global labels), plus `+5V`, 
 | HV load | ~12 mA (all four tubes lit) | ~5 mA (one tube + anode-switch drive + divider) | Lighter load on the flyback and on USB |
 | Dimming | Not possible (`~OE` tied low) | Free: shorten each tube's on-time | Night dimming without blanking |
 | MCU pins | PB3/PB5/PB2 shift registers, PB0 chain loop-back | PB0–PB3 BCD to the K155ID1, PD2/PD3/PD4/PD6 anodes | See the pin map below |
-| Board | 115 × 87 mm, all parts on top, USB-C on the bottom edge | 96 × 63 mm, hand-soldered parts on the back, USB-C on the left edge, HV area outlined on the silkscreen | 40% less area; see Layout |
+| Board | 115 × 87 mm, all parts on top, USB-C on the bottom edge | 96 × 63 mm, hand-soldered parts on the back, vertical USB-C on the back at the bottom centre, HV area outlined on the silkscreen | 40% less area; see Layout |
 | Signal sheet | A1 | A2 | Smaller display section |
+
+### Changes after the design review (2026-12-12)
+
+| Change | Parts | Why |
+|---|---|---|
+| Anode pull-downs | R43–R46, 1 MΩ 1206, each tube's anode to GND | An off tube's anode used to float. It could re-strike on the next tube's digit or creep up on transistor leakage: a faint "ghost" digit. At the anode pin the resistor sees only the ~140 V burning voltage (70% of its 200 V rating); it pulls the anode to 0 V in ~10 µs and takes ~3% of the tube current |
+| PNP base-emitter resistors 100 kΩ → 10 kΩ | R29–R32 (same part as R33–R36) | Pulls the MMBTA92 off ~10× faster (70 µA instead of 7 µA), well inside the blanking gap, and it now takes ~70 µA of leakage to turn a switch on. Base drive is still ~0.83 mA (forced β ≈ 5). The resistor only ever sees V<sub>BE</sub> |
+| HV sense on ADC6 | R47 + R48 (2× 1 MΩ 1206), R49 22k, C27 10 nF | +200 V reads as 2.18 V. The firmware checks the HV before lighting a tube, can cut `HV_EN` on over-voltage, and shows the HV at bring-up. Independent of the LT3757 divider, so it also catches an open top resistor there |
+| LT3757 hand-solder footprint | U2 `MSOP-10-1EP_LT3757_HandSolder` | Three 0.4 mm plated holes in the exposed pad (the LT3757's only ground) and a pad on the back: heat the back pad with an iron and feed solder through. No hot air needed |
+| MSF LED | D5 green 0805 (KT-0805G), R50 1k, on PC1 | Shows the receiver's carrier/pulses or a valid frame, for finding a spot with good reception. Visible with the back cover off |
+| Tube pin sockets | IN-12 footprint drill 1.1 → 1.7 mm (as on v1) | For gold-plated pin sockets (Ø1.5 mm body, Ø1.9 mm collar on the board, 1 mm tube pins): tubes can be swapped and stand at an even height |
+| Vertical USB-C on the back, bottom centre | J1 SHOU HAN TYPE-C 16P LTH10.5 (C32713011), CH340C moved to the back beside it | The cable comes in from behind through the middle of the back cover. D+/D− are now ~10 mm long; VBUS reaches the flyback input in a few mm |
 
 ## How the display works
 
@@ -60,20 +73,22 @@ whose anode is switched on conducts, even though its cathodes are shared with th
 **Anode switch (one per tube).** Q2–Q5 (MMBTA42) with a 4.7 kΩ emitter resistor (R21–R24) sink a fixed
 (5 V − 0.7 V) / 4.7 kΩ ≈ 0.9 mA when the MCU pin is high. That current flows through 100 kΩ (R25–R28)
 out of the base of Q6–Q9 (MMBTA92, 300 V PNP), which turns on and connects +200 V to the tube through
-10 kΩ (R33–R36) + 4.7 kΩ (R37–R40). 100 kΩ from base to emitter (R29–R32) holds the PNP off otherwise.
+10 kΩ (R33–R36) + 4.7 kΩ (R37–R40). 10 kΩ from base to emitter (R29–R32) holds the PNP off otherwise,
+and 1 MΩ from each anode to GND (R43–R46) pulls an off tube's anode down to 0 V.
 
 | Quantity | Value | Note |
 |---|---|---|
 | Sink current | ≈ 0.9 mA | Set by the 4.7 kΩ emitter resistor, independent of the HV |
-| PNP base drive | ≈ 0.9 mA | Forced β ≈ 4.5 at 4 mA: saturated |
+| PNP base drive | ≈ 0.83 mA | 0.07 mA goes to R29–R32; forced β ≈ 5 at 4 mA: saturated |
 | Drop across R25–R28 | ≈ 90 V, 80 mW while on | 1206 is rated 200 V / 250 mW |
 | MMBTA42 V<sub>CE</sub> / power while on | ≈ 105 V / 95 mW | 300 V / 350 mW part (C20069138); ~25 mW average |
 | Tube current | (200 V − ~140 V) / 14.7 kΩ ≈ 4.1 mA peak | ~1 mA average per tube at ¼ duty |
 
 **Why it fails safe.**
 - While the MCU is in reset (power-up, programming, DTR auto-reset), its pins float. The K155ID1's TTL
-  inputs then read high (BCD 15 = blank), the MMBTA42 bases float (anodes off), and `HV_EN` is pulled
-  low (HV off).
+  inputs then read high (BCD 15 = blank), the MMBTA42 bases float, and `HV_EN` is pulled low (HV off,
+  C9/C10 drain through the dividers in about a second). Leakage into a floating MMBTA42 base would have
+  to make it sink ~70 µA before R29–R32 let the PNP turn on, so the anodes stay off.
 - The K155ID1 outputs are rated 60 V with internal clamping, so the off cathodes of the lit tube
   are handled exactly as on v1.
 
@@ -117,7 +132,16 @@ The flyback is v1's LT3757 + DA2032 (1:10, 10 µH) circuit. Checked against the 
 
 Splitting the top resistor halves each resistor's voltage stress (R7 was at 80% of its rating). It does
 **not** protect against an open divider: if any top resistor opens, FBX reads 0 V and the converter
-drives the output up until something fails. A TVS clamp on +200V would be the fix if that ever matters.
+drives the output up until something fails. The HV sense on ADC6 (R47 + R48 + R49, a separate divider)
+lets the firmware catch that: drop `HV_EN` as soon as it reads more than ~215 V. At ~1 W into C9/C10 the
+output rises by roughly 10 V/ms, so checking every multiplex tick (2.5 ms) is fast enough. A TVS clamp on
++200V would be a hardware-only alternative.
+
+| HV sense | Value |
+|---|---|
+| Ratio | 22k / (1M + 1M + 22k) = 1/91.9; 200 V → 2.18 V, full scale (5 V AVCC reference) ≈ 460 V, ≈ 0.45 V per count |
+| Stress | ~100 V on each 1 MΩ 1206 (200 V rating); 0.1 mA, 20 mW total |
+| Filter | C27 10 nF at the ADC pin: 0.2 ms with 22k, low impedance for the ADC's sample capacitor |
 
 **First-board checks:** scope Q1's drain (ringing after turn-off, peak well under 100 V) and +200V while the
 display multiplexes (droop at each tube switch should be a few volts at most; add HV capacitance if not).
@@ -143,17 +167,22 @@ unchanged from v2 are repeated here so this file stands on its own.
 |---|---|---|
 | **Display: multiplexed, 1× K155ID1 (socketed) + 4 anode switches** | v2's static 5× 74HC595 + 40× MMBTA42; multiplexed with 2× 74HC595 + 10 cathode NPNs; static 4× K155ID1 + 2× 74HC595; 2× HV5622 | Fewest parts and the easiest hand build, using K155ID1s already owned. The v2 drivers took 90 of 162 parts and most of the board. Static K155ID1 needs four obsolete chips. HV5622 costs ~$12–15 |
 | **K155ID1 in a DIP-16 socket** | Soldered directly | Obsolete part from stock: easy to swap, and it goes in after the HV section has been tested |
-| **Anode switch: MMBTA42 current sink (4.7 kΩ emitter) + MMBTA92, 100 kΩ / 100 kΩ** | Saturated NPN with a collector resistor; HV-rated level shifter IC | Drive current set by the emitter resistor, not by the HV; low dissipation; all JLCPCB basic/preferred parts |
+| **Anode switch: MMBTA42 current sink (4.7 kΩ emitter) + MMBTA92, 100 kΩ collector / 10 kΩ base-emitter** | Saturated NPN with a collector resistor; HV-rated level shifter IC; 100 kΩ base-emitter (first v3) | Drive current set by the emitter resistor, not by the HV; low dissipation; all JLCPCB basic/preferred parts. 10 kΩ turns the PNP off fast and ignores leakage |
+| **Anode pull-down 1 MΩ at each anode pin** | None (first v3); pull-down at the PNP collector | Stops ghost digits on off tubes. At the anode pin it sees ~140 V instead of ~200 V |
+| **HV sense: 2× 1 MΩ + 22k to ADC6, 10 nF** | TVS on +200V; reading the LT3757's FBX node | Independent check of the HV for the firmware (over-voltage cut-off, "HV good" before lighting tubes, bring-up). The FBX node is high-impedance and part of the control loop: no long trace to the MCU |
+| **Tube pin sockets (1.7 mm holes)** | Tubes soldered straight in (1.1 mm holes) | Swappable tubes, even height. Same hole as v1 |
 | **200 V supply with 10k + 4.7k (14.7 kΩ) anode resistors** | 180.8 V / 10k; 200 V / 12k or 10k | ≥ 200 V per the IN-12A datasheet; ~1 mA average (long life), ~4 mA if stuck on. No basic 15k 1206 exists; two 1206 parts also split the dissipation |
 | **Drain snubber 22 Ω + 220 pF C0G 630 V** | No snubber (v1/v2) | Damps leakage ringing: less EMI near the MSF receiver, less stress on Q1. The cap is hand-soldered from LCSC (no 100 V+ cap is a JLCPCB basic part) |
 | **Top divider resistor split, 2× 510k 0805** | Single 1M 1206 at 80% of its voltage rating | Half the voltage stress per resistor, as in the datasheet's 350 V design |
-| **BCD on PB0–PB3, anodes on PD2/PD3/PD4/PD6** | Avoid the ISP pins entirely | One port write sets the digit. PB3 doubles as MOSI; ISP still works because the MCU is in reset and HV is off |
+| **BCD on PB0–PB3 (bit order A, D, B, C), anodes on PD2/PD3/PD4/PD6** | Avoid the ISP pins entirely; PB0–PB3 = A–D in order | One port write sets the digit (through a 10-entry table). The order lets the four lines reach the K155ID1 pads without crossing on two layers. PB3 doubles as MOSI; ISP still works because the MCU is in reset and HV is off |
 | **RTC: PCF8563 + crystal + 0.22 F supercap** | DS3231 chip; DS3231 module on a header; no RTC | Time is right straight after a power cut, with no coin cell to replace. MSF corrects the drift daily |
 | **Supercap charged through 1N4148W + 1 kΩ** | Schottky (B5819W) | A Schottky's reverse leakage would empty the supercap in about a day |
 | **HV switched by the MCU (`HV_EN` → `SHDN`, 100 kΩ pull-down)** | Slide switch | HV stays off until the firmware runs. Allows night-off, which also gives the receiver quiet conditions to sync |
 | **MSF receiver off-board on J3** with RC-filtered 5 V, series 1 kΩ and PDN | Receiver on the board (v1) | The ferrite antenna needs distance from the 100 kHz flyback. PDN lets the firmware power-cycle a hung receiver |
 | **CH340C + DTR auto-reset on the same USB-C, plus 2×3 ISP header** | ISP-only; native-USB MCU | Normal Arduino upload through the case. ISP burns Optiboot once and is there for recovery |
 | **USB-C: 16-pin, 5.1 kΩ CC pull-downs, 1.1 A polyfuse, SMBJ6.5CA** | v1 6-pin with CC open | v1 gets no power from C-to-C cables or USB-C chargers |
+| **Vertical USB-C (SHOU HAN TYPE-C 16P LTH10.5, C32713011) on the back, bottom centre; cable through the back cover** | Horizontal receptacle at the left edge (first v3); panel-mount socket with a pigtail | Clean cable exit at the back. Its signal pads are under the body, so it needs paste and hot air (a hotplate won't do: there are parts on both sides). 1.0 mm pitch, easier than the 0.8 mm alternatives. The footprint has no holes for the two plastic locating pegs (they would sit 0.14 mm from the shell-leg holes): snip the pegs off. A 15 mm tall version (C32713014) would bring the mouth flush with the cover |
+| **Green MSF LED on PC1** | Reuse the red LED | Separate "signal" indicator for finding a spot with good reception; the red LED stays a status LED |
 | **MCU pins 3/6 tied to GND/VCC** | Leave unconnected (328PB pinout) | Required for a 328P; a 328PB still works |
 
 ### Manufacturing
@@ -162,6 +191,7 @@ unchanged from v2 are repeated here so this file stands on its own.
 |---|---|---|
 | **JLCPCB economic PCBA, 5 PCBs with 2 assembled; only basic or preferred parts placed by JLCPCB** | Let JLCPCB place everything | Each extended part type costs $3 per order. MMBTA92 (C20069146), 510k 0805 (C17733) and the ATmega are preferred parts, so v3 has no extended fees |
 | **Hand-solder the expensive or extended parts** (K155ID1 socket, LT3757, DA2032, IRLR3110Z, RFN1LAM6S, sense resistor, 250 V caps from stock; USB-C, CH340C, PCF8563, polyfuse, snubber cap from LCSC) | JLCPCB assembles them | Parts already owned; no extended fees |
+| **LT3757 footprint with plated holes in the exposed pad and a back-side pad** | Standard exposed pad (hot air only); KiCad's thermal-via MSOP (0.2 mm vias, too small to solder through) | The exposed pad is the LT3757's ground. Solder it from the back with an iron |
 | **JLCPCB parts on the top only; hand-soldered parts on either side** | Everything on top (v2, 115 × 87 mm) | Economic PCBA assembles the top only; the hand-soldered parts are fitted by hand anyway, so putting the bulky ones on the back costs nothing in assembly fees |
 | **Mounting standoffs taller than the back-side parts** | — | T1 is the tallest part on the back: check its height and the supercap's before choosing standoffs |
 | **Hand-solder footprints** (`_HandSolder` pads) | Standard pads | Many parts are hand-fitted or reworked; the whole board can be built by hand if needed |
@@ -171,29 +201,55 @@ unchanged from v2 are repeated here so this file stands on its own.
 | Decision | Why |
 |---|---|
 | **96 × 63 mm, tubes along the top, centred left-right, 20.3 mm pitch with a 25.4 mm gap between hours and minutes** | The tube row with the corner holes sets the width; everything else fits under the tubes on two sides |
-| **JLCPCB-assembled parts on the top; hand-soldered parts on the back only where that saves space** | T1, C21 (supercap), R10, U4 (PCF8563), J1 (USB-C) and F1 are on the back; that took the board from 115 × 78 to 96 × 63 mm. The other hand-soldered parts are on the top. Sides can still change during routing |
+| **JLCPCB-assembled parts on the top; hand-soldered parts on the back only where that saves space** | T1, C21 (supercap), R10, U4 (PCF8563), U1 (CH340C), J1 (USB-C) and F1 are on the back; that took the board from 115 × 78 to 96 × 63 mm. The other hand-soldered parts are on the top. Sides can still change during routing |
 | **Each tube's anode switch directly under it**: columns of emitter resistor + MMBTA42; base-emitter + collector resistor; 10k + 4.7k + MMBTA92 | Short HV anode path from the anode pin straight down the third column |
 | **K155ID1 socket standing vertically in the gap between hours and minutes**, C23 below it | Middle of the cathode bus: the 10 cathode nets reach the two left and two right tubes equally |
+| **Anode pull-downs R43–R46 in the gap to the right of each tube** (R46 between N4 and J3) | Next to each tube's anode pin, inside the HV outline. N4's silk outline reaches past its courtyard, so R46 and J3 sit 0.6 mm and 1.3 mm further right than the tube courtyard alone would need |
 | **Flyback in the bottom-left; MSF connector J3 in the top-right corner beside N4** | Maximum distance between the noise source and the receiver lead |
 | **T1 on the back with its drain pins under Q1's tab; Q1, U2 and their passives on the top** | Q1's gate and source leads face away from T1, so Q1 and U2 stay on top: the gate trace is ~6 mm, as on v2. The drain joins T1 through vias beside the tab |
 | **Snubber R42 + C24 beside Q1's tab, over T1's drain pins** | Shortest loop from the drain node to ground |
 | **Input caps C11–C14 on the top, directly over T1's +5V pins**; sense resistor R10 on the back under Q1's source lead | The primary loop closes through the board, over the transformer, instead of around it |
-| **D2, C9, C10 and TP1 on the top, over T1's secondary pin** | Short secondary loop through a via; +200 V goes up to the anode switches |
+| **HV strip on the top between the input caps and J1: D2 (vertical, anode over T1's secondary pin), C9, C10, TP1, then the HV-sense divider R47/R48/R49** | Short secondary loop through a via. The strip lies between the 5 V input caps and J1's shell legs, ≥ 1.4 mm from both; +200 V goes up to the anode switches (on the back if the top is crowded). The divider's 200 V and 2 V pads sit 1.35 mm apart, and C27 is at the ADC6 pin |
 | **C25 (10 µF) directly below U2, C26 (100 nF) at its left edge** | VIN/INTVCC bypass with the shortest loop to the exposed-pad ground |
 | **Divider R41 → R7 → R8 → R9 in a row ending at U2's FBX pin** | High-impedance FBX node stays short; the 200 V end points away from the IC |
-| **USB-C on the back at the left edge, beside N1; polyfuse on the back next to it; TVS and CC resistors on the top above it** | The cable plugs in from the left side, next to the power section |
-| **CH340C on the top at the bottom-centre, C1 at its VCC pin and C2 at its V3 pin** | Between the USB-C and the MCU; USB D+/D− run ~55 mm from J1 |
+| **Vertical USB-C on the back at the bottom centre (x = 48 mm, the board and case centre line), right of T1; polyfuse F1 on the back above it; TVS D1 and CC resistors R1/R2 on the top above it** | The cable plugs in from behind through the back cover. VBUS → F1 → T1's +5V pins and C11–C14 is a few mm, so the flyback's pulsed input current stays in the corner instead of crossing the logic ground |
+| **CH340C on the back beside J1, D+/D− pins facing it; C1 (VCC) and C2 (V3) on the top over its pins** | USB D+/D− are ~10 mm instead of ~55 mm. Route them as a pair on the back, away from T1's secondary pins (11/12) |
+| **Green MSF LED D5 + R50 beside the red LED D3 + R13, top right** | Both LEDs together |
 | **RTC: PCF8563 and supercap on the back; crystal, pull-ups, diode and resistor on the top** | The supercap sits between the N3 and N4 anode switches, its pins clear of both |
 | **16 MHz crystal on the top just below the MCU; ISP header on the top at the right edge** | Short crystal traces |
-| **HV area outlined on the top silkscreen** ("HV 200V"): from the top edge around the tubes, anode switches and K155ID1 socket, and a box round D2/C9/C10/TP1 | Shows where 200 V is present; J3, USB-C and the logic are outside |
+| **HV area outlined on the top silkscreen** ("HV 200V"): from the top edge around the tubes, anode switches, anode pull-downs and K155ID1 socket, and down round the HV strip | Shows where 200 V is present; J3, USB-C and the logic are outside |
 
 Silkscreen: reference designators are 1.0 mm, upright, beside their parts and clear of pads, other
-silkscreen and the board edge. The parts moved since the last cleanup pass need another pass. T1's footprint
-outline was moved inside its pads.
+silkscreen and the board edge (C26's is still clipped by the edge). T1's footprint outline was moved
+inside its pads.
 
-Routing still to apply: an HV net class for `+200V`, the four anode nets and the PNP base/collector
-nets (≥ 1.5 mm clearance where space allows, at least 0.6 mm), a cathode net class for `K0`–`K9`
-(they see up to ~60 V, the K155ID1's clamp), and a GND pour.
+### Routing rules (net classes in `nixie-v3.kicad_pro`)
+
+Fab: JLCPCB 2-layer FR-4, 1.6 mm, 1 oz outer copper, LPI solder mask. JLCPCB limits (capabilities page,
+2026-12-12): 0.10/0.10 mm trace/space, 0.15 mm pad to pad, annular ring ≥ 0.18 mm (0.25 recommended),
+pad holes ≥ 0.45 mm apart (via holes 0.2 mm), copper 0.2 mm from a routed edge.
+
+| Class | Nets | Track | Clearance | Via | Why |
+|---|---|---|---|---|---|
+| Default | everything else | 0.25 | 0.2 | 0.7 / 0.3 | Logic, ≤ 5 V, mA. 0.25 mm carries 0.88 A at +10 °C |
+| Power | GND, +5V, VBUS, Q1 source | 0.6 | 0.2 | 0.8 / 0.4 | ~0.35 A normal, 1.1 A at the polyfuse's hold current: 0.6 mm carries 1.65 A at +10 °C; 60 mm drops 54 mV at 1.1 A |
+| SW | Q1 drain (switch node) | 1.0 | 0.5 pads / **0.6** conductors | 0.8 / 0.4 | 1.5 A peak / 0.47 A RMS primary current (2.4 A capacity); width is for low loop inductance. Rings to ~60–80 V: IPC-2221 51–100 V, A6 = 0.5 mm, B2 = 0.6 mm |
+| HV | +200V, anodes, PNP base/collector, NPN collector, 10k/4.7k junctions, D2 anode (up to ~250 V), R41/R47 divider midpoints | 0.3 | 0.8 pads / **1.25** conductors | 0.8 / 0.4 | IPC-2221 Table 6-1, 151–300 V: A6 (uncoated component leads and terminations) 0.8 mm, B2 (uncoated external conductors) 1.25 mm. Currents are ≤ 5 mA |
+| Cathode | K0–K9 | 0.25 | 0.5 pads / **0.6** conductors | 0.7 / 0.3 | Off cathodes float up to the K155ID1's ~60 V clamp: IPC-2221 51–100 V, A6 = 0.5 mm, B2 = 0.6 mm |
+
+The board is not conformally coated and the solder mask is not counted as a coating, so the uncoated
+columns apply: B2 between conductors (tracks, vias, pours) and A6 for anything involving a pad. The net-class
+clearance is the A6 value; `nixie-v3.kicad_dru` adds the B2 conductor-to-conductor rules. (v1's power board
+kept its 160 V tracks ≥ 1.34 mm from other copper.)
+
+Current capacity is IPC-2221's external-layer formula (I = 0.048·ΔT^0.44·A^0.725, A in mil², 1 oz = 35 µm).
+The tightest HV pad gaps inside footprints pass 0.8 mm: tube anode to cathode 1.06 mm, SOT-23 pins ~1.0 mm,
+C9/C10 1.8 mm, R47 1.6 mm. Board-wide minimums: clearance 0.15, track 0.2, via 0.7, hole 0.3,
+hole-to-hole 0.25, copper to edge 0.5 mm. The LT3757's exposed-pad holes are 0.3 mm in 0.7 mm pads
+(0.2 mm annular ring, and the exposed pad copper around them is wider still).
+
+Ground: a GND pour on both layers after routing, stitched with vias; kept 1.25 mm from HV conductors and
+0.8 mm from HV pads by the rules above.
 
 ## How v3 was generated
 
@@ -206,7 +262,14 @@ nets (≥ 1.5 mm clearance where space allows, at least 0.6 mm), a cathode net c
   were done with KiCad's own Python while KiCad was closed: LCSC/MPN/Source/Description synced from the
   netlist, reference designators placed clear of everything, the HV outline drawn as line segments,
   the back-side label mirrored. U5's first position was also set that way (Konnect's file mode refuses
-  its DIP-socket footprint).
+  its DIP-socket footprint). The 2026-12-12 changes were done the same way: footprints made with Konnect
+  (`create_footprint`, `edit_footprint_pad`), the board updated with `update_pcb_from_schematic` and
+  `update_footprints_from_library` and placed live, then one KiCad-Python pass for the fields, reference
+  text and HV outline.
+- **Footprints in `nixie_v3.pretty`:** `USB_C_Receptacle_SHOUHAN_TYPE-C-16P-LTH10.5_Vertical` (pads from the
+  SHOU HAN drawing; 3D model from easyeda2kicad in `nixie_v3.3dshapes/`, raised 6.15 mm so it sits on the
+  board), `MSOP-10-1EP_LT3757_HandSolder`, `IN-12` (1.7 mm holes for pin sockets). The old
+  `MSOP-10-1EP_LT3757` is no longer used.
 - **K155ID1 symbol:** in `nixie_v3.kicad_sym`; pinout as SN74141 / v1 (A=3, B=6, C=7, D=4, VCC=5, GND=12).
 
 Don't rerun `mkpcb.py`: it rebuilds the board from scratch and throws away the placement.
@@ -216,16 +279,28 @@ Don't rerun `mkpcb.py`: it rebuilds the board from scratch and throws away the p
 | Pin | Function | Pin | Function |
 |---|---|---|---|
 | PB0 | `BCD_A` → K155ID1 A (pin 3) | PD2 | `AN1` → anode switch, tube N1 (hours tens) |
-| PB1 | `BCD_B` → K155ID1 B (pin 6) | PD3 | `AN2` → tube N2 (hours units) |
-| PB2 | `BCD_C` → K155ID1 C (pin 7) | PD4 | `AN3` → tube N3 (minutes tens) |
-| PB3 (MOSI) | `BCD_D` → K155ID1 D (pin 4); also ISP MOSI | PD6 | `AN4` → tube N4 (minutes units) |
+| PB1 | `BCD_D` → K155ID1 D (pin 4) | PD3 | `AN2` → tube N2 (hours units) |
+| PB2 | `BCD_B` → K155ID1 B (pin 6) | PD5 | `AN3` → tube N3 (minutes tens) |
+| PB3 (MOSI) | `BCD_C` → K155ID1 C (pin 7); also ISP MOSI | PD6 | `AN4` → tube N4 (minutes units) |
 | PB4 (MISO) | ISP only | PB5 (SCK) | ISP only |
 | PC2 | MSF /OUT in (via R19 1 kΩ) | PC3 | MSF PDN out (R20 100 kΩ pull-down = receiver on) |
-| PC4/PC5 | SDA/SCL → PCF8563 (address 0x51) | PD5 | `HV_EN` → LT3757 SHDN (high = HV on) |
-| PD7 | Status LED (R13 1 kΩ) | PD0/PD1 | UART ↔ CH340C |
+| PC4/PC5 | SDA/SCL → PCF8563 (address 0x51) | PD4 | `HV_EN` → LT3757 SHDN (high = HV on) |
+| PD7 | Status LED, red D3 (R13 1 kΩ) | PD0/PD1 | UART ↔ CH340C |
+| PC1 | `MSF_LED`, green D5 (R50 1 kΩ, ~2 mA) | ADC6 | `HV_SENSE`: +200V / 91.9 (2.18 V at 200 V), 10 nF filter |
 | PC6 | RESET (R12 pull-up, DTR auto-reset, ISP) | PB6/PB7 | 16 MHz crystal |
+| PC0 | `BTN`, SW1 to GND (use the internal pull-up; a developer button, not for the end user) | ADC7 | Free (analog only, e.g. a light sensor for automatic dimming) |
 
-Free pins: PC0, PC1, ADC6, ADC7 (e.g. a light sensor for automatic dimming).
+AN3 is on PD5 and HV_EN on PD4 (swapped during PCB routing so HV_EN leaves the MCU on the side facing the
+LT3757). Both are plain on/off outputs, so no timer or interrupt feature is lost.
+
+The BCD bits are wired out of order (PB0 = A, PB1 = D, PB2 = B, PB3 = C) so the four lines reach the K155ID1's
+pads without crossing. All four were already BCD outputs, so nothing changes electrically: the ATmega328P
+datasheet gives the same output levels for every port pin, PB0's CLKO only appears if the CKOUT fuse is
+programmed (leave it unprogrammed), PB2's SS only matters with the SPI enabled, and PB3 is MOSI as before.
+BCD 15 (all ones) is still blank in any order, so reset and programming still blank the tubes. The firmware
+writes the digit through a table: `PORTB = (PORTB & 0xF0) | bcd_out[d]`, where `bcd_out[d]` puts bit 0 of
+the digit on PB0, bit 3 on PB1, bit 1 on PB2 and bit 2 on PB3 (digits 0–9: 0x0, 0x1, 0x4, 0x5, 0x8, 0x9,
+0xC, 0xD, 0x2, 0x3; blank 0xF).
 
 ### MSF receiver wiring (J3 → Canaduino V3 module)
 
@@ -253,27 +328,35 @@ R20 changed.
 
   The handler takes a few microseconds and does not disturb the MSF pin-change decoder.
 - **Dimming:** turn the anode off early within the tick (e.g. after 0.5 ms instead of 2.5 ms).
-- **Start-up order:** all `AN` low and BCD 15 first, then raise `HV_EN`.
+- **Start-up order:** all `AN` low and BCD 15 first, then raise `HV_EN`, then wait until `HV_SENSE` reads
+  ~190–210 V before lighting a tube.
+- **HV watch:** read ADC6 (AVCC reference) every tick or two. Above ~215 V (count ≈ 480) drop `HV_EN` and
+  blank: the LT3757 divider has failed. Persistently below ~170 V: flyback fault, also blank. The reading
+  is also the bring-up check for the HV supply.
+- **MSF LED (PC1):** e.g. follow the receiver output (blinks once a second with a good signal) while
+  searching for reception, and stay lit once a full frame has decoded.
 - **Enable the watchdog** and kick it from `loop()`, not from the multiplex interrupt, so a hang can't
   leave one tube lit at DC.
 - **Tube care:** keep the hourly anti-poisoning cycle; blank or dim at night.
 - Also needed (as for v2): the PCF8563 driver (disable CLKOUT, which defaults to 32.768 kHz), the LED on
-  PD7 and receiver PDN power-cycling. The v1 firmware's BCD output maps directly onto the K155ID1.
+  PD7 and receiver PDN power-cycling. The v1 firmware's BCD output needs the `bcd_out` table above (v3 wires
+  the BCD bits out of order).
 
 ## Bill of materials and ordering
 
 Plan: order **5 PCBs from JLCPCB with 2 assembled** (economic PCBA). `bom-v3.csv` is grouped by the
-**Source** field on every part (96 BOM parts, v2 had 159):
+**Source** field on every part (106 BOM parts, v2 had 159):
 
-- **JLCPCB assembles (no extended-part fees):** 74 parts: passives as *basic* parts, 32.768 kHz crystal, TVS,
-  1N4148W, LED; MMBTA42, MMBTA92, 510k 0805 and ATmega328P (*preferred*). About **$3.60 of parts per board**
-  for 2 boards (v2: $5.20).
-- **You hand-solder, bought from LCSC (same C-numbers, ship with the JLCPCB order):** USB-C TYPE-C-31-M-12
-  (C165948), CH340C (C84681), PCF8563T (C22396389), 1.1 A polyfuse (C126818), snubber cap 220 pF C0G 630 V
-  1206 (C76654). About $1.20 per board.
+- **JLCPCB assembles (no extended-part fees):** 84 parts: passives as *basic* parts, 32.768 kHz crystal, TVS,
+  1N4148W, red and green LEDs; MMBTA42, MMBTA92, 510k 0805 and ATmega328P (*preferred*). About **$3.65 of
+  parts per board** for 2 boards (v2: $5.20).
+- **You hand-solder, bought from LCSC (same C-numbers, ship with the JLCPCB order):** vertical USB-C
+  TYPE-C 16P LTH10.5 (C32713011; paste + hot air, snip the two locating pegs), CH340C (C84681), PCF8563T
+  (C22396389), 1.1 A polyfuse (C126818), snubber cap 220 pF C0G 630 V 1206 (C76654). About $1.40 per board.
 - **You hand-solder from stock:** K155ID1 (in its socket), LT3757, DA2032, IRLR3110Z, RFN1LAM6S, 20 mΩ sense,
   2× 220 nF/250 V, 140 kΩ (RT), 16 MHz HC-49S crystal, 4-pin MSF header.
 - **Bought separately:** DIP-16 IC socket (7.62 mm row spacing; JLCPCB doesn't stock sockets), IN-12A ×4,
+  44 nixie pin sockets for 1 mm tube pins (Ø1.5 mm body; 11 per IN-12A, the decimal-point hole stays empty),
   Eaton KR-5R5V224-R supercap (0.22 F 5.5 V, 5 mm pitch; RS 180-4260, Farnell 2909048), 2×3 ISP pin header,
   Canaduino MSF receiver module.
 
@@ -283,8 +366,10 @@ Every part has `LCSC`, `MPN` and `Source` fields in the schematic and on its foo
 ## Not done yet / to decide
 
 1. **PCB routing**, with the net classes listed under Layout and a GND pour.
-2. **Firmware changes for v3:** the multiplex interrupt above, `HV_EN` and the start-up order, PCF8563 driver,
-   LED on PD7, receiver PDN power-cycling, watchdog.
+2. **Firmware changes for v3:** the multiplex interrupt above, `HV_EN` and the start-up order, HV watch on
+   ADC6, PCF8563 driver, LEDs on PD7 and PC1, receiver PDN power-cycling, watchdog.
 3. **First-board measurements:** tube brightness at ~4 mA peak; Q1 drain ringing; +200V droop while multiplexing.
-4. **Supercap footprint:** `CP_Radial_D12.5mm_P5.00mm` fits common 11.5 mm coin supercaps with
+4. **Case:** the tubes stand higher in pin sockets (collar 1.8 mm + 5 mm socket under the tube base): measure a
+   tube in its sockets and set `TUBE_H` in `case/build_case.py` before cutting.
+5. **Supercap footprint:** `CP_Radial_D12.5mm_P5.00mm` fits common 11.5 mm coin supercaps with
    5.0/5.08 mm pitch. Check against the part you buy.

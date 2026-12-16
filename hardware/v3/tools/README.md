@@ -23,7 +23,7 @@ python -I tools/build_sch.py
 # Re-embed the transistor symbols (else ERC reports 8 lib_symbol_mismatch warnings):
 #   Konnect: update_symbols_from_library(schematic="signal.kicad_sch", references=["Q2", "Q6"])
 kicad-cli sch erc --severity-all nixie-v3.kicad_sch
-kicad-cli sch export netlist --format kicadxml -o net.xml nixie-v3.kicad_sch   # expect 97 components
+kicad-cli sch export netlist --format kicadxml -o net.xml nixie-v3.kicad_sch   # expect 109 components
 kicad-cli pcb drc --schematic-parity nixie-v3.kicad_pcb
 ```
 

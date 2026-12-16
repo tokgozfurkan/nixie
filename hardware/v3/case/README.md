@@ -27,9 +27,11 @@ and the tubes standing in a recessed band behind a frame.
   glass on the front. The board and the cover slide in together from the back.
 - **Back cover:** 8 mm walnut, no holes, sitting on a 2 mm shoulder. It's held by four brass dome-head
   screws through the side walls into its edges, like the side screws on the SM clock.
-- **USB:** the cable plugs straight into J1 through a 13 × 8 mm hole in the left side. J1's mouth is 9 mm
-  in from the outside face, so the plug's moulded body goes 2.5 mm into the hole. That works with plugs
-  up to about 12 × 7 mm.
+- **USB:** the cable comes in from behind, through a 13 × 8 mm hole in the middle of the back cover, 12 mm
+  above the bottom of the block. J1 is a vertical USB-C on the back of the board, on the case's centre line;
+  its mouth is 12.5 mm in from the cover's outside face, so the plug's moulded body goes 12.5 mm into the
+  case. That works with plugs up to about 12 × 7 mm whose moulding is at least that long (most are 15 mm
+  or more).
 - **Feet:** Ø10 brass. The front pair is 10.7 mm and the rear pair 5 mm, which gives the 8° tilt; set
   `TILT = 0` for a level clock. They screw into M3 inserts.
 - **Why it is this tall:** the tubes are 12 mm from the top edge of the 63 mm board, so the case needs
@@ -70,7 +72,7 @@ Change these in the parameter block at the top of `build_case.py`, then rebuild.
 | V3 receiver board: size, thickness, which edge has the header | 21 × 24 × 1.6 mm, header on top | Seller listing | Cradle slots (`RX_*`) |
 | Coil and capacitor position on the loop stick | Middle, 16 mm long | Guess | Saddle positions |
 | DA2032 height | 11.5 mm | Estimate (model not in the repo) | Standoff length |
-| USB-C plug body that will be used | ≤ 12 × 7 mm | Typical | `USB_HOLE` |
+| USB-C plug body that will be used | ≤ 12 × 7 mm, moulding ≥ 12.5 mm long | Typical | `USB_HOLE` |
 
 The tubes, T1, the USB plug and the receiver in the model are placeholder shapes. The rest of the PCB is the
 real KiCad STEP export (`ref/nixie-v3-pcb.step`).
@@ -85,15 +87,16 @@ glued up. `cnc/Body.step` is the whole block.
 | Layer | Depth (mm) | Contents |
 |---|---|---|
 | 1 | 0–20 | Frame with its round-over, tube band, panel with the tube openings and colon-pin holes, and the front wall below the band. Machined from both sides |
-| 2 | 20–39.2 | Ring; the front half of the USB hole as a notch in its back face |
-| 3 | 39.2–60.6 | Ring with the other half of the USB hole, the cover shoulder and the back round-over |
+| 2 | 20–39.2 | Ring |
+| 3 | 39.2–60.6 | Ring with the cover shoulder and the back round-over |
 
 Cut all the layers from one board and keep the grain running the same way, so the glue lines almost
 disappear. After the glue-up, blend the R20 corners and the round-overs across the layers. Then drill the
 four side-screw holes (3.4 mm) and fit four M3 inserts in the bottom for the feet.
 
-`cnc/Back_cover.step`: 8 mm walnut. It has four M3 insert holes for the PCB standoffs. The four 2.5 mm
-pilot holes in its edges for the side screws are drilled by hand.
+`cnc/Back_cover.step`: 8 mm walnut. It has four M3 insert holes for the PCB standoffs and the 13 × 8 mm
+USB hole (R2 corners) through it. The four 2.5 mm pilot holes in its edges for the side screws are
+drilled by hand.
 
 ### Brass
 
@@ -111,7 +114,7 @@ and four M3 dome-head screws through the sides into the cover.
    the receiver in the case, and plug the lead into J3.
 2. Slide the cover and board in from the back, so the tubes go through the panel openings, and fit the
    four side screws.
-3. Plug the USB-C cable in through the left side.
+3. Plug the USB-C cable in through the hole in the back cover.
 
 ## Rebuilding
 

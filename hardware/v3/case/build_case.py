@@ -3,8 +3,8 @@
 Style: a solid walnut block with soft rounded edges. The tubes stand in a recessed band behind a frame,
 with the glass about level with the frame and two brass pins between the pairs as a colon. The PCB is
 screwed to the back cover and slides in with it; four brass screws through the sides hold the cover.
-Short brass feet, longer at the front, tilt it back a little. The USB-C cable plugs straight into the
-board through the left side. The MSF loop stick and receiver (Canaduino V3) lie in a printed cradle in
+Short brass feet, longer at the front, tilt it back a little. The USB-C cable plugs straight into a
+vertical receptacle on the back of the board, through a hole in the middle of the back cover. The MSF loop stick and receiver (Canaduino V3) lie in a printed cradle in
 the lower front of the case, in front of the board and below the tubes.
 
 Run inside FreeCAD (GUI or freecadcmd):
@@ -60,14 +60,14 @@ WIN_GAP = 0.75                  # clearance round the glass in the panel opening
 COLON_D, COLON_DZ = 3.5, 5.0    # brass dome pins between the pairs
 
 # PCB (KiCad page coordinates, from nixie-v3.kicad_pcb)
-PCB_X0, PCB_X1, PCB_Y0, PCB_Y1 = 100.0, 196.0, 100.0, 163.0
+PCB_X0, PCB_X1, PCB_Y0, PCB_Y1 = 98.0, 198.0, 100.0, 167.0
 PCB_CX = (PCB_X0 + PCB_X1) / 2
 TUBE_Y = 112.0
 TUBES_X = (115.0, 135.3, 160.7, 181.0)
-HOLES = ((104.0, 104.0), (192.0, 104.0), (104.0, 159.5), (192.0, 159.5))
-J1_XY, J1_H = (104.2, 129.0), 3.26   # USB-C on the back of the board, mouth at the left edge
-USB_HOLE = (13.0, 8.0)          # through the left wall: along the board edge, across it (plug overmold)
-T1_XY, T1_SIZE = (129.2, 154.0), (16.3, 17.8, 11.5)   # DA2032 body on the back (model not in repo)
+HOLES = ((102.0, 104.0), (194.0, 104.0), (102.0, 163.5), (194.0, 163.5))
+J1_XY, J1_H = (148.0, 162.3), 10.5   # vertical USB-C on the back of the board; mouth 10.5 mm behind it
+USB_HOLE = (13.0, 8.0)          # through the back cover: across, up (plug overmold)
+T1_XY, T1_SIZE = (129.2, 158.0), (16.3, 17.8, 11.5)   # DA2032 body on the back (model not in repo)
 
 # MSF receiver: Canaduino 60 kHz V3 (loop stick 60 mm, 10 mm core, 15 mm over coil + capacitor;
 # board 21 x 24 mm). Both sit in one printed cradle on the floor, in front of the PCB.
@@ -176,12 +176,6 @@ def build_wood():
     for sz in (-1, 1):              # colon pin holes
         body = body.cut(Part.makeCylinder(0.8, 4, V(0, RECESS, TUBE_Z + sz * COLON_DZ), V(0, 1, 0)))
 
-    j = pcb_point(*J1_XY)           # USB-C: hole through the left wall in line with J1
-    hole = rbox(USB_HOLE[0], USB_HOLE[1], 2.0, T_SIDE + 10)
-    hole.rotate(V(0, 0, 0), V(0, 1, 0), 90)       # local x -> -Z, y -> Y, extrusion -> +X
-    hole.translate(V(-W / 2 - 5, j.y + J1_H / 2, j.z))
-    body = body.cut(hole)
-
     for x, y, z, d in cover_screws():   # 3.4 mm clearance through the side walls
         body = body.cut(Part.makeCylinder(1.7, T_SIDE + 4, V(x - 2 * d, y, z), V(d, 0, 0)))
     for x, y in feet_positions():   # feet: M3 inserts from below
@@ -194,6 +188,8 @@ def build_wood():
     for hx, hy in HOLES:            # PCB standoffs: M3 inserts in the cover, 6 mm deep
         p = pcb_point(hx, hy)
         cover = cover.cut(Part.makeCylinder(2.1, 6, V(p.x, COVER_IN - 0.01, p.z), V(0, 1, 0)))
+    j = pcb_point(*J1_XY)           # USB-C: hole through the cover, in line with J1
+    cover = cover.cut(xz_box(USB_HOLE[0], USB_HOLE[1], 2.0, COVER_IN - 1, BACK_T + 2, cx=j.x, cz=j.z))
     return {"Body": body, "Back_cover": cover}
 
 
@@ -256,11 +252,11 @@ def build_refs():
         s = shp.copy()
         s.Placement = PCB_PL.multiply(s.Placement)
         refs[name] = s
-    j = pcb_point(*J1_XY)           # USB-C plug through the left wall; the receptacle mouth is at the board edge
-    yc, xm = j.y + J1_H / 2, PCB_X0 - PCB_CX
-    plug = Part.makeBox(6.5, 2.4, 8.3, V(xm, yc - 1.2, j.z - 4.15))          # shell, inside the receptacle
-    plug = plug.fuse(Part.makeBox(22, 6.5, 12, V(xm - 22, yc - 3.25, j.z - 6)))  # overmold
-    refs["USB_plug"] = plug.fuse(Part.makeCylinder(2, 30, V(xm - 22, yc, j.z), V(-1, 0, 0)))
+    j = pcb_point(*J1_XY)           # USB-C plug from behind, through the cover into the vertical receptacle
+    ym = j.y + J1_H                 # receptacle mouth
+    plug = Part.makeBox(8.3, 6.5, 2.4, V(j.x - 4.15, ym - 6.5, j.z - 1.2))       # shell, inside the receptacle
+    plug = plug.fuse(Part.makeBox(12, 22, 6.5, V(j.x - 6, ym, j.z - 3.25)))     # overmold
+    refs["USB_plug"] = plug.fuse(Part.makeCylinder(2, 30, V(j.x, ym + 22, j.z), V(0, 1, 0)))
     core = Part.makeCylinder(ANT_D / 2, ANT_L, V(ANT_X0, ANT_Y, ANT_Z), V(1, 0, 0))
     refs["Loop_stick"] = core
     refs["Loop_coil"] = Part.makeCylinder(ANT_COIL_D / 2, 16, V(ANT_X0 + ANT_L / 2 - 8, ANT_Y, ANT_Z),
@@ -305,7 +301,7 @@ def check(wood, brass, prints, refs):
           f"coil to PCB {refs['Loop_coil'].distToShape(refs['PCB'])[0]:.1f} mm, "
           f"loop stick to T1 {refs['Loop_stick'].distToShape(refs['T1_placeholder'])[0]:.1f} mm")
     j = pcb_point(*J1_XY)
-    print(f"  USB-C mouth {PCB_GAP + T_SIDE:.1f} mm in from the left face; standoffs M3 x {PCB_STANDOFF:.0f} "
+    print(f"  USB-C mouth {D - (j.y + J1_H):.1f} mm in from the back face; standoffs M3 x {PCB_STANDOFF:.0f} "
           f"(cover to PCB); tubes stand {RECESS - TUBE_TOP_Y:.0f} mm out of the panel; "
           f"feet front {front_foot_length():.1f} / rear {FOOT_REAR:.1f} mm")
 
@@ -363,10 +359,8 @@ def export(doc, wood, brass, prints):
     for sub in ("cnc", "brass", "print"):
         os.makedirs(os.path.join(HERE, sub), exist_ok=True)
     wood["Body"].exportStep(os.path.join(HERE, "cnc", "Body.step"))
-    # glue-up layers: 1 = frame, band, panel and front wall; the 2/3 boundary splits the USB hole into two
-    # notches; 3 carries the cover shoulder
-    j = pcb_point(*J1_XY)
-    cuts = [0.0, PANEL_BACK + 1.0, j.y + J1_H / 2, D]
+    # glue-up layers: 1 = frame, band, panel and front wall; 2 and 3 are rings, 3 carries the cover shoulder
+    cuts = [0.0, PANEL_BACK + 1.0, PCB_BACK_Y + 1.63, D]
     for i in range(len(cuts) - 1):
         y0, y1 = cuts[i], cuts[i + 1]
         sl = wood["Body"].common(Part.makeBox(W + 20, y1 - y0, H + 20, V(-W / 2 - 10, y0, -10)))

@@ -103,6 +103,19 @@ expected before routing.
   real line segments.
 - **Every schematic regeneration re-embeds library symbols**, so run `update_symbols_from_library`
   again after each `build_sch.py` run.
+- **Konnect `update_pcb_from_schematic` refuses while the schematic editor has the project open.** Close it
+  (without saving, after a `build_sch.py` run) and keep only the PCB editor open.
+- **easyeda2kicad writes pre-6.0 `(module ...)` footprints**, which Konnect's library tools refuse. Upgrade a
+  single file with `kicad-cli fp upgrade -o <scratch>.pretty <dir-with-just-that-file>` and copy it back, so
+  the rest of the library isn't resaved.
+- **easyeda2kicad STEP models can sit at a different height from their WRL twin** (the v3 USB-C STEP was
+  6.15 mm low). Check with `kicad-cli pcb render --side front --zoom 2.5` and measure the STEP with FreeCAD
+  (`freecadcmd`, `Part.read(path).BoundBox`); fix with a z offset via `set_footprint_models`.
+- **Konnect footprint limits:** `create_footprint` makes round drills only (no slots); `edit_footprint_pad`
+  can't delete a pad or change its type, and edits all pads sharing a number (`match_all`) or the first.
+  To change one of several same-numbered pads, recreate the footprint.
+- **The IN-12 footprint's silkscreen reaches ~1.3 mm past its courtyard** on the right. Parts beside a tube
+  need to clear the silk outline, not just the courtyard, or DRC reports silk over their pads.
 
 ## JLCPCB assembly rules used in this project
 

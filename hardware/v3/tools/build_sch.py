@@ -24,20 +24,23 @@ def S(refs, lcsc, mpn, src):
         SPEC[r] = {'LCSC': lcsc, 'MPN': mpn, 'Source': src}
 rng = lambda p, a, b: [f'{p}{i}' for i in range(a, b + 1)]
 # JLCPCB basic parts (no per-part fee)
-S(['R5', 'R9', 'R12'] + rng('R', 33, 36), 'C17902', '1206W4F1002T5E', JLC)
+S(['R5', 'R9', 'R12'] + rng('R', 29, 36), 'C17902', '1206W4F1002T5E', JLC)
+S(rng('R', 43, 48), 'C17927', '1206W4F1004T5E', JLC); S('R49', 'C31850', '0603WAF2202T5E', JLC); S('C27', 'C57112', '0603B103K500NT', JLC)
+S('R50', 'C21190', '0603 1k 1%', JLC); S('D5', 'C2297', 'KT-0805G', JLC)
+S('C28', 'C14663', 'CC0603KRX7R9BB104', JLC); S('SW1', 'C720477', 'TS-1088-AR02016', JLC)
 S(['C1', 'C2', 'C3', 'C5', 'C15', 'C16', 'C17', 'C20', 'C23'], 'C24497', 'CL31B104KBCNNNC', JLC)
 S(['C6', 'C8'], 'C1729', '0805 22nF X7R', JLC); S('C7', 'C1790', '0805 100pF C0G', JLC)
 S(['R7', 'R41'], 'C17733', '0805W8F5103T5E', JLC + ' (preferred)'); S('R8', 'C22961', '0603WAF2203T5E', JLC); S(['R11', 'R42'], 'C17958', '1206 22R 1%', JLC); S('C24', 'C76654', 'C3216C0G2J221JT000N', 'Hand-solder (buy from LCSC)')
 S('C4', 'C13585', 'CL31A106KBHNNNE', JLC); S('C25', 'C15850', 'CL21A106KAYNNNE', JLC); S('C26', 'C14663', 'CC0603KRX7R9BB104', JLC); S(['C11', 'C12', 'C13', 'C14', 'C22'], 'C12891', 'CL31A226KAHNNNE', JLC)
 S(['C18', 'C19'], 'C1653', 'CL10C220JB8NNNC', JLC); S(['R13', 'R17', 'R19'], 'C21190', '0603 1k 1%', JLC)
 S('D3', 'C2286', 'KT-0603R', JLC); S('D4', 'C81598', '1N4148W', JLC)
-S(['R3', 'R20'] + rng('R', 25, 32), 'C17900', '1206W4F1003T5E', JLC); S('R4', 'C4410', '1206W4F1001T5E', JLC); S(['R15', 'R16'] + rng('R', 21, 24) + rng('R', 37, 40), 'C17936', '1206W4F4701T5E', JLC)
+S(['R3', 'R20'] + rng('R', 25, 28), 'C17900', '1206W4F1003T5E', JLC); S('R4', 'C4410', '1206W4F1001T5E', JLC); S(['R15', 'R16'] + rng('R', 21, 24) + rng('R', 37, 40), 'C17936', '1206W4F4701T5E', JLC)
 S('R18', 'C17901', '1206W4F1000T5E', JLC); S(['R1', 'R2'], 'C27834', '0805 5.1k', JLC); S('D1', 'C7420377', 'SMBJ6.5CA', JLC)
 S('Y2', 'C32346', 'Q13FC13500004', JLC)
 # JLCPCB preferred (no fee) / extended (fee)
 S(rng('Q', 2, 5), 'C20069138', 'MMBTA42', JLC + ' (preferred)'); S(rng('Q', 6, 9), 'C20069146', 'MMBTA92', JLC + ' (preferred)')
 S('U3', 'C14877', 'ATMEGA328P-AU', JLC + ' (preferred)')
-S('J1', 'C165948', 'TYPE-C-31-M-12', 'Hand-solder (buy from LCSC)'); S('F1', 'C126818', '1206L110THYR', 'Hand-solder (buy from LCSC)')
+S('J1', 'C32713011', 'TYPE-C 16P LTH10.5 143', 'Hand-solder (buy from LCSC)'); S('F1', 'C126818', '1206L110THYR', 'Hand-solder (buy from LCSC)')
 S('U1', 'C84681', 'CH340C', 'Hand-solder (buy from LCSC)'); S('U4', 'C22396389', 'PCF8563T(UMW)', 'Hand-solder (buy from LCSC)')
 # owned stock, hand-soldered
 S('U2', 'C117124', 'LT3757', OWN); S('T1', 'C7938441', 'Coilcraft DA2032-AL', OWN); S('Q1', 'C67277', 'IRLR3110ZTRPBF', OWN)
@@ -61,7 +64,7 @@ def Cs(sh, ref, x, y, val, fp=C1206, rot=0, lib='Device:C'):
 
 # =============================================================== POWER SHEET
 P = d.Sheet(os.path.join(V3, 'power.kicad_sch'), 'nixie-v3', f'/{ROOT}/{PWR_SHEET}', 'A3', PWR_FILE_UUID)
-J1 = part(P, 'Connector:USB_C_Receptacle_USB2.0_16P', 'J1', 38.1, 101.6, 'USB-C 16P', 'Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12')
+J1 = part(P, 'Connector:USB_C_Receptacle_USB2.0_16P', 'J1', 38.1, 101.6, 'USB-C 16P', 'nixie_v3:USB_C_Receptacle_SHOUHAN_TYPE-C-16P-LTH10.5_Vertical')
 P.wire(J1.p('A7'), (58.42, 99.06), (60.96, 99.06)); P.wire(J1.p('B7'), (58.42, 101.6), (58.42, 99.06)); P.label('USB_DM', 60.96, 99.06, 0, True)
 P.wire(J1.p('A6'), (58.42, 104.14), (60.96, 104.14)); P.wire(J1.p('B6'), (58.42, 106.68), (58.42, 104.14)); P.label('USB_DP', 60.96, 104.14, 0, True)
 P.nc(J1, 'A8', 'B8')
@@ -76,7 +79,7 @@ C4 = Cs(P, 'C4', 119.38, 90.17, '10uF'); P.gnd(C4, '2')
 P.power('PWR_FLAG', 127.0, 86.36); P.power('+5V', 134.62, 86.36)
 P.power('GND', 147.32, 93.98); P.power('PWR_FLAG', 147.32, 93.98)
 
-U2 = part(P, 'nixie_v3:LT3757', 'U2', 190.5, 152.4, 'LT3757', 'nixie_v3:MSOP-10-1EP_LT3757')
+U2 = part(P, 'nixie_v3:LT3757', 'U2', 190.5, 152.4, 'LT3757', 'nixie_v3:MSOP-10-1EP_LT3757_HandSolder')
 P.wire(U2.p('10'), (170.18, 142.24)); P.wire(U2.p('8'), (170.18, 147.32), (170.18, 142.24)); P.wire((170.18, 142.24), (170.18, 134.62), (170.18, 132.08)); P.power('+5V', 170.18, 132.08)
 P.wire((170.18, 134.62), (160.02, 134.62), (149.86, 134.62))
 C26 = Cs(P, 'C26', 160.02, 138.43, '100nF', C0603); C25 = Cs(P, 'C25', 149.86, 138.43, '10uF', C0805)
@@ -136,16 +139,26 @@ G.wire((203.2, 78.74), (190.5, 78.74), (180.34, 78.74), (170.18, 78.74))
 for ref, x in (('C15', 190.5), ('C16', 180.34), ('C17', 170.18)):
     c = Cs(G, ref, x, 82.55, '100nF'); G.gnd(c, '2')
 G.power('GND', 203.2, 172.72)
-G.nc(U3, '20', '19', '22', '23', '24')
-for pin, net, glob in (('12', 'BCD_A', 0), ('13', 'BCD_B', 0), ('14', 'BCD_C', 0), ('15', 'BCD_D', 0), ('16', 'MISO', 0), ('17', 'SCK', 0),
-                       ('32', 'AN1', 0), ('1', 'AN2', 0), ('2', 'AN3', 0), ('10', 'AN4', 0),
-                       ('27', 'SDA', 0), ('28', 'SCL', 0), ('29', 'MCU_RESET', 0), ('30', 'MCU_RXD', 0), ('31', 'MCU_TXD', 0), ('9', 'HV_EN', 1)):
+G.nc(U3, '22')
+C28 = Cs(G, 'C28', 180.34, 101.6, '100nF', C0603, rot=90); G.wire(C28.p('2'), (185.42, 101.6), (185.42, 104.14), U3.p('20')); G._power('GND', *C28.p('1'), rot=270)   # AREF
+G.lab(U3, '23', 'BTN', L=5.08)
+# HV sense: +200V / (2x 1M + 22k) = 2.18 V on ADC6
+R47 = Rs(G, 'R47', 162.56, 97.79, '1M'); R48 = Rs(G, 'R48', 162.56, 105.41, '1M'); G.vcc(R47, '1', net='+200V')
+R49 = Rs(G, 'R49', 162.56, 113.03, '22k', R0603); C27 = Cs(G, 'C27', 172.72, 113.03, '10nF', C0603)
+G.wire(R48.p('2'), C27.p('1'), U3.p('19'))   # R47-R48-R49 pins touch end to end, as R41-R7-R8-R9
+G.gnd(R49, '2'); G.gnd(C27, '2'); G.label('HV_SENSE', 177.8, 109.22, 0)
+G.lab(U3, '24', 'MSF_LED', L=5.08)
+# BCD inputs of the K155ID1 are wired PB0=A, PB1=D, PB2=B, PB3=C so the four lines reach U5's pads (C, B, D, A from
+# top to bottom) without crossing; the firmware writes the BCD bits in this order.
+for pin, net, glob in (('12', 'BCD_A', 0), ('13', 'BCD_D', 0), ('14', 'BCD_B', 0), ('15', 'BCD_C', 0), ('16', 'MISO', 0), ('17', 'SCK', 0),
+                       ('32', 'AN1', 0), ('1', 'AN2', 0), ('9', 'AN3', 0), ('10', 'AN4', 0),   # AN3 on PD5, HV_EN on PD4: swapped for routing
+                       ('27', 'SDA', 0), ('28', 'SCL', 0), ('29', 'MCU_RESET', 0), ('30', 'MCU_RXD', 0), ('31', 'MCU_TXD', 0), ('2', 'HV_EN', 1)):
     G.lab(U3, pin, net, glob=bool(glob), L=5.08)
 Y1 = part(G, 'Device:Crystal', 'Y1', 238.76, 123.19, '16MHz', 'Crystal:Crystal_HC49-4H_Vertical', rot=90, flip_fields=True)
 C18 = Cs(G, 'C18', 256.54, 119.38, '22pF', C0603, rot=90); C19 = Cs(G, 'C19', 246.38, 127.0, '22pF', C0603, rot=90)
 G.wire(U3.p('7'), Y1.p('2'), C18.p('1')); G._power('GND', *C18.p('2'), rot=90)
-G.wire(U3.p('8'), (223.52, 121.92), (223.52, 127.0), Y1.p('1'), C19.p('1')); G._power('GND', *C19.p('2'), rot=90)
-G.label('XTAL1', 228.6, 119.38, 0); G.label('XTAL2', 228.6, 127.0, 0)
+G.wire(U3.p('8'), (231.14, 121.92), (231.14, 127.0), Y1.p('1'), C19.p('1')); G._power('GND', *C19.p('2'), rot=90)
+G.label('XTAL1', 228.6, 119.38, 0); G.label('XTAL2', 231.14, 127.0, 0)
 J3 = part(G, 'Connector_Generic:Conn_01x04', 'J3', 279.4, 129.54, 'MSF RX', 'Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical')
 R19 = Rs(G, 'R19', 261.62, 132.08, '1k', R0603, rot=90)
 G.wire(U3.p('25'), R19.p('1')); G.wire(R19.p('2'), J3.p('3'))
@@ -156,8 +169,13 @@ G.wire(J3.p('1'), (269.24, 127.0), (269.24, 114.3), R18.p('2')); G.wire((269.24,
 R13 = Rs(G, 'R13', 231.14, 170.18, '1k', R0603, rot=90)
 D3 = part(G, 'Device:LED', 'D3', 242.57, 170.18, 'RED', 'LED_SMD:LED_0603_1608Metric_Pad1.05x0.95mm_HandSolder', rot=180)
 G.wire(U3.p('11'), (223.52, 165.1), (223.52, 170.18), R13.p('1')); G.wire(R13.p('2'), D3.p('2')); G.gnd(D3, '1')
-J2 = part(G, 'Connector_Generic:Conn_02x03_Odd_Even', 'J2', 246.38, 187.96, 'ISP', 'Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical')
-G.lab(J2, '1', 'MISO'); G.lab(J2, '3', 'SCK'); G.lab(J2, '5', 'MCU_RESET'); G.lab(J2, '4', 'BCD_D'); G.vcc(J2, '2'); G.gnd(J2, '6')
+R50 = Rs(G, 'R50', 231.14, 180.34, '1k', R0603, rot=90)
+D5 = part(G, 'Device:LED', 'D5', 242.57, 180.34, 'GREEN', 'LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder', rot=180)
+G.wire((223.52, 180.34), R50.p('1')); G.label('MSF_LED', 223.52, 180.34, 180); G.wire(R50.p('2'), D5.p('2')); G.gnd(D5, '1')
+SW1 = part(G, 'Switch:SW_Push', 'SW1', 233.68, 190.5, 'BTN', 'Button_Switch_SMD:SW_SPST_TS-1088-xR020')   # spare button for development
+G.wire((223.52, 190.5), SW1.p('1')); G.label('BTN', 223.52, 190.5, 180); G.gnd(SW1, '2')
+J2 = part(G, 'Connector_Generic:Conn_02x03_Odd_Even', 'J2', 246.38, 203.2, 'ISP', 'Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical')
+G.lab(J2, '1', 'MISO'); G.lab(J2, '3', 'SCK'); G.lab(J2, '5', 'MCU_RESET'); G.lab(J2, '4', 'BCD_C'); G.vcc(J2, '2'); G.gnd(J2, '6')
 # --- RTC
 G.offset(-38.1, 0)
 dx, dy = 66.04, 15.24
@@ -199,9 +217,11 @@ for t in range(4):
     ra = Rs(G, f'R{33 + t}', ax + 7.62, ay, '10k', rot=90)
     rs = Rs(G, f'R{37 + t}', ax + 16.51, ay, '4.7k', rot=90)
     qh = part(G, 'Transistor_BJT:MMBTA92', f'Q{6 + t}', ax + 24.13, ay - 5.08, 'MMBTA92', 'Package_TO_SOT_SMD:SOT-23', rot=180)
-    G.wire(N.p('A'), ra.p('1')); G.wire(ra.p('2'), rs.p('1')); G.wire(rs.p('2'), qh.p('3')); G.vcc(qh, '2', net='+200V')
+    G.wire(N.p('A'), (ax + 2.54, ay), ra.p('1')); G.wire(ra.p('2'), rs.p('1')); G.wire(rs.p('2'), qh.p('3')); G.vcc(qh, '2', net='+200V')
+    rpd = Rs(G, f'R{43 + t}', ax + 2.54, ay + 6.35, '1M')     # anode pull-down: off tube's anode to 0 V (no ghosting)
+    G.wire((ax + 2.54, ay), rpd.p('1')); G.gnd(rpd, '2')
     bx, by = qh.p('1')
-    rbe = Rs(G, f'R{29 + t}', bx + 5.08, by - 3.81, '100k')
+    rbe = Rs(G, f'R{29 + t}', bx + 5.08, by - 3.81, '10k')
     rc = Rs(G, f'R{25 + t}', bx + 5.08, by + 3.81, '100k')
     G.wire(qh.p('1'), (bx + 5.08, by)); G.vcc(rbe, '1', net='+200V')
     ql = part(G, 'Transistor_BJT:MMBTA42', f'Q{2 + t}', bx + 2.54, by + 12.7, 'MMBTA42', 'Package_TO_SOT_SMD:SOT-23')
