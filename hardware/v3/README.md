@@ -1,14 +1,13 @@
 # Nixie clock v3: single board, multiplexed K155ID1 display
 
-Status: **schematic complete, PCB placed (96 × 63 mm, parts on both sides, 4× M3), not routed yet.**
-ERC: 0 errors / 0 warnings. DRC: no errors, schematic parity clean; one silkscreen warning (C26's reference
-at the board edge) and two missing LCSC fields (on C25/C26) are open until the final cleanup pass before
-routing. 109 footprints + 4 board-only holes.
+Status: **schematic complete, PCB routed (100 × 67 mm, two layers, parts on both sides, 4× M3) to IPC-2221
+spacing.** ERC: 0 errors / 0 warnings. DRC: 0 errors, 0 warnings, 0 unconnected, schematic parity clean.
+111 footprints + 4 board-only holes.
 
 v3 is [v2](../v2/README.md) with a different display driver. v2 drove each tube statically with
 5× 74HC595 + 40× MMBTA42 + 40 base resistors (90 parts). v3 **multiplexes** the tubes: one K155ID1
 (in a DIP socket, from stock) drives the cathodes of all four tubes, and four high-side switches pick
-which tube is lit. The display goes from 90 parts to 30, and the board from 115 × 87 mm to 96 × 63 mm
+which tube is lit. The display goes from 90 parts to 30, and the board from 115 × 87 mm to 100 × 67 mm
 (bulky hand-soldered parts on the back). The HV supply runs at **200 V**, as the IN-12A datasheet
 recommends, with a drain snubber and a split feedback divider.
 
@@ -34,7 +33,7 @@ Between the sheets: `USB_DP`, `USB_DM` and `HV_EN` (global labels), plus `+5V`, 
 | HV load | ~12 mA (all four tubes lit) | ~5 mA (one tube + anode-switch drive + divider) | Lighter load on the flyback and on USB |
 | Dimming | Not possible (`~OE` tied low) | Free: shorten each tube's on-time | Night dimming without blanking |
 | MCU pins | PB3/PB5/PB2 shift registers, PB0 chain loop-back | PB0–PB3 BCD to the K155ID1, PD2/PD3/PD4/PD6 anodes | See the pin map below |
-| Board | 115 × 87 mm, all parts on top, USB-C on the bottom edge | 96 × 63 mm, hand-soldered parts on the back, vertical USB-C on the back at the bottom centre, HV area outlined on the silkscreen | 40% less area; see Layout |
+| Board | 115 × 87 mm, all parts on top, USB-C on the bottom edge | 100 × 67 mm, hand-soldered parts on the back, vertical USB-C on the back at the bottom centre, HV area outlined on the silkscreen | 40% less area; see Layout |
 | Signal sheet | A1 | A2 | Smaller display section |
 
 ### Changes after the design review (2026-12-12)
@@ -200,7 +199,7 @@ unchanged from v2 are repeated here so this file stands on its own.
 
 | Decision | Why |
 |---|---|
-| **96 × 63 mm, tubes along the top, centred left-right, 20.3 mm pitch with a 25.4 mm gap between hours and minutes** | The tube row with the corner holes sets the width; everything else fits under the tubes on two sides |
+| **100 × 67 mm, tubes along the top, centred left-right, 20.3 mm pitch with a 25.4 mm gap between hours and minutes** | The tube row with the corner holes sets the width; everything else fits under the tubes on two sides. Placed at 96 × 63 mm first; grown by 4 mm each way so the strict IPC-2221 HV and cathode spacing could be routed on two layers (everything below the tube row moved down 4 mm) |
 | **JLCPCB-assembled parts on the top; hand-soldered parts on the back only where that saves space** | T1, C21 (supercap), R10, U4 (PCF8563), U1 (CH340C), J1 (USB-C) and F1 are on the back; that took the board from 115 × 78 to 96 × 63 mm. The other hand-soldered parts are on the top. Sides can still change during routing |
 | **Each tube's anode switch directly under it**: columns of emitter resistor + MMBTA42; base-emitter + collector resistor; 10k + 4.7k + MMBTA92 | Short HV anode path from the anode pin straight down the third column |
 | **K155ID1 socket standing vertically in the gap between hours and minutes**, C23 below it | Middle of the cathode bus: the 10 cathode nets reach the two left and two right tubes equally |
@@ -213,15 +212,15 @@ unchanged from v2 are repeated here so this file stands on its own.
 | **C25 (10 µF) directly below U2, C26 (100 nF) at its left edge** | VIN/INTVCC bypass with the shortest loop to the exposed-pad ground |
 | **Divider R41 → R7 → R8 → R9 in a row ending at U2's FBX pin** | High-impedance FBX node stays short; the 200 V end points away from the IC |
 | **Vertical USB-C on the back at the bottom centre (x = 48 mm, the board and case centre line), right of T1; polyfuse F1 on the back above it; TVS D1 and CC resistors R1/R2 on the top above it** | The cable plugs in from behind through the back cover. VBUS → F1 → T1's +5V pins and C11–C14 is a few mm, so the flyback's pulsed input current stays in the corner instead of crossing the logic ground |
-| **CH340C on the back beside J1, D+/D− pins facing it; C1 (VCC) and C2 (V3) on the top over its pins** | USB D+/D− are ~10 mm instead of ~55 mm. Route them as a pair on the back, away from T1's secondary pins (11/12) |
+| **CH340C on the back beside J1, turned so its pin 1 side faces the MCU; C1 (VCC) on the top over its supply pins, C2 (V3) and C3/R12 (auto-reset) beside it** | The serial lines arrive from the MCU on the side they leave from, and USB D+/D− (same side) run round the chip's far end to J1 without crossing them. A position next to the MCU was tried: it made D+/D− cross the far-west nets |
 | **Green MSF LED D5 + R50 beside the red LED D3 + R13, top right** | Both LEDs together |
 | **RTC: PCF8563 and supercap on the back; crystal, pull-ups, diode and resistor on the top** | The supercap sits between the N3 and N4 anode switches, its pins clear of both |
 | **16 MHz crystal on the top just below the MCU; ISP header on the top at the right edge** | Short crystal traces |
-| **HV area outlined on the top silkscreen** ("HV 200V"): from the top edge around the tubes, anode switches, anode pull-downs and K155ID1 socket, and down round the HV strip | Shows where 200 V is present; J3, USB-C and the logic are outside |
+| **HV area outlined on the top silkscreen** ("HV 200V"): from the top edge around the tubes, anode switches with their +200V emitters and the trunk's top-side stretch, anode pull-downs and K155ID1 socket, and down round the HV strip | Shows where 200 V is present on the top; J3, USB-C and the logic are outside. The line has short gaps where it would cross a pad or text |
 
-Silkscreen: reference designators are 1.0 mm, upright, beside their parts and clear of pads, other
-silkscreen and the board edge (C26's is still clipped by the edge). T1's footprint outline was moved
-inside its pads.
+Silkscreen: reference designators are 1.0 mm (0.8 mm where space is short), upright, beside their parts and
+clear of pads, other silkscreen and the board edge. R5, C6, C22, C25 and C28 have no free spot and are hidden
+on the silkscreen (they stay on the fab layer). T1's footprint outline was moved inside its pads.
 
 ### Routing rules (net classes in `nixie-v3.kicad_pro`)
 
@@ -248,8 +247,18 @@ C9/C10 1.8 mm, R47 1.6 mm. Board-wide minimums: clearance 0.15, track 0.2, via 0
 hole-to-hole 0.25, copper to edge 0.5 mm. The LT3757's exposed-pad holes are 0.3 mm in 0.7 mm pads
 (0.2 mm annular ring, and the exposed pad copper around them is wider still).
 
-Ground: a GND pour on both layers after routing, stitched with vias; kept 1.25 mm from HV conductors and
-0.8 mm from HV pads by the rules above.
+Ground: a GND pour on both layers, stitched with vias; kept 1.25 mm from HV conductors and 0.8 mm from HV
+pads by the rules above.
+
+### Routing
+
+| Decision | Why |
+|---|---|
+| **+200V trunk on the back from the HV strip west to Q6/Q7, south of the K155ID1, up its right-hand side and east along y = 139 mm to Q8/Q9; the stretch over the MCU's north side (x 170–181 mm) is on the top** | Kept out of the RTC/serial area (it used to pass between the PCF8563 and its crystal). On the top stretch the MCU's lines cross it on the back without vias |
+| **MCU fan-out planned by hand** | The bottom-row pins (AN3, AN4, BCD) must go north and cross the west-bound serial, I2C, RESET, AN1, AN2 and HV_EN lines. They drop to the back through vias inside and just below the chip and run north under it; the west-bound lines leave the top row on the top in a 0.7 mm staircase and change to the back west of the chip |
+| **BCD wired PB0 = A, PB1 = D, PB2 = B, PB3 = C** | The four lines then reach the K155ID1's pads (C, B, D, A from top to bottom) without crossing. See the pin map |
+| **C15 is the +5V bulk cap near TP2; C28 (AREF) 7.5 mm and C23 (K155ID1) 15 mm from their pins** | No room closer: the AREF side of the MCU carries the button, LED and ISP lines, and the K155ID1's supply pin is boxed in by cathode lines on both layers. AREF is a DC node, and C23 sits on the K155ID1's +5V feed |
+| **R44 (N2's anode pull-down) on N2's anode line below the tube** | Its old spot was a ground island fenced in by cathode lines |
 
 ## How v3 was generated
 
@@ -360,16 +369,18 @@ Plan: order **5 PCBs from JLCPCB with 2 assembled** (economic PCBA). `bom-v3.csv
   Eaton KR-5R5V224-R supercap (0.22 F 5.5 V, 5 mm pitch; RS 180-4260, Farnell 2909048), 2×3 ISP pin header,
   Canaduino MSF receiver module.
 
-Only parts whose Source starts with "JLCPCB" go into the JLCPCB BOM/placement files.
+Only parts whose Source starts with "JLCPCB" go into the JLCPCB BOM/placement files: every other part is
+marked "exclude from position files" on the board, so `kicad-cli pcb export pos` lists just the 86 JLCPCB
+parts, all on the top.
 Every part has `LCSC`, `MPN` and `Source` fields in the schematic and on its footprint (hidden on the PCB).
 
 ## Not done yet / to decide
 
-1. **PCB routing**, with the net classes listed under Layout and a GND pour.
-2. **Firmware changes for v3:** the multiplex interrupt above, `HV_EN` and the start-up order, HV watch on
-   ADC6, PCF8563 driver, LEDs on PD7 and PC1, receiver PDN power-cycling, watchdog.
-3. **First-board measurements:** tube brightness at ~4 mA peak; Q1 drain ringing; +200V droop while multiplexing.
-4. **Case:** the tubes stand higher in pin sockets (collar 1.8 mm + 5 mm socket under the tube base): measure a
+1. **Firmware changes for v3:** the multiplex interrupt above, `HV_EN` and the start-up order, HV watch on
+   ADC6, PCF8563 driver, LEDs on PD7 and PC1, receiver PDN power-cycling, watchdog, and the `bcd_out` table
+   for the BCD bit order.
+2. **First-board measurements:** tube brightness at ~4 mA peak; Q1 drain ringing; +200V droop while multiplexing.
+3. **Case:** the tubes stand higher in pin sockets (collar 1.8 mm + 5 mm socket under the tube base): measure a
    tube in its sockets and set `TUBE_H` in `case/build_case.py` before cutting.
-5. **Supercap footprint:** `CP_Radial_D12.5mm_P5.00mm` fits common 11.5 mm coin supercaps with
+4. **Supercap footprint:** `CP_Radial_D12.5mm_P5.00mm` fits common 11.5 mm coin supercaps with
    5.0/5.08 mm pitch. Check against the part you buy.

@@ -16,7 +16,7 @@ parts in hand; see *Check before cutting*.
 Styled after the walnut IN-12 clocks sold by SM Components: a solid walnut block with soft rounded edges,
 and the tubes standing in a recessed band behind a frame.
 
-- **Size:** block 114 W × 87 H × 61 D mm; on its feet, 114 × 98 × 71 mm, tilted back 8°.
+- **Size:** block 118 W × 91 H × 61 D mm; on its feet, 121 × 104 × 72 mm, tilted back 8°.
   R20 corners seen from the front, 5 mm round-overs front and back.
 - **Tubes:** the band is 14 mm deep with a 5 mm wooden panel at the back. The tubes come through one
   opening per pair (the tubes in a pair are 20.3 mm apart, with no room for wood between them) and stand
@@ -34,8 +34,8 @@ and the tubes standing in a recessed band behind a frame.
   or more).
 - **Feet:** Ø10 brass. The front pair is 10.7 mm and the rear pair 5 mm, which gives the 8° tilt; set
   `TILT = 0` for a level clock. They screw into M3 inserts.
-- **Why it is this tall:** the tubes are 12 mm from the top edge of the 63 mm board, so the case needs
-  about 45 mm of solid face below the tubes. With the tubes in the middle of the board it could be about
+- **Why it is this tall:** the tubes are 12 mm from the top edge of the 67 mm board, so the case needs
+  about 49 mm of solid face below the tubes. With the tubes in the middle of the board it could be about
   60 mm tall, like the reference clocks.
 
 ## MSF receiver: Canaduino 60 kHz V3
@@ -49,8 +49,8 @@ M2 screws:
   and below the tubes. That space is empty anyway because of the board's height. It runs right from just
   past T1's right edge, so it doesn't overlap the transformer left to right, and it sits as high as the
   space allows. Two snap-in saddles hold the core near its ends, clear of the coil.
-- **Distances:** 7 mm to the nearest part on the front of the PCB, 11 mm from the coil to the board, and
-  17 mm to T1, with the board between them. The datasheet asks for as much distance as possible from
+- **Distances:** 8 mm to the nearest part on the front of the PCB, 11 mm from the coil to the board, and
+  18 mm to T1, with the board between them. The datasheet asks for as much distance as possible from
   ground planes and noise sources, so this is the weak point of a case this compact. In its favour: the
   rod runs parallel to the board, as the datasheet wants, and the firmware can switch the HV off
   (`HV_EN`) while it syncs, which stops the flyback altogether.
