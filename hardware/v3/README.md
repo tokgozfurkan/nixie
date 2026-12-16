@@ -207,9 +207,10 @@ unchanged from v2 are repeated here so this file stands on its own.
 | **Flyback in the bottom-left; MSF connector J3 in the top-right corner beside N4** | Maximum distance between the noise source and the receiver lead |
 | **T1 on the back with its drain pins under Q1's tab; Q1, U2 and their passives on the top** | Q1's gate and source leads face away from T1, so Q1 and U2 stay on top: the gate trace is ~6 mm, as on v2. The drain joins T1 through vias beside the tab |
 | **Snubber R42 + C24 beside Q1's tab, over T1's drain pins** | Shortest loop from the drain node to ground |
-| **Input caps C11–C14 on the top, directly over T1's +5V pins**; sense resistor R10 on the back under Q1's source lead | The primary loop closes through the board, over the transformer, instead of around it |
+| **Compensation row C7 → R5 → C6 east of U2, C7 first** | C7 (100 pF, the high-frequency pole) sits at the VC pin; the VC trace is ~4 mm to R5. R9's ground pad is no longer fenced in by a VC run |
+| **Input caps C11–C14 on the top, over T1's body next to its +5V pins**, each with its own via down to the back +5V bus that feeds T1.7–T1.10; sense resistor R10 on the back under Q1's source lead | The primary loop closes through the board, over the transformer, instead of around it |
 | **HV strip on the top between the input caps and J1: D2 (vertical, anode over T1's secondary pin), C9, C10, TP1, then the HV-sense divider R47/R48/R49** | Short secondary loop through a via. The strip lies between the 5 V input caps and J1's shell legs, ≥ 1.4 mm from both; +200 V goes up to the anode switches (on the back if the top is crowded). The divider's 200 V and 2 V pads sit 1.35 mm apart, and C27 is at the ADC6 pin |
-| **C25 (10 µF) directly below U2, C26 (100 nF) at its left edge** | VIN/INTVCC bypass with the shortest loop to the exposed-pad ground |
+| **C25 (10 µF) directly below U2, C26 (100 nF) at its left edge**; both ground pads solid to the pour, each with a ground via beside it | VIN/INTVCC bypass. The +5V bar to U2's supply pins runs between C25's ground pad and the exposed pad on the top, so C25's ground returns through its via and the back pour under the exposed pad (~4 mm) |
 | **Divider R41 → R7 → R8 → R9 in a row ending at U2's FBX pin** | High-impedance FBX node stays short; the 200 V end points away from the IC |
 | **Vertical USB-C on the back at the bottom centre (x = 48 mm, the board and case centre line), right of T1; polyfuse F1 on the back above it; TVS D1 and CC resistors R1/R2 on the top above it** | The cable plugs in from behind through the back cover. VBUS → F1 → T1's +5V pins and C11–C14 is a few mm, so the flyback's pulsed input current stays in the corner instead of crossing the logic ground |
 | **CH340C on the back beside J1, turned so its pin 1 side faces the MCU; C1 (VCC) on the top over its supply pins, C2 (V3) and C3/R12 (auto-reset) beside it** | The serial lines arrive from the MCU on the side they leave from, and USB D+/D− (same side) run round the chip's far end to J1 without crossing them. A position next to the MCU was tried: it made D+/D− cross the far-west nets |
@@ -219,7 +220,7 @@ unchanged from v2 are repeated here so this file stands on its own.
 | **HV area outlined on the top silkscreen** ("HV 200V"): from the top edge around the tubes, anode switches with their +200V emitters and the trunk's top-side stretch, anode pull-downs and K155ID1 socket, and down round the HV strip | Shows where 200 V is present on the top; J3, USB-C and the logic are outside. The line has short gaps where it would cross a pad or text |
 
 Silkscreen: reference designators are 1.0 mm (0.8 mm where space is short), upright, beside their parts and
-clear of pads, other silkscreen and the board edge. R5, C6, C22, C25 and C28 have no free spot and are hidden
+clear of pads, other silkscreen and the board edge. R5, C6, C7, C22, C25, C28 and R11 have no free spot and are hidden
 on the silkscreen (they stay on the fab layer). T1's footprint outline was moved inside its pads.
 
 ### Routing rules (net classes in `nixie-v3.kicad_pro`)
@@ -232,7 +233,7 @@ pad holes ≥ 0.45 mm apart (via holes 0.2 mm), copper 0.2 mm from a routed edge
 |---|---|---|---|---|---|
 | Default | everything else | 0.25 | 0.2 | 0.7 / 0.3 | Logic, ≤ 5 V, mA. 0.25 mm carries 0.88 A at +10 °C |
 | Power | GND, +5V, VBUS, Q1 source | 0.6 | 0.2 | 0.8 / 0.4 | ~0.35 A normal, 1.1 A at the polyfuse's hold current: 0.6 mm carries 1.65 A at +10 °C; 60 mm drops 54 mV at 1.1 A |
-| SW | Q1 drain (switch node) | 1.0 | 0.5 pads / **0.6** conductors | 0.8 / 0.4 | 1.5 A peak / 0.47 A RMS primary current (2.4 A capacity); width is for low loop inductance. Rings to ~60–80 V: IPC-2221 51–100 V, A6 = 0.5 mm, B2 = 0.6 mm |
+| SW | Q1 drain (switch node) and the snubber midpoint (R42/C24, it follows the drain at the ring frequency) | 1.0 | 0.5 pads / **0.6** conductors | 0.8 / 0.4 | 1.5 A peak / 0.47 A RMS primary current (2.4 A capacity); width is for low loop inductance. Rings to ~60–80 V: IPC-2221 51–100 V, A6 = 0.5 mm, B2 = 0.6 mm |
 | HV | +200V, anodes, PNP base/collector, NPN collector, 10k/4.7k junctions, D2 anode (up to ~250 V), R41/R47 divider midpoints | 0.3 | 0.8 pads / **1.25** conductors | 0.8 / 0.4 | IPC-2221 Table 6-1, 151–300 V: A6 (uncoated component leads and terminations) 0.8 mm, B2 (uncoated external conductors) 1.25 mm. Currents are ≤ 5 mA |
 | Cathode | K0–K9 | 0.25 | 0.5 pads / **0.6** conductors | 0.7 / 0.3 | Off cathodes float up to the K155ID1's ~60 V clamp: IPC-2221 51–100 V, A6 = 0.5 mm, B2 = 0.6 mm |
 
@@ -248,7 +249,9 @@ hole-to-hole 0.25, copper to edge 0.5 mm. The LT3757's exposed-pad holes are 0.3
 (0.2 mm annular ring, and the exposed pad copper around them is wider still).
 
 Ground: a GND pour on both layers, stitched with vias; kept 1.25 mm from HV conductors and 0.8 mm from HV
-pads by the rules above.
+pads by the rules above. Every pour region that holds a ground pin reaches the rest of GND through at least
+two vias or plated holes (the MCU, CH340C, RTC, supercap and crystal areas were checked one by one); the only
+single link left is a 4.7 mm² sliver on U5 pin 12.
 
 ### Routing
 
@@ -260,7 +263,10 @@ pads by the rules above.
 | **C15 is the +5V bulk cap near TP2; C28 (AREF) 7.5 mm and C23 (K155ID1) 15 mm from their pins** | No room closer: the AREF side of the MCU carries the button, LED and ISP lines, and the K155ID1's supply pin is boxed in by cathode lines on both layers. AREF is a DC node, and C23 sits on the K155ID1's +5V feed |
 | **R44 (N2's anode pull-down) on N2's anode line below the tube** | Its old spot was a ground island fenced in by cathode lines |
 | **No vias in SMD pads, except in the flyback power stage** | A via in a pad wicks solder away from the joint. The exceptions are deliberate: Q1's source lead and R10 (back) share vias, R10's ground end has two return vias, and Q1's drain reaches T1's drain pins (back) through vias in them, all hand-soldered with an iron, to keep the primary loop short |
-| **USB D+/D− cross between J1's pad rows: D+ on the back, D− through one via in the gap between the rows** | The gap (1.14 mm) takes a 0.7 mm via 0.22 mm clear of the pads. D+ ≈ 21 mm, D− ≈ 17 mm, fine at 12 Mb/s |
+| **USB D+/D− cross between J1's pad rows: D+ on the back, D− through one via in the gap between the rows** | The gap (1.14 mm) takes a 0.7 mm via 0.22 mm clear of the pads. D+ ≈ 20 mm (2 vias), D− ≈ 29 mm (3 vias); the 8.5 mm mismatch is ~50 ps, irrelevant at 12 Mb/s full speed |
+| **Flyback controller's west side: R11 turned so its SENSE pad faces U2; SENSE runs on the back west of HV_SHDN** | SENSE (filtered by R11/C8, C8 at the pin) goes R11 → via → back → via → U2.6 with no crossing; HV_SHDN has 3 vias. The Kelvin tap from R10's top end reaches R11 with one back track |
+| **HV_EN runs up x = 166.6 mm east of the CH340C's C2** | Leaves room for V3 (U1.4 → C2) to need one via |
+| **USB-C VBUS tracks necked to 0.4 mm inside J1's pad field** | The 0.5 mm wide USB-C pads stay their own width in the mask opening; the 0.6 mm track resumes outside the rows |
 | **Branches of +5V to single ICs are 0.3–0.4 mm** | They carry tens of mA; 0.3 mm carries ~1 A at +10 °C. The input path (VBUS, F1, the flyback primary) keeps the Power and SW widths |
 
 ## How v3 was generated
@@ -294,16 +300,21 @@ Don't rerun `mkpcb.py`: it rebuilds the board from scratch and throws away the p
 | PB1 | `BCD_D` → K155ID1 D (pin 4) | PD3 | `AN2` → tube N2 (hours units) |
 | PB2 | `BCD_B` → K155ID1 B (pin 6) | PD5 | `AN3` → tube N3 (minutes tens) |
 | PB3 (MOSI) | `BCD_C` → K155ID1 C (pin 7); also ISP MOSI | PD6 | `AN4` → tube N4 (minutes units) |
-| PB4 (MISO) | ISP only | PB5 (SCK) | ISP only |
+| PB4 (MISO) | Status LED, red D3 (R13 1 kΩ; Arduino D12); also ISP MISO | PB5 (SCK) | ISP only |
 | PC2 | MSF /OUT in (via R19 1 kΩ) | PC3 | MSF PDN out (R20 100 kΩ pull-down = receiver on) |
 | PC4/PC5 | SDA/SCL → PCF8563 (address 0x51) | PD4 | `HV_EN` → LT3757 SHDN (high = HV on) |
-| PD7 | Status LED, red D3 (R13 1 kΩ) | PD0/PD1 | UART ↔ CH340C |
+| PD7 | Free (no connection) | PD0/PD1 | UART ↔ CH340C |
 | PC1 | `MSF_LED`, green D5 (R50 1 kΩ, ~2 mA) | ADC6 | `HV_SENSE`: +200V / 91.9 (2.18 V at 200 V), 10 nF filter |
 | PC6 | RESET (R12 pull-up, DTR auto-reset, ISP) | PB6/PB7 | 16 MHz crystal |
 | PC0 | `BTN`, SW1 to GND (use the internal pull-up; a developer button, not for the end user) | ADC7 | Free (analog only, e.g. a light sensor for automatic dimming) |
 
 AN3 is on PD5 and HV_EN on PD4 (swapped during PCB routing so HV_EN leaves the MCU on the side facing the
 LT3757). Both are plain on/off outputs, so no timer or interrupt feature is lost.
+
+The status LED is on PB4/MISO, not PD7 (moved in the layout review: from PD7 its line ran 41 mm with four
+vias, one of them between the 16 MHz crystal's pins; to J2.1 it is 5 mm on the top). An LED on an ISP line is
+normal Arduino practice (D13 = SCK on an Uno). It flickers while a programmer is connected, and the 1 kΩ load
+(~3 mA) is well within what an ISP programmer drives.
 
 The BCD bits are wired out of order (PB0 = A, PB1 = D, PB2 = B, PB3 = C) so the four lines reach the K155ID1's
 pads without crossing. All four were already BCD outputs, so nothing changes electrically: the ATmega328P
@@ -351,7 +362,7 @@ R20 changed.
   leave one tube lit at DC.
 - **Tube care:** keep the hourly anti-poisoning cycle; blank or dim at night.
 - Also needed (as for v2): the PCF8563 driver (disable CLKOUT, which defaults to 32.768 kHz), the LED on
-  PD7 and receiver PDN power-cycling. The v1 firmware's BCD output needs the `bcd_out` table above (v3 wires
+  PB4 (D12) and receiver PDN power-cycling. The v1 firmware's BCD output needs the `bcd_out` table above (v3 wires
   the BCD bits out of order).
 
 ## Bill of materials and ordering
@@ -380,7 +391,7 @@ Every part has `LCSC`, `MPN` and `Source` fields in the schematic and on its foo
 ## Not done yet / to decide
 
 1. **Firmware changes for v3:** the multiplex interrupt above, `HV_EN` and the start-up order, HV watch on
-   ADC6, PCF8563 driver, LEDs on PD7 and PC1, receiver PDN power-cycling, watchdog, and the `bcd_out` table
+   ADC6, PCF8563 driver, LEDs on PB4 and PC1, receiver PDN power-cycling, watchdog, and the `bcd_out` table
    for the BCD bit order.
 2. **First-board measurements:** tube brightness at ~4 mA peak; Q1 drain ringing; +200V droop while multiplexing.
 3. **Case:** the tubes stand higher in pin sockets (collar 1.8 mm + 5 mm socket under the tube base): measure a

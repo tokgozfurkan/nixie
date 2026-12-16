@@ -722,6 +722,10 @@
       {
         "netclass": "Cathode",
         "pattern": "/Signal/K9"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "Net-(C24-Pad2)"
       }
     ]
   },
