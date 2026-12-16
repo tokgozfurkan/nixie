@@ -259,6 +259,9 @@ pads by the rules above.
 | **BCD wired PB0 = A, PB1 = D, PB2 = B, PB3 = C** | The four lines then reach the K155ID1's pads (C, B, D, A from top to bottom) without crossing. See the pin map |
 | **C15 is the +5V bulk cap near TP2; C28 (AREF) 7.5 mm and C23 (K155ID1) 15 mm from their pins** | No room closer: the AREF side of the MCU carries the button, LED and ISP lines, and the K155ID1's supply pin is boxed in by cathode lines on both layers. AREF is a DC node, and C23 sits on the K155ID1's +5V feed |
 | **R44 (N2's anode pull-down) on N2's anode line below the tube** | Its old spot was a ground island fenced in by cathode lines |
+| **No vias in SMD pads, except in the flyback power stage** | A via in a pad wicks solder away from the joint. The exceptions are deliberate: Q1's source lead and R10 (back) share vias, R10's ground end has two return vias, and Q1's drain reaches T1's drain pins (back) through vias in them, all hand-soldered with an iron, to keep the primary loop short |
+| **USB D+/D− cross between J1's pad rows: D+ on the back, D− through one via in the gap between the rows** | The gap (1.14 mm) takes a 0.7 mm via 0.22 mm clear of the pads. D+ ≈ 21 mm, D− ≈ 17 mm, fine at 12 Mb/s |
+| **Branches of +5V to single ICs are 0.3–0.4 mm** | They carry tens of mA; 0.3 mm carries ~1 A at +10 °C. The input path (VBUS, F1, the flyback primary) keeps the Power and SW widths |
 
 ## How v3 was generated
 
