@@ -42,6 +42,7 @@
 "Owned stock (hand-solder)","1","IRLR3110Z","Q1","Package_TO_SOT_SMD:TO-252-2","C67277","IRLR3110ZTRPBF"
 "Owned stock (hand-solder)","1","140k","R6","Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder","C229316","AC1206FR-07140KL"
 "Owned stock (hand-solder)","1","20m","R10","Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder","C7467448","FRL2512JR020TS"
+"Owned stock (hand-solder)","1","0","R51","Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder","C280031","CR-06JL7----0R"
 "Owned stock (hand-solder)","1","DA2032-AL","T1","nixie_v3:DA2032","C7938441","Coilcraft DA2032-AL"
 "Owned stock (hand-solder)","1","LT3757","U2","nixie_v3:MSOP-10-1EP_LT3757_HandSolder","C117124","LT3757"
 "Owned stock (hand-solder)","1","K155ID1","U5","Package_DIP:DIP-16_W7.62mm_Socket","","K155ID1 (in a DIP-16 socket)"

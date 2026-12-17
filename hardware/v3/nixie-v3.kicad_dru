@@ -45,3 +45,9 @@
 (rule "IPC B2 HV (151-300 V)"
 	(condition "(A.NetClass == 'HV' || B.NetClass == 'HV') && A.Type != 'Pad' && B.Type != 'Pad'")
 	(constraint clearance (min 1.25mm)))
+
+# TP6 (PD7 debug pad) is a bare pad just beyond U3's pin tips, inside the QFP's courtyard but clear of its body
+(rule "TP6 inside the MCU courtyard"
+  (condition "A.Reference == 'TP6' && B.Reference == 'U3'")
+  (constraint courtyard_clearance)
+  (severity ignore))

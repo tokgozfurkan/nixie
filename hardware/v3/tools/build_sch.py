@@ -48,7 +48,8 @@ S('D2', 'C962640', 'RFN1LAM6STR', OWN); S('R10', 'C7467448', 'FRL2512JR020TS', O
 S('R6', 'C229316', 'AC1206FR-07140KL', OWN); S('U5', '', 'K155ID1 (in a DIP-16 socket)', OWN); S('Y1', 'C5265724', 'HY16M49SOB2T02', OWN); S('J3', 'C5146764', 'X5511FV-04-C30D743-0743', OWN)
 # bought separately
 S(rng('N', 1, 4), '', 'IN-12A', HAND); S('C21', '', '0.22F 5.5V supercap, 11.5mm coin, 5mm pitch', HAND)
-S('J2', '', '2x3 pin header 2.54 mm', HAND); S(['TP1', 'TP2', 'TP3'], '', 'test pad', 'PCB only')
+S('J2', '', '2x3 pin header 2.54 mm', HAND); S(['TP1', 'TP2', 'TP3', 'TP4', 'TP5', 'TP6'], '', 'test pad', 'PCB only')
+S('R51', 'C280031', 'CR-06JL7----0R', OWN)   # fit after HV bring-up (README)
 C0805 = 'Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder'
 
 
@@ -98,7 +99,7 @@ P.wire(U2.p('6'), (208.28, 152.4), R11.p('1')); P.gnd(C8, '2')
 R10 = Rs(P, 'R10', 220.98, 156.21, '20m', R2512); P.wire(R11.p('2'), (220.98, 152.4)); P.wire(Q1.p('3'), (220.98, 152.4)); P.gnd(R10, '2')
 R9 = Rs(P, 'R9', 238.76, 171.45, '10k'); R8 = Rs(P, 'R8', 238.76, 163.83, '220k', R0603); R7 = Rs(P, 'R7', 238.76, 156.21, '510k', R0805)
 R41 = Rs(P, 'R41', 238.76, 148.59, '510k', R0805)
-P.wire(U2.p('2'), (238.76, 167.64)); P.gnd(R9, '2'); P.vcc(R41, '1', net='+200V')
+P.wire(U2.p('2'), (238.76, 167.64)); P.gnd(R9, '2'); P.lab(R41, '1', 'HV_RAW')   # divider stays on the supply side of the R51 link
 T1 = part(P, 'nixie_v3:DA2032-AL', 'T1', 246.38, 119.38, 'DA2032-AL', 'nixie_v3:DA2032')
 P.wire(T1.p('10'), T1.p('9')); P.wire(T1.p('9'), T1.p('8')); P.wire(T1.p('8'), T1.p('7'))
 P.wire(T1.p('10'), (228.6, 101.6)); P.power('+5V', 228.6, 101.6)
@@ -112,8 +113,15 @@ D2 = part(P, 'Device:D', 'D2', 271.78, 114.3, 'RFN1LAM6S', 'Diode_SMD:D_SOD-128'
 P.wire(T1.p('12'), D2.p('2')); P.gnd(T1, '1')
 P.wire(D2.p('1'), (281.94, 114.3), (299.72, 114.3), (312.42, 114.3), (320.04, 114.3), (327.66, 114.3))
 C9 = Cs(P, 'C9', 281.94, 118.11, '220nF 250V'); C10 = Cs(P, 'C10', 299.72, 118.11, '220nF 250V'); P.gnd(C9, '2'); P.gnd(C10, '2')
-P.power('+200V', 312.42, 114.3); P.power('PWR_FLAG', 320.04, 114.3, rot=180)
+P.label('HV_RAW', 320.04, 114.3, 0)
+# R51: 0R link from the supply to the display's +200V. Left out for flyback bring-up (the feedback divider R41 is on the
+# supply side, so the output stays regulated) and to isolate a fault in the anode switches.
+R51 = Rs(P, 'R51', 312.42, 110.49, '0')
+P.wire(R51.p('1'), (312.42, 104.14), (325.12, 104.14)); P.power('+200V', 312.42, 104.14); P.power('PWR_FLAG', 325.12, 104.14, rot=180)
 part(P, 'Connector:TestPoint', 'TP1', 327.66, 114.3, 'HV', 'TestPoint:TestPoint_Pad_D1.5mm', in_bom=False)
+# scope ground points beside the flyback (probe-tip ground springs): TP4 south of Q1, TP5 west of R11
+for i, x in ((4, 337.82), (5, 345.44)):
+    t = part(P, 'Connector:TestPoint', f'TP{i}', x, 124.46, 'GND', 'TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm', in_bom=False); P.gnd(t, '1')
 P.text('USB INPUT', 25.4, 71.12, 2.5); P.text('HV SUPPLY', 157.48, 78.74, 2.5)
 pj, pp, pt = P.render()
 
@@ -169,7 +177,8 @@ G.wire(J3.p('1'), (269.24, 127.0), (269.24, 114.3), R18.p('2')); G.wire((269.24,
 R13 = Rs(G, 'R13', 231.14, 170.18, '1k', R0603, rot=90)
 D3 = part(G, 'Device:LED', 'D3', 242.57, 170.18, 'RED', 'LED_SMD:LED_0603_1608Metric_Pad1.05x0.95mm_HandSolder', rot=180)
 # Status LED on PB4/MISO (moved from PD7 in layout review: a short route to J2.1 instead of 41 mm past the crystal)
-G.nc(U3, '11')
+G.lab(U3, '11', 'DBG')   # PD7: spare pin on test pad TP6, for timing measurements
+TP6 = part(G, 'Connector:TestPoint', 'TP6', 228.6, 160.02, 'DBG', 'TestPoint:TestPoint_Pad_D1.0mm', in_bom=False); G.lab(TP6, '1', 'DBG')
 G.wire((223.52, 170.18), R13.p('1')); G.label('MISO', 223.52, 170.18, 180); G.wire(R13.p('2'), D3.p('2')); G.gnd(D3, '1')
 R50 = Rs(G, 'R50', 231.14, 180.34, '1k', R0603, rot=90)
 D5 = part(G, 'Device:LED', 'D5', 242.57, 180.34, 'GREEN', 'LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder', rot=180)

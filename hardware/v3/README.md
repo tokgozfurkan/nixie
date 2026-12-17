@@ -212,6 +212,7 @@ unchanged from v2 are repeated here so this file stands on its own.
 | **Input caps C11–C14 on the top, over T1's body next to its +5V pins**, each with its own via down to the back +5V bus that feeds T1.7–T1.10; sense resistor R10 on the back under Q1's source lead | The primary loop closes through the board, over the transformer, instead of around it |
 | **HV strip on the top between the input caps and J1: D2 (vertical, anode over T1's secondary pin), C9, C10, TP1, then the HV-sense divider R47/R48/R49** | Short secondary loop through a via. The strip lies between the 5 V input caps and J1's shell legs, ≥ 1.4 mm from both; +200 V goes up to the anode switches (on the back if the top is crowded). The divider's 200 V and 2 V pads sit 1.35 mm apart, and C27 is at the ADC6 pin |
 | **C25 (10 µF) directly below U2, C26 (100 nF) at its left edge**; both ground pads solid to the pour, each with a ground via beside it | VIN/INTVCC bypass. The +5V bar to U2's supply pins runs between C25's ground pad and the exposed pad on the top, so C25's ground returns through its via and the back pour under the exposed pad (~4 mm) |
+| **HV link R51 (0 Ω 1206, hand-fitted) at the top of the HV strip, between the supply (`HV_RAW`: D2, C9, C10, TP1, R41) and the display's +200V** | With R51 out the flyback runs on its own: its feedback divider R41 is on the supply side, so the output stays regulated, while the anode switches and the HV-sense divider R47 are dead. Also isolates a fault in the anode switches |
 | **Divider R41 → R7 → R8 → R9 in a row ending at U2's FBX pin** | High-impedance FBX node stays short; the 200 V end points away from the IC |
 | **Vertical USB-C on the back at the bottom centre (x = 48 mm, the board and case centre line), right of T1; polyfuse F1 on the back above it; TVS D1 and CC resistors R1/R2 on the top above it** | The cable plugs in from behind through the back cover. VBUS → F1 → T1's +5V pins and C11–C14 is a few mm, so the flyback's pulsed input current stays in the corner instead of crossing the logic ground |
 | **CH340C on the back beside J1, turned so its pin 1 side faces the MCU; C1 (VCC) on the top over its supply pins, C2 (V3) and C3/R12 (auto-reset) beside it** | The serial lines arrive from the MCU on the side they leave from, and USB D+/D− (same side) run round the chip's far end to J1 without crossing them. A position next to the MCU was tried: it made D+/D− cross the far-west nets |
@@ -222,7 +223,9 @@ unchanged from v2 are repeated here so this file stands on its own.
 
 Silkscreen: reference designators are 1.0 mm (0.8 mm where space is short), upright, beside their parts and
 clear of pads, other silkscreen and the board edge. R5, C6, C7, C22, C25, C28 and R11 have no free spot and are hidden
-on the silkscreen (they stay on the fab layer). T1's footprint outline was moved inside its pads.
+on the silkscreen (they stay on the fab layer). T1's footprint outline was moved inside its pads. The test pads
+are labelled by function instead of reference (200V, +5V, GND), plus G at Q1's gate lead, SNS at R11's sense pad,
+STATUS and MSF at the LEDs. TP6 has no room for a label.
 
 ### Routing rules (net classes in `nixie-v3.kicad_pro`)
 
@@ -235,7 +238,7 @@ pad holes ≥ 0.45 mm apart (via holes 0.2 mm), copper 0.2 mm from a routed edge
 | Default | everything else | 0.25 | 0.2 | 0.7 / 0.3 | Logic, ≤ 5 V, mA. 0.25 mm carries 0.88 A at +10 °C |
 | Power | GND, +5V, VBUS, Q1 source | 0.6 | 0.2 | 0.8 / 0.4 | ~0.35 A normal, 1.1 A at the polyfuse's hold current: 0.6 mm carries 1.65 A at +10 °C; 60 mm drops 54 mV at 1.1 A |
 | SW | Q1 drain (switch node) and the snubber midpoint (R42/C24, it follows the drain at the ring frequency) | 1.0 | 0.5 pads / **0.6** conductors | 0.8 / 0.4 | 1.5 A peak / 0.47 A RMS primary current (2.4 A capacity); width is for low loop inductance. Rings to ~60–80 V: IPC-2221 51–100 V, A6 = 0.5 mm, B2 = 0.6 mm |
-| HV | +200V, anodes, PNP base/collector, NPN collector, 10k/4.7k junctions, D2 anode (up to ~250 V), R41/R47 divider midpoints | 0.3 | 0.8 pads / **1.25** conductors | 0.8 / 0.4 | IPC-2221 Table 6-1, 151–300 V: A6 (uncoated component leads and terminations) 0.8 mm, B2 (uncoated external conductors) 1.25 mm. Currents are ≤ 5 mA |
+| HV | +200V, `HV_RAW` (supply side of the R51 link), anodes, PNP base/collector, NPN collector, 10k/4.7k junctions, D2 anode (up to ~250 V), R41/R47 divider midpoints | 0.3 | 0.8 pads / **1.25** conductors | 0.8 / 0.4 | IPC-2221 Table 6-1, 151–300 V: A6 (uncoated component leads and terminations) 0.8 mm, B2 (uncoated external conductors) 1.25 mm. Currents are ≤ 5 mA |
 | Cathode | K0–K9 | 0.25 | 0.5 pads / **0.6** conductors | 0.7 / 0.3 | Off cathodes float up to the K155ID1's ~60 V clamp: IPC-2221 51–100 V, A6 = 0.5 mm, B2 = 0.6 mm |
 
 The board is not conformally coated and the solder mask is not counted as a coating, so the uncoated
@@ -268,7 +271,20 @@ single link left is a 4.7 mm² sliver on U5 pin 12.
 | **Flyback controller's west side: R11 turned so its SENSE pad faces U2; SENSE runs on the back west of HV_SHDN** | SENSE (filtered by R11/C8, C8 at the pin) goes R11 → via → back → via → U2.6 with no crossing; HV_SHDN has 3 vias. The Kelvin tap from R10's top end reaches R11 with one back track |
 | **HV_EN runs up x = 166.6 mm east of the CH340C's C2** | Leaves room for V3 (U1.4 → C2) to need one via |
 | **USB-C VBUS tracks necked to 0.4 mm inside J1's pad field** | The 0.5 mm wide USB-C pads stay their own width in the mask opening; the 0.6 mm track resumes outside the rows |
+| **R41's 200 V feed runs on the back from beside R41 to just west of the HV strip, north of the +200V trunk; the trunk steps 0.4 mm south under R41's via** | It must bypass R51, and on the top the +5V and AN1 lines to C11 wall R41 off from the strip. The step keeps the via 1.25 mm from the trunk |
+| **K155ID1 ground (U5 pin 12): two stitching vias at x ≈ 141.5 mm and a track from the pin; K0 runs 0.36 mm further east on the back beside U5** | R51 sits in the neck that used to join U5 pin 12's strip of top pour to the main pour. Moving K0 made room for the vias into the back pour |
 | **Branches of +5V to single ICs are 0.3–0.4 mm** | They carry tens of mA; 0.3 mm carries ~1 A at +10 °C. The input path (VBUS, F1, the flyback primary) keeps the Power and SW widths |
+
+### Bring-up and debug aids
+
+- **HV link R51:** leave it out for the first power-up. TP1 ("200V") then shows the flyback's output on its own, while
+  `HV_SENSE` reads 0 because R47 is on the display side. Once TP1 reads about 200 V, fit R51 (0 Ω 1206).
+- **Scope grounds:** TP4 (plated hole south of Q1) and TP5 (plated hole at the west edge beside R11) take a probe's
+  ground spring or a soldered wire loop, for the drain, the gate ("G", Q1's gate lead) and the sense ramp
+  ("SNS", R11's top pad). C10's ground pad sits beside TP1 for the HV ripple.
+- **TP6:** PD7 (`DBG`), the small pad just below U3 pin 11. It sits inside U3's courtyard but beyond its pin tips;
+  `nixie-v3.kicad_dru` exempts that one pair from the courtyard check.
+- **TP2/TP3:** +5V and GND near the CH340C; also the ground point for the crystal and MCU area.
 
 ## How v3 was generated
 
@@ -304,7 +320,7 @@ Don't rerun `mkpcb.py`: it rebuilds the board from scratch and throws away the p
 | PB4 (MISO) | Status LED, red D3 (R13 1 kΩ; Arduino D12); also ISP MISO | PB5 (SCK) | ISP only |
 | PC2 | MSF /OUT in (via R19 1 kΩ) | PC3 | MSF PDN out (R20 100 kΩ pull-down = receiver on) |
 | PC4/PC5 | SDA/SCL → PCF8563 (address 0x51) | PD4 | `HV_EN` → LT3757 SHDN (high = HV on) |
-| PD7 | Free (no connection) | PD0/PD1 | UART ↔ CH340C |
+| PD7 | `DBG` on test pad TP6 (just below U3 pin 11): spare, e.g. toggle it in an interrupt to time it on a scope | PD0/PD1 | UART ↔ CH340C |
 | PC1 | `MSF_LED`, green D5 (R50 1 kΩ, ~2 mA) | ADC6 | `HV_SENSE`: +200V / 91.9 (2.18 V at 200 V), 10 nF filter |
 | PC6 | RESET (R12 pull-up, DTR auto-reset, ISP) | PB6/PB7 | 16 MHz crystal |
 | PC0 | `BTN`, SW1 to GND (use the internal pull-up; a developer button, not for the end user) | ADC7 | Free (analog only, e.g. a light sensor for automatic dimming) |
@@ -369,7 +385,7 @@ R20 changed.
 ## Bill of materials and ordering
 
 Plan: order **5 PCBs from JLCPCB with 2 assembled** (economic PCBA). `bom-v3.csv` is grouped by the
-**Source** field on every part (106 BOM parts, v2 had 159):
+**Source** field on every part (107 BOM parts, v2 had 159):
 
 - **JLCPCB assembles (no extended-part fees):** 84 parts: passives as *basic* parts, 32.768 kHz crystal, TVS,
   1N4148W, red and green LEDs; MMBTA42, MMBTA92, 510k 0805 and ATmega328P (*preferred*). About **$3.65 of
@@ -378,7 +394,8 @@ Plan: order **5 PCBs from JLCPCB with 2 assembled** (economic PCBA). `bom-v3.csv
   TYPE-C 16P LTH10.5 (C32713011; paste + hot air, snip the two locating pegs), CH340C (C84681), PCF8563T
   (C22396389), 1.1 A polyfuse (C126818), snubber cap 220 pF C0G 630 V 1206 (C76654). About $1.40 per board.
 - **You hand-solder from stock:** K155ID1 (in its socket), LT3757, DA2032, IRLR3110Z, RFN1LAM6S, 20 mΩ sense,
-  2× 220 nF/250 V, 140 kΩ (RT), 16 MHz HC-49S crystal, 4-pin MSF header.
+  2× 220 nF/250 V, 140 kΩ (RT), 16 MHz HC-49S crystal, 4-pin MSF header, and the 0 Ω 1206 HV link R51
+  (C280031, from the v1 power-board order; fit it after HV bring-up, see below).
 - **Bought separately:** DIP-16 IC socket (7.62 mm row spacing; JLCPCB doesn't stock sockets), IN-12A ×4,
   44 nixie pin sockets for 1 mm tube pins (Ø1.5 mm body; 11 per IN-12A, the decimal-point hole stays empty),
   Eaton KR-5R5V224-R supercap (0.22 F 5.5 V, 5 mm pitch; RS 180-4260, Farnell 2909048), 2×3 ISP pin header,
