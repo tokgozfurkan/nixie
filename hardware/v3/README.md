@@ -11,7 +11,7 @@ which tube is lit. The display goes from 90 parts to 30, and the board from 115 
 (bulky hand-soldered parts on the back). The HV supply runs at **200 V**, as the IN-12A datasheet
 recommends, with a drain snubber and a split feedback divider.
 
-Case: a walnut block with brass feet and the MSF antenna inside, designed in FreeCAD; see [case/README.md](case/README.md).
+Case: a wooden box built from plain boards and strips with hand tools, brass feet and the MSF antenna inside, designed in FreeCAD; see [case/README.md](case/README.md).
 
 ## Sheets
 
@@ -46,7 +46,7 @@ Between the sheets: `USB_DP`, `USB_DM` and `HV_EN` (global labels), plus `+5V`, 
 | LT3757 hand-solder footprint | U2 `MSOP-10-1EP_LT3757_HandSolder` | Three 0.4 mm plated holes in the exposed pad (the LT3757's only ground) and a pad on the back: heat the back pad with an iron and feed solder through. No hot air needed |
 | MSF LED | D5 green 0805 (KT-0805G), R50 1k, on PC1 | Shows the receiver's carrier/pulses or a valid frame, for finding a spot with good reception. Visible with the back cover off |
 | Tube pin sockets | IN-12 footprint drill 1.1 → 1.7 mm (as on v1) | For gold-plated pin sockets (Ø1.5 mm body, Ø1.9 mm collar on the board, 1 mm tube pins): tubes can be swapped and stand at an even height |
-| Vertical USB-C on the back, bottom centre | J1 SHOU HAN TYPE-C 16P LTH10.5 (C32713011), CH340C moved to the back beside it | The cable comes in from behind through the middle of the back cover. D+/D− are now ~10 mm long; VBUS reaches the flyback input in a few mm |
+| Vertical USB-C on the back, bottom centre | J1 SHOU HAN TYPE-C 16P LTH15.0 (C32713014, 15 mm tall), CH340C moved to the back beside it | The cable comes in from behind through the middle of the back cover. D+/D− are now ~10 mm long; VBUS reaches the flyback input in a few mm |
 
 ## How the display works
 
@@ -181,7 +181,7 @@ unchanged from v2 are repeated here so this file stands on its own.
 | **MSF receiver off-board on J3** with RC-filtered 5 V, series 1 kΩ and PDN | Receiver on the board (v1) | The ferrite antenna needs distance from the 100 kHz flyback. PDN lets the firmware power-cycle a hung receiver |
 | **CH340C + DTR auto-reset on the same USB-C, plus 2×3 ISP header** | ISP-only; native-USB MCU | Normal Arduino upload through the case. ISP burns Optiboot once and is there for recovery |
 | **USB-C: 16-pin, 5.1 kΩ CC pull-downs, 1.1 A polyfuse, SMBJ6.5CA** | v1 6-pin with CC open | v1 gets no power from C-to-C cables or USB-C chargers |
-| **Vertical USB-C (SHOU HAN TYPE-C 16P LTH10.5, C32713011) on the back, bottom centre; cable through the back cover** | Horizontal receptacle at the left edge (first v3); panel-mount socket with a pigtail | Clean cable exit at the back. Its signal pads are under the body, so it needs paste and hot air (a hotplate won't do: there are parts on both sides). 1.0 mm pitch, easier than the 0.8 mm alternatives. The footprint has no holes for the two plastic locating pegs (they would sit 0.14 mm from the shell-leg holes): snip the pegs off. A 15 mm tall version (C32713014) would bring the mouth flush with the cover |
+| **Vertical USB-C (SHOU HAN TYPE-C 16P LTH15.0, C32713014, 15 mm tall) on the back, bottom centre; cable through the back cover** | Horizontal receptacle at the left edge (first v3); panel-mount socket with a pigtail | Clean cable exit at the back. Its signal pads are under the body, so it needs paste and hot air (a hotplate won't do: there are parts on both sides). 1.0 mm pitch, easier than the 0.8 mm alternatives. The footprint has no holes for the two plastic locating pegs (they would sit 0.14 mm from the shell-leg holes): snip the pegs off. The 15 mm tall version puts the mouth level with the inside of the case's back cover, so the plug only has to go 3 mm past the floor of the recess round the hole. The LTH10.5 (C32713011) fits the same footprint (one drawing for the series, only the height changes) but would leave the mouth 12.5 mm deep |
 | **Green MSF LED on PC1** | Reuse the red LED | Separate "signal" indicator for finding a spot with good reception; the red LED stays a status LED |
 | **MCU pins 3/6 tied to GND/VCC** | Leave unconnected (328PB pinout) | Required for a 328P; a 328PB still works |
 
@@ -217,7 +217,7 @@ unchanged from v2 are repeated here so this file stands on its own.
 | **Vertical USB-C on the back at the bottom centre (x = 48 mm, the board and case centre line), right of T1; polyfuse F1 on the back above it; TVS D1 and CC resistors R1/R2 on the top above it** | The cable plugs in from behind through the back cover. VBUS → F1 → T1's +5V pins and C11–C14 is a few mm, so the flyback's pulsed input current stays in the corner instead of crossing the logic ground |
 | **CH340C on the back beside J1, turned so its pin 1 side faces the MCU; C1 (VCC) on the top over its supply pins, C2 (V3) and C3/R12 (auto-reset) beside it** | The serial lines arrive from the MCU on the side they leave from, and USB D+/D− (same side) run round the chip's far end to J1 without crossing them. A position next to the MCU was tried: it made D+/D− cross the far-west nets |
 | **Green MSF LED D5 + R50 beside the red LED D3 + R13, top right** | Both LEDs together |
-| **RTC: PCF8563 and supercap on the back; crystal, pull-ups, diode and resistor on the top** | The supercap sits between the N3 and N4 anode switches, its pins clear of both |
+| **RTC: PCF8563 and supercap on the back; crystal, pull-ups, diode and resistor on the top** | The supercap sits between the N3 and N4 anode switches, its pins clear of both. Its pads are 10 mm apart on a 60° line, the only angle that clears the HV and cathode copper by the IPC gaps |
 | **16 MHz crystal on the top just below the MCU; ISP header on the top at the right edge** | Short crystal traces |
 | **HV area outlined on the top silkscreen** ("HV 200V"): from the top edge around the tubes, anode switches with their +200V emitters and the trunk's top-side stretch, anode pull-downs and K155ID1 socket, and down round the HV strip | Shows where 200 V is present on the top; J3, USB-C and the logic are outside. The line has short gaps where it would cross a pad or text |
 
@@ -302,7 +302,7 @@ single link left is a 4.7 mm² sliver on U5 pin 12.
   `update_footprints_from_library` and placed live, then one KiCad-Python pass for the fields, reference
   text and HV outline.
 - **Footprints in `nixie_v3.pretty`:** `USB_C_Receptacle_SHOUHAN_TYPE-C-16P-LTH10.5_Vertical` (pads from the
-  SHOU HAN drawing; 3D model from easyeda2kicad in `nixie_v3.3dshapes/`, raised 6.15 mm so it sits on the
+  SHOU HAN drawing, shared by the whole series, so it also takes the LTH15.0 that is fitted; the 3D model is the 10.5 mm body; 3D model from easyeda2kicad in `nixie_v3.3dshapes/`, raised 6.15 mm so it sits on the
   board), `MSOP-10-1EP_LT3757_HandSolder`, `IN-12` (1.7 mm holes for pin sockets). The old
   `MSOP-10-1EP_LT3757` is no longer used.
 - **K155ID1 symbol:** in `nixie_v3.kicad_sym`; pinout as SN74141 / v1 (A=3, B=6, C=7, D=4, VCC=5, GND=12).
@@ -399,7 +399,7 @@ Plan: order **5 PCBs from JLCPCB with 2 assembled** (economic PCBA). `bom-v3.csv
   1N4148W, red and green LEDs, button; MMBTA42, MMBTA92 and 510k 0805 (*preferred*). About **$1.40 of
   parts per board** for 2 boards (v2: $5.20).
 - **You hand-solder, bought from LCSC (same C-numbers, ship with the JLCPCB order):** vertical USB-C
-  TYPE-C 16P LTH10.5 (C32713011; paste + hot air, snip the two locating pegs), CH340C (C84681), PCF8563T
+  TYPE-C 16P LTH15.0 (C32713014; paste + hot air, snip the two locating pegs), CH340C (C84681), PCF8563T
   (C22396389), 1.1 A polyfuse (C126818), snubber cap 220 pF C0G 630 V 1206 (C76654), 2×3 ISP header J2
   (C42431837), and for J3 a 6-way 2.54 mm lead, 30 cm with a housing at each end (C385827; see *MSF receiver
   wiring*). About $1.95 per board. Also on the LCSC order, not on the board: a 1×4 2.54 mm pin header (C42431808).
@@ -409,7 +409,8 @@ Plan: order **5 PCBs from JLCPCB with 2 assembled** (economic PCBA). `bom-v3.csv
   (C280031, from the v1 power-board order; fit it after HV bring-up, see below).
 - **Bought separately:** DIP-16 IC socket (7.62 mm row spacing; JLCPCB doesn't stock sockets), IN-12A ×4,
   44 nixie pin sockets for 1 mm tube pins (Ø1.5 mm body; 11 per IN-12A, the decimal-point hole stays empty),
-  Eaton KR-5R5V224-R supercap (0.22 F 5.5 V, 5 mm pitch; RS 180-4260, Farnell 2909048),
+  0.22 F 5.5 V coin supercap, Panasonic EECS0HD224H or a clone (H type: Ø10.5 × 6 mm, lies flat, 10 mm
+  pitch; the Panasonic part is discontinued, clones are on AliExpress),
   Canaduino MSF receiver module (reuse the v1 one).
 
 Only parts whose Source starts with "JLCPCB" go into the JLCPCB BOM/placement files: every other part is
@@ -437,5 +438,6 @@ with three points:
 2. **First-board measurements:** tube brightness at ~4 mA peak; Q1 drain ringing; +200V droop while multiplexing.
 3. **Case:** the tubes stand higher in pin sockets (collar 1.8 mm + 5 mm socket under the tube base): measure a
    tube in its sockets and set `TUBE_H` in `case/build_case.py` before cutting.
-4. **Supercap footprint:** `CP_Radial_D12.5mm_P5.00mm` fits common 11.5 mm coin supercaps with
-   5.0/5.08 mm pitch. Check against the part you buy.
+4. **Supercap footprint:** `nixie_v3:C_Supercap_Coin_H_D10.5mm_P10.00mm` is for the EECS0HD224H H type
+   (Ø10.5 × 6.0 mm, 0.8 mm leads at a 10.0 mm pitch, from Panasonic's data). Measure a clone's pitch before
+   soldering: other coin supercaps have a 5 mm pitch or vertical leads.

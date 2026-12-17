@@ -218,15 +218,15 @@
 		(uuid "f57147eb-ee2d-4098-95bf-c216ea8c6599")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/EASYEDA_MODELS/Coilcraft-DA2032-AL.step"
+	(model "${KIPRJMOD}/nixie_v3.3dshapes/Coilcraft_DA2032-AL.step"
 		(offset
-			(xyz 10.155 2 5)
+			(xyz 10.155 -6.25 0)
 		)
 		(scale
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz -90 -0 -0)
+			(xyz 0 0 0)
 		)
 	)
 )
