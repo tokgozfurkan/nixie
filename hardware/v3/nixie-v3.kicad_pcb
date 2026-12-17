@@ -3667,7 +3667,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5146764"
+		(property "LCSC" "C385827"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3679,7 +3679,7 @@
 				)
 			)
 		)
-		(property "MPN" "X5511FV-04-C30D743-0743"
+		(property "MPN" "S108520017 (6-way lead, one housing cut off)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3691,7 +3691,7 @@
 				)
 			)
 		)
-		(property "Source" "Owned stock (hand-solder)"
+		(property "Source" "Hand-solder (buy from LCSC)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11462,7 +11462,7 @@
 				)
 			)
 		)
-		(property "Source" "JLCPCB (preferred)"
+		(property "Source" "Owned stock (hand-solder)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11476,7 +11476,7 @@
 		)
 		(path "/a1f0c0de-0002-4b6e-9a3e-5e7a1c0d0002/45946bfc-7ff7-42fc-a5f8-0c320fc8bdd8")
 		(sheetname "/Signal/")
-		(attr smd)
+		(attr smd exclude_from_pos_files)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -3.61 -3.61)
@@ -15471,7 +15471,7 @@
 				)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C42431837"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -15483,7 +15483,7 @@
 				)
 			)
 		)
-		(property "MPN" "2x3 pin header 2.54 mm"
+		(property "MPN" "PH2.54-2X3P-H25"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -15495,7 +15495,7 @@
 				)
 			)
 		)
-		(property "Source" "Hand-sourced"
+		(property "Source" "Hand-solder (buy from LCSC)"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

@@ -39,16 +39,19 @@ S('R18', 'C17901', '1206W4F1000T5E', JLC); S(['R1', 'R2'], 'C27834', '0805 5.1k'
 S('Y2', 'C32346', 'Q13FC13500004', JLC)
 # JLCPCB preferred (no fee) / extended (fee)
 S(rng('Q', 2, 5), 'C20069138', 'MMBTA42', JLC + ' (preferred)'); S(rng('Q', 6, 9), 'C20069146', 'MMBTA92', JLC + ' (preferred)')
-S('U3', 'C14877', 'ATMEGA328P-AU', JLC + ' (preferred)')
+S('U3', 'C14877', 'ATMEGA328P-AU', OWN)   # owned stock: ATmega328P-AU or 328PB-AU, see README
 S('J1', 'C32713011', 'TYPE-C 16P LTH10.5 143', 'Hand-solder (buy from LCSC)'); S('F1', 'C126818', '1206L110THYR', 'Hand-solder (buy from LCSC)')
 S('U1', 'C84681', 'CH340C', 'Hand-solder (buy from LCSC)'); S('U4', 'C22396389', 'PCF8563T(UMW)', 'Hand-solder (buy from LCSC)')
 # owned stock, hand-soldered
 S('U2', 'C117124', 'LT3757', OWN); S('T1', 'C7938441', 'Coilcraft DA2032-AL', OWN); S('Q1', 'C67277', 'IRLR3110ZTRPBF', OWN)
 S('D2', 'C962640', 'RFN1LAM6STR', OWN); S('R10', 'C7467448', 'FRL2512JR020TS', OWN); S(['C9', 'C10'], 'C976240', 'FM31X224K251EEG', OWN)
-S('R6', 'C229316', 'AC1206FR-07140KL', OWN); S('U5', '', 'K155ID1 (in a DIP-16 socket)', OWN); S('Y1', 'C5265724', 'HY16M49SOB2T02', OWN); S('J3', 'C5146764', 'X5511FV-04-C30D743-0743', OWN)
+S('R6', 'C229316', 'AC1206FR-07140KL', OWN); S('U5', '', 'K155ID1 (in a DIP-16 socket)', OWN); S('Y1', 'C5265724', 'HY16M49SOB2T02', OWN)
 # bought separately
 S(rng('N', 1, 4), '', 'IN-12A', HAND); S('C21', '', '0.22F 5.5V supercap, 11.5mm coin, 5mm pitch', HAND)
-S('J2', '', '2x3 pin header 2.54 mm', HAND); S(['TP1', 'TP2', 'TP3', 'TP4', 'TP5', 'TP6'], '', 'test pad', 'PCB only')
+S('J2', 'C42431837', 'PH2.54-2X3P-H25', 'Hand-solder (buy from LCSC)')
+# J3: no connector (no height for one under the case panel). A 6-way 2.54 mm lead (S108520017, 30 cm, housings both
+# ends) is cut at one end; its housing goes on the receiver's 6 pins, 4 wires are soldered flat into J3's holes.
+S('J3', 'C385827', 'S108520017 (6-way lead, one housing cut off)', 'Hand-solder (buy from LCSC)'); S(['TP1', 'TP2', 'TP3', 'TP4', 'TP5', 'TP6'], '', 'test pad', 'PCB only')
 S('R51', 'C280031', 'CR-06JL7----0R', OWN)   # fit after HV bring-up (README)
 C0805 = 'Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder'
 

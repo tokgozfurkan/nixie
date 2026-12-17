@@ -55,7 +55,11 @@ M2 screws:
   rod runs parallel to the board, as the datasheet wants, and the firmware can switch the HV off
   (`HV_EN`) while it syncs, which stops the flyback altogether.
 - **The receiver board** stands upright between two slotted posts on the left of the cradle, gripped by
-  its edges, so its mounting holes aren't needed. Four wires go to J3 on the front of the PCB.
+  its edges, so its mounting holes aren't needed. A 6-way ribbon lead goes from its pins to J3 on the front
+  of the PCB. J3 has no connector: the four wires are soldered into its holes and laid flat (under 3 mm),
+  because the panel is only 17 mm above the board there and a plugged header would stand about 25 mm.
+  The ribbon runs down the board's right-hand margin, below the tube band, then forward to the cradle. See
+  the v3 README's *MSF receiver wiring*.
 - **If reception is poor:** the receiver works on a long lead, so the cradle can move into a small
   separate walnut pod without any change to the case.
 - **Orientation:** the loop stick picks up most at right angles to the transmitter. It runs left to right,
@@ -106,12 +110,12 @@ and four M3 dome-head screws through the sides into the cover.
 ### Other hardware
 
 - 4× M3 × 15 mm female-female standoffs, 4× M3 × 6 mm screws, 8× M3 threaded inserts (cover and feet)
-- Four-way female-female lead, about 15 cm, from the receiver to J3
+- 6-way 2.54 mm ribbon lead, 30 cm (LCSC C385827), one housing cut off, from the receiver to J3
 
 ### Assembly
 
 1. Screw the standoffs to the cover and the PCB to the standoffs. Fit the cradle with the loop stick and
-   the receiver in the case, and plug the lead into J3.
+   the receiver in the case, and plug the lead (soldered to J3 beforehand) onto the receiver.
 2. Slide the cover and board in from the back, so the tubes go through the panel openings, and fit the
    four side screws.
 3. Plug the USB-C cable in through the hole in the back cover.

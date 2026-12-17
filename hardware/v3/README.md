@@ -357,6 +357,14 @@ R20 changed.
 | 4 | PDN ← PC3, R20 100 kΩ pull-down | 3 PDN |
 | — | not connected (AGC on) | 2 AON, 4 OUT |
 
+J3 has no connector: under the case's tube panel there are only 17 mm above the board, and a header with a
+plug in it stands about 25 mm. Instead, take the 6-way lead (C385827, 30 cm) and cut off one of its housings.
+The other housing goes on the receiver's six pins. At the board end cut the AON (2) and OUT (4) wires short,
+then solder VCC (1), GND (6), /OUT (5) and PDN (3) into J3 pins 1, 2, 3 and 4. Insert the wires from the top,
+bend them flat along the board towards the bottom edge, and hot-glue them for strain relief; the whole joint
+stays under 3 mm. Run the ribbon down the right-hand margin (outside the HV outline) to below the tube band.
+Check the pin order against the receiver's silkscreen before soldering.
+
 ## Firmware notes
 
 - **Multiplex in a timer interrupt** every ~2.5 ms (≈ 100 Hz per tube). In each tick:
@@ -385,26 +393,41 @@ R20 changed.
 ## Bill of materials and ordering
 
 Plan: order **5 PCBs from JLCPCB with 2 assembled** (economic PCBA). `bom-v3.csv` is grouped by the
-**Source** field on every part (107 BOM parts, v2 had 159):
+**Source** field on every part (109 BOM parts, v2 had 159):
 
-- **JLCPCB assembles (no extended-part fees):** 84 parts: passives as *basic* parts, 32.768 kHz crystal, TVS,
-  1N4148W, red and green LEDs; MMBTA42, MMBTA92, 510k 0805 and ATmega328P (*preferred*). About **$3.65 of
+- **JLCPCB assembles (no extended-part fees):** 85 parts: passives as *basic* parts, 32.768 kHz crystal, TVS,
+  1N4148W, red and green LEDs, button; MMBTA42, MMBTA92 and 510k 0805 (*preferred*). About **$1.40 of
   parts per board** for 2 boards (v2: $5.20).
 - **You hand-solder, bought from LCSC (same C-numbers, ship with the JLCPCB order):** vertical USB-C
   TYPE-C 16P LTH10.5 (C32713011; paste + hot air, snip the two locating pegs), CH340C (C84681), PCF8563T
-  (C22396389), 1.1 A polyfuse (C126818), snubber cap 220 pF C0G 630 V 1206 (C76654). About $1.40 per board.
-- **You hand-solder from stock:** K155ID1 (in its socket), LT3757, DA2032, IRLR3110Z, RFN1LAM6S, 20 mΩ sense,
-  2× 220 nF/250 V, 140 kΩ (RT), 16 MHz HC-49S crystal, 4-pin MSF header, and the 0 Ω 1206 HV link R51
+  (C22396389), 1.1 A polyfuse (C126818), snubber cap 220 pF C0G 630 V 1206 (C76654), 2×3 ISP header J2
+  (C42431837), and for J3 a 6-way 2.54 mm lead, 30 cm with a housing at each end (C385827; see *MSF receiver
+  wiring*). About $1.95 per board. Also on the LCSC order, not on the board: a 1×4 2.54 mm pin header (C42431808).
+- **You hand-solder from stock:** ATmega328P-AU (TQFP-32, see *MCU variant* below), K155ID1 (in its socket),
+  LT3757, DA2032, IRLR3110Z, RFN1LAM6S, 20 mΩ sense,
+  2× 220 nF/250 V, 140 kΩ (RT), 16 MHz HC-49S crystal, and the 0 Ω 1206 HV link R51
   (C280031, from the v1 power-board order; fit it after HV bring-up, see below).
 - **Bought separately:** DIP-16 IC socket (7.62 mm row spacing; JLCPCB doesn't stock sockets), IN-12A ×4,
   44 nixie pin sockets for 1 mm tube pins (Ø1.5 mm body; 11 per IN-12A, the decimal-point hole stays empty),
-  Eaton KR-5R5V224-R supercap (0.22 F 5.5 V, 5 mm pitch; RS 180-4260, Farnell 2909048), 2×3 ISP pin header,
-  Canaduino MSF receiver module.
+  Eaton KR-5R5V224-R supercap (0.22 F 5.5 V, 5 mm pitch; RS 180-4260, Farnell 2909048),
+  Canaduino MSF receiver module (reuse the v1 one).
 
 Only parts whose Source starts with "JLCPCB" go into the JLCPCB BOM/placement files: every other part is
-marked "exclude from position files" on the board, so `kicad-cli pcb export pos` lists just the 86 JLCPCB
+marked "exclude from position files" on the board, so `kicad-cli pcb export pos` lists just the 85 JLCPCB
 parts, all on the top.
 Every part has `LCSC`, `MPN` and `Source` fields in the schematic and on its footprint (hidden on the PCB).
+
+**MCU variant.** The v1 signal-board order has two ATmega328**PB**-AU (C132230); the board is drawn for the 328P.
+Read the top marking, or the signature through the ISP header (`avrdude -c <programmer> -p m328p -v` prints it
+even when it doesn't match): 1E 95 0F = 328P, 1E 95 16 = 328PB, 1E 95 14 = 328 (not P). The 328PB fits as is,
+with three points:
+- Its pins 3 and 6 are I/O (PE0, PE1) where the 328P has GND and VCC, and the board ties them to GND and VCC.
+  They are inputs after reset, which is harmless; the firmware must never make PE0 or PE1 an output (and must not
+  enable TWI1, which uses them).
+- ADC6 (`HV_SENSE`) and ADC7 are on the same pins. Its USART1 is on PB3/PB4 (BCD_C, status LED) but is off
+  unless enabled.
+- Build for MiniCore's ATmega328PB and program with avrdude part `m328pb`. It has no full-swing crystal
+  oscillator option; the low-power crystal setting runs the 16 MHz crystal.
 
 ## Not done yet / to decide
 
