@@ -3,11 +3,13 @@
 Two wooden parts: the body, carved from one solid block, and the back cover; a printed cradle holds the MSF
 receiver. The body is hollowed from the back as a single rectangular pocket (drill out with Forstner
 bits, square up with a chisel). Two windows, one per tube pair, go through its front wall, with a 45 degree
-chamfer round each so they read as a bezel; the tube glass sits 1 mm behind the face. The front corners
-are rounded to R12 and all front and back edges are rounded over by 3 mm, all of it rasp-and-plane work.
-Two brass pins between the windows form the colon. The PCB is screwed to the back cover with four
-short standoffs (a shallow pocket in the cover clears the transformer) and slides in with it; four brass screws through the sides hold the cover. Short brass feet,
-longer at the front, tilt it back a little. The USB-C cable plugs straight into a vertical receptacle on
+chamfer on their outer edges so they read as a bezel (the web between them stays square); the tube glass
+sits 1.5 mm behind the face. The front corners are rounded to R12 and the front edges rounded over by 3 mm,
+all of it rasp-and-plane work. The PCB is mounted on the back cover with four 10 mm M3 standoffs on brass
+inserts set in blind holes (the transformer clears the cover), and slides in with it. The cover is a 5 mm
+panel over the whole back, with a small V-groove at the seam, held by four countersunk brass screws into the
+long-grain top and bottom walls. Black rubber feet, the rear pair sunk into counterbores,
+tilt it back a little. The USB-C cable plugs straight into a vertical receptacle on
 the back of the board, through a hole in the cover.
 
 Run inside FreeCAD (GUI or freecadcmd):
@@ -20,7 +22,7 @@ writes
   wood/<part>.step         the two wooden parts
   print/MSF_cradle.stl     the printed MSF cradle
   wood/dimensions.csv      the dimensions to mark out
-  brass/*.step             feet, colon pins, screw heads
+  brass/*.step             feet, screw heads
   render/meshes, scene.json  for render/render_case.py (Blender)
 
 Block frame: X right, Y away from the viewer (front face at y = 0), Z up, bottom of the block at z = 0.
@@ -39,31 +41,42 @@ PCB_STEP = os.path.join(HERE, "ref", "nixie-v3-pcb.step")
 EXPORT = os.environ.get("CASE_EXPORT", "1") == "1"   # CASE_EXPORT=0: build and check only
 
 # ---------------------------------------------------------------- parameters (mm, degrees)
-T_SIDE, T_BOT, T_TOP = 8.0, 8.0, 12.0   # walls of the block
+T_SIDE, T_BOT, T_TOP = 8.0, 10.0, 12.0  # walls of the block (bottom 10: it takes the lower cover screws)
 T_FRONT = 8.0                   # front wall, through which the windows are cut
 PCB_GAP = 2.0                   # PCB edge to side wall
 R_FACE = 12.0                   # corner radius of the block seen from the front (rasp)
-R_EDGE = 3.0                    # round-over on the front and back edges (block plane, sandpaper)
+R_EDGE = 3.0                    # round-over on the front edges (block plane, sandpaper)
+R_BACK = 1.0                    # round-over on the back panel's outside edges
 R_IN = 3.0                      # inside corners of the pocket (drill 6 mm holes there, chisel between)
 WIN_R = 2.5                     # window corners (a 5 mm drill)
-WIN_CHAMFER = 2.0               # 45 degree chamfer round the windows on the face
-BACK_T = 8.0                    # back cover, flush with the back face
-COVER_SCREW_Z = 16.0            # side screws into the cover edge: this far from the top and bottom
-PCB_STANDOFF = 8.0              # M3 standoffs from the cover to the back of the PCB
-POCKET_DEPTH = 2.0              # pocket in the inside of the cover over T1 (8.89 mm tall on 8 mm standoffs)
+WIN_CHAMFER = 2.0               # 45 degree chamfer round the windows on the face, outer edges only: the
+                                # 4.4 mm web between the windows stays square (short grain, too thin to chamfer)
+SEAM_CHAMFER = 0.5              # 45 degree chamfer on both edges at the cover seam: a crisp V-line
+BACK_T = 5.0                    # back cover: a panel over the whole back, the block's outline
+COVER_SCREW_X = 35.0            # 4 brass No.3 (2.5 mm) x 1/2" countersunk screws from the back, through the
+                                # cover into the middle of the top and bottom walls (long grain), at x = +-35
+COVER_SCREW_D, COVER_PILOT_D, COVER_CSK_D = 2.8, 1.8, 5.0   # clearance and countersink in the cover, pilot
+PCB_STANDOFF = 10.0             # M3 standoffs from the cover to the back of the PCB: T1 (8.89) clears the
+                                # cover and J1 (15) ends flush with its outside. Trim the tube height with
+                                # 0.5 mm shim washers here, not by changing the body
+POCKET_DEPTH = 0.0              # pocket in the inside of the cover over T1: not needed on 10 mm standoffs
 T1_POCKET_MARGIN = 1.0          # all round the transformer body
 # The supercap C21 (EECS0HD224H, D10.5 x 6.0 mm, lying flat on the back) needs no pocket: 2 mm to the cover.
 
-TILT = 8.0                      # tilt back on the feet (0 = level)
-FOOT_D, FOOT_REAR = 10.0, 5.0   # brass feet: diameter, rear length (front ones are longer)
-FOOT_IN_X, FOOT_IN_Y = 16.0, 10.0
+FOOT_D, FOOT_D_LOW, FOOT_H = 15.0, 12.0, 8.0   # black rubber feet (tapered, Ø15 at the wood, Ø12 on the desk)
+                                # with a moulded-in steel washer, each held by one wood screw (no inserts)
+FOOT_FRONT, FOOT_REAR = 8.0, 4.1 # how far they stand out: the rear pair sits in 3.9 mm deep counterbores, which
+                                # tilts the clock back. FOOT_REAR = FOOT_H for a level clock
+FOOT_PILOT_D = 2.0              # pilot for the feet's wood screws
+FOOT_IN_X, FOOT_IN_Y = 24.0, 12.0   # front feet: centres this far in from the sides and the front, so they sit
+                                    # on the flat, clear of the R12 corners and the front round-over; the rear
+                                    # feet stop 1 mm short of the cover seam, so the cover stays a plain panel
 
 # IN-12 as mounted (placeholder: the EasyEDA model is not in the repo). MEASURE YOUR TUBES.
 TUBE_W, TUBE_L, TUBE_R = 19.5, 29.3, 8.0   # plan size across / along the digit, corner radius
 TUBE_H = 35.0                   # top of the glass above the PCB top surface
-TUBE_TOP_Y = 1.0                # glass top this far behind the face
+TUBE_TOP_Y = 1.5                # glass top this far behind the face (room for tube-to-tube height spread)
 WIN_GAP = 0.75                  # clearance round the glass in the windows
-COLON_D, COLON_DZ = 3.5, 5.0    # brass dome pins between the windows
 
 # PCB (KiCad page coordinates, from nixie-v3.kicad_pcb)
 PCB_X0, PCB_X1, PCB_Y0, PCB_Y1 = 98.0, 198.0, 100.0, 167.0
@@ -72,11 +85,16 @@ TUBE_Y = 112.0
 TUBES_X = (115.0, 135.3, 160.7, 181.0)
 HOLES = ((102.0, 104.0), (194.0, 104.0), (102.0, 163.5), (194.0, 163.5))
 J1_XY, J1_H = (148.0, 162.3), 15.0   # vertical USB-C (SHOU HAN LTH15.0) on the back of the board: it goes
-                                     # through the cover, its mouth 1 mm below the outside
+                                     # through the cover, its mouth flush with the outside
 J3_XY = (193.8, 113.3)          # MSF lead soldered flat into J3's holes (front, top-right corner)
-USB_HOLE = (10.0, 5.0)          # through the back cover round the receptacle: across, up, R1 corners
-USB_RECESS, USB_RECESS_DEPTH = (14.0, 8.0), 2.0   # recess on the outside for the plug's moulding, R1.5 corners
-                                                 # (J1 is only 5 mm from the cover's bottom edge, so not round)
+USB_HOLE = (9.3, 3.6)           # slot through the cover, R1 corners: the receptacle shell (8.94 x 3.26) + 0.3,
+                                # filed to a push fit on the real part, so cable loads go into the wood
+USB_CBORE_D, USB_CBORE_DEPTH = 16.0, 1.0   # counterbore on the outside: the mouth stands 1 mm proud of its
+                                           # floor, so the plug latches even if the cover ends up a little thick
+PCB_PILOT_D, PCB_PILOT_DEPTH = 4.0, 4.0   # PCB mounting, no glue: M3 x 4 knurled brass inserts (4.2 mm across)
+                                # pressed into blind 4.0 mm holes in the cover (1 mm of wood behind), M3 x 6 grub
+                                # screws in them, M3 x 10 female-female standoffs, M3 x 6 screws through the PCB
+INSERT_HOLE_D = 4.0             # press fit for the 4.2 mm knurled inserts in the cover
 T1_XY, T1_SIZE = (129.15, 157.75), (15.0, 17.2, 8.89)   # DA2032-AL body on the back (Coilcraft STEP: 14.98 x 17.2 x 8.89;
                                                          # the gull-wing leads, 22 mm over, are only 4.6 mm tall)
 
@@ -87,6 +105,8 @@ ANT_X0 = -10.5                  # left end of the loop stick: it runs right from
 RX_W, RX_H, RX_T = 21.0, 24.0, 1.6   # receiver board standing upright, header edge on top: CHECK
 RX_X0 = -44.0                   # left edge of the receiver board
 CRADLE_T = 2.5                  # printed cradle base
+CRADLE_SCREWS = 2.5, 16.0, 7.0  # cradle screwed down from under the block (no glue): screw size, length and
+                                # the printed bosses' diameter; countersunk 5 mm on the underside
 
 # ---------------------------------------------------------------- derived
 IW = (PCB_X1 - PCB_X0) + 2 * PCB_GAP                  # pocket width
@@ -105,6 +125,7 @@ PCB_PL = App.Placement(V(-PCB_CX, PCB_BACK_Y, TUBE_Z + TUBE_Y), App.Rotation(V(1
 # KiCad STEP (x, -y, z up = tube side) -> block: X = x - cx, Y = PCB_BACK_Y - z, Z = y + TUBE_Y + TUBE_Z
 ANT_Z = TUBE_Z - TUBE_L / 2 - 2.0 - ANT_COIL_D / 2     # loop-stick axis: coil 2 mm below the tube glass
 ANT_Y = T_FRONT + 1.0 + ANT_COIL_D / 2
+TILT = math.degrees(math.atan((FOOT_FRONT - FOOT_REAR) / (COVER_IN - FOOT_D / 2 - 1.0 - FOOT_IN_Y)))   # tilt back
 WINDOWS = [((TUBES_X[a] - TUBE_W / 2 - WIN_GAP) - PCB_CX, (TUBES_X[b] + TUBE_W / 2 + WIN_GAP) - PCB_CX)
            for a, b in ((0, 1), (2, 3))]
 
@@ -149,63 +170,81 @@ def edges_at_y(shape, y):
 
 def feet_positions():
     x = W / 2 - FOOT_IN_X
-    return [(-x, FOOT_IN_Y), (x, FOOT_IN_Y), (-x, D - FOOT_IN_Y), (x, D - FOOT_IN_Y)]
+    yr = COVER_IN - FOOT_D / 2 - 1.0
+    return [(-x, FOOT_IN_Y), (x, FOOT_IN_Y), (-x, yr), (x, yr)]
 
 
 def front_foot_length():
-    return FOOT_REAR + (D - 2 * FOOT_IN_Y) * math.tan(math.radians(TILT))
+    return FOOT_FRONT
+
+
+def cradle_screws():
+    """Screws holding the MSF cradle, up through the bottom wall: (x, y)."""
+    return [(RX_X0 + RX_W + 7, ANT_Y - 5), (ANT_X0 + ANT_L / 2, ANT_Y - 5)]
 
 
 def cover_screws():
-    """Side screws into the cover edge: (x of the outside face, y, z, inward direction)."""
-    y = COVER_IN + BACK_T / 2
-    return [(sx * W / 2, y, z, -sx) for sx in (-1, 1) for z in (COVER_SCREW_Z, H - COVER_SCREW_Z)]
+    """Cover screws from the back, on the middle of the top and bottom walls: (x, z)."""
+    return [(sx * COVER_SCREW_X, z) for sx in (-1, 1) for z in (T_BOT / 2, H - T_TOP / 2)]
+
 
 
 # ---------------------------------------------------------------- wood
 def build_body():
-    body = xz_box(W, H, R_FACE, 0, D, cz=H / 2)
+    body = xz_box(W, H, R_FACE, 0, COVER_IN, cz=H / 2)   # the back panel covers its back face
     body = body.makeFillet(R_EDGE, edges_at_y(body, 0))
-    body = body.makeFillet(R_EDGE, edges_at_y(body, D))
-    # windows through the front wall, chamfered on the face
+    body = body.makeChamfer(SEAM_CHAMFER, edges_at_y(body, COVER_IN))   # seam V-groove, body half
+    # windows through the front wall, chamfered on the face (not on the web between them)
     for a, b in WINDOWS:
         body = body.cut(xz_box(b - a, WIN_Z1 - WIN_Z0, WIN_R, -1, T_FRONT + 2, cx=(a + b) / 2, cz=TUBE_Z))
     try:
         body = body.makeChamfer(WIN_CHAMFER, [
             e for e in edges_at_y(body, 0)
             if e.BoundBox.ZMin >= WIN_Z0 - 1e-3 and e.BoundBox.ZMax <= WIN_Z1 + 1e-3
-            and max(abs(e.BoundBox.XMin), abs(e.BoundBox.XMax)) <= W / 2 - R_EDGE - 1])
+            and max(abs(e.BoundBox.XMin), abs(e.BoundBox.XMax)) <= W / 2 - R_EDGE - 1
+            and not (e.BoundBox.XMin >= WINDOWS[0][1] - WIN_R - 1e-3 and e.BoundBox.XMax <= WINDOWS[1][0] + WIN_R + 1e-3)])
     except Exception as ex:
         print("window chamfer skipped:", ex)
     # one pocket from the back
     body = body.cut(xz_box(IW, IN_TOP - IN_BOT, R_IN, T_FRONT, D, cz=(IN_TOP + IN_BOT) / 2))
-    xm = (WINDOWS[0][1] + WINDOWS[1][0]) / 2
-    for sz in (-1, 1):              # colon pin holes, 1.6 mm x 4 mm deep
-        body = body.cut(Part.makeCylinder(0.8, 4 + WIN_CHAMFER, V(xm, -0.01, TUBE_Z + sz * COLON_DZ), V(0, 1, 0)))
-    for x, y, z, d in cover_screws():   # 3.4 mm clearance through the side walls
-        body = body.cut(Part.makeCylinder(1.7, T_SIDE + 4, V(x - 2 * d, y, z), V(d, 0, 0)))
-    for x, y in feet_positions():   # feet: M3 inserts from below
-        body = body.cut(Part.makeCylinder(2.1, 6, V(x, y, 0)))
+    for x, z in cover_screws():     # pilots in the back of the top and bottom walls, 12 mm deep
+        body = body.cut(Part.makeCylinder(COVER_PILOT_D / 2, 12.01, V(x, COVER_IN - 12, z), V(0, 1, 0)))
+    for x, y in feet_positions():   # feet: a counterbore for the rear pair, and a pilot for each screw
+        recess = FOOT_H - (FOOT_FRONT if y < D / 2 else FOOT_REAR)
+        if recess > 0:
+            body = body.cut(Part.makeCylinder(FOOT_D / 2 + 0.25, recess + 0.5, V(x, y, -0.5)))
+        body = body.cut(Part.makeCylinder(FOOT_PILOT_D / 2, recess + 5, V(x, y, -0.5)))
+    d, _, _ = CRADLE_SCREWS
+    for x, y in cradle_screws():    # cradle screws up through the bottom wall, countersunk underneath
+        body = body.cut(Part.makeCylinder((d + 0.3) / 2, T_BOT + 1, V(x, y, -0.5)))
+        body = body.cut(Part.makeCone(2.5 + 0.01, (d + 0.3) / 2, 2.5 - (d + 0.3) / 2, V(x, y, -0.01)))
     return body
 
 
 def build_cover():
-    cover = xz_box(IW - 0.3, IN_TOP - IN_BOT - 0.3, R_IN - 0.15, COVER_IN, BACK_T, cz=(IN_TOP + IN_BOT) / 2)
-    for x, y, z, d in cover_screws():   # 2.5 mm pilots in the cover edge, 10 mm deep
-        cover = cover.cut(Part.makeCylinder(1.25, T_SIDE + 10, V(x, y, z), V(d, 0, 0)))
-    for hx, hy in HOLES:            # PCB standoffs: M3 inserts in the cover, 6 mm deep
+    cover = xz_box(W, H, R_FACE, COVER_IN, BACK_T, cz=H / 2)
+    cover = cover.makeFillet(R_BACK, edges_at_y(cover, D))
+    cover = cover.makeChamfer(SEAM_CHAMFER, edges_at_y(cover, COVER_IN))   # seam V-groove, cover half
+    for x, z in cover_screws():     # countersunk clearance holes for the cover screws
+        cover = cover.cut(Part.makeCylinder(COVER_SCREW_D / 2, BACK_T + 2, V(x, COVER_IN - 1, z), V(0, 1, 0)))
+        h = (COVER_CSK_D - COVER_SCREW_D) / 2
+        cover = cover.cut(Part.makeCone(COVER_SCREW_D / 2, COVER_CSK_D / 2 + 0.01, h + 0.01, V(x, D - h, z), V(0, 1, 0)))
+    for hx, hy in HOLES:            # PCB: blind holes for the inserts in the inside face, nothing shows at the back
         p = pcb_point(hx, hy)
-        cover = cover.cut(Part.makeCylinder(2.1, 6, V(p.x, COVER_IN - 0.01, p.z), V(0, 1, 0)))
-    t = pcb_point(*T1_XY)           # shallow pocket over the transformer
-    cover = cover.cut(xz_box(T1_SIZE[0] + 2 * T1_POCKET_MARGIN, T1_SIZE[1] + 2 * T1_POCKET_MARGIN, 3.0,
+        cover = cover.cut(Part.makeCylinder(PCB_PILOT_D / 2, PCB_PILOT_DEPTH + 0.01, V(p.x, COVER_IN - 0.01, p.z), V(0, 1, 0)))
+    t = pcb_point(*T1_XY)           # shallow pocket over the transformer, if the standoffs are short
+    if POCKET_DEPTH > 0:
+        cover = cover.cut(xz_box(T1_SIZE[0] + 2 * T1_POCKET_MARGIN, T1_SIZE[1] + 2 * T1_POCKET_MARGIN, 3.0,
                              COVER_IN - 0.01, POCKET_DEPTH + 0.01, cx=t.x, cz=t.z))
-    j = pcb_point(*J1_XY)           # USB-C: a slot through, in a round recess on the outside
+    j = pcb_point(*J1_XY)           # USB-C: a slot through, in a shallow counterbore on the outside
     cover = cover.cut(xz_box(USB_HOLE[0], USB_HOLE[1], 1.0, COVER_IN - 1, BACK_T + 2, cx=j.x, cz=j.z))
-    return cover.cut(xz_box(USB_RECESS[0], USB_RECESS[1], 1.5, D - USB_RECESS_DEPTH, USB_RECESS_DEPTH + 1, cx=j.x, cz=j.z))
+    if USB_CBORE_DEPTH > 0:
+        cover = cover.cut(Part.makeCylinder(USB_CBORE_D / 2, USB_CBORE_DEPTH + 1, V(j.x, D - USB_CBORE_DEPTH, j.z), V(0, 1, 0)))
+    return cover
 
 
 def build_print():
-    """Printed MSF cradle (PETG), screwed to the floor of the pocket: two saddles the loop stick snaps into,
+    """Printed MSF cradle (PETG), screwed down from under the block: two saddles the loop stick snaps into,
     with the coil between them, and two slotted posts that hold the receiver board upright."""
     x1 = ANT_X0 + ANT_L
     y0 = T_FRONT + 0.5
@@ -222,8 +261,10 @@ def build_print():
         cradle = cradle.fuse(Part.makeBox(3, 6, 14, V(px, ANT_Y - 3, top)))
     slot_t = RX_T + 0.3
     cradle = cradle.cut(Part.makeBox(RX_W + 3, slot_t, 20, V(RX_X0 - 1.5, ANT_Y - slot_t / 2, top - 0.8)))
-    for sx in (RX_X0 + RX_W + 7, ANT_X0 + ANT_L / 2):   # two M2 screws into the floor
-        cradle = cradle.cut(Part.makeCylinder(1.1, 10, V(sx, ANT_Y - 5, IN_BOT - 1)))
+    d, _, boss = CRADLE_SCREWS
+    for x, y in cradle_screws():    # bosses for the screws from below: 2.1 mm pilots for 2.5 mm screws
+        cradle = cradle.fuse(Part.makeCylinder(boss / 2, 6, V(x, y, top)))
+        cradle = cradle.cut(Part.makeCylinder(1.05, CRADLE_T + 6 + 1, V(x, y, IN_BOT - 0.5)))
     return {"MSF_cradle": cradle.removeSplitter()}
 
 
@@ -235,51 +276,56 @@ def dimensions():
     """What to mark out on the wood, in the block frame."""
     (a0, a1), (b0, b1) = WINDOWS
     return [
-        ("Body", "block", f"{W:.1f} W x {H:.1f} H x {D:.1f} D", "grain left to right"),
+        ("Body", "block", f"{W:.1f} W x {H:.1f} H x {COVER_IN:.1f} D", f"grain left to right; {D:.1f} deep with the back panel"),
         ("Body", "front corners", f"R{R_FACE:.0f}", "seen from the front; saw off the waste, rasp to the line"),
-        ("Body", "edge round-over", f"R{R_EDGE:.0f}", "front and back perimeter, block plane and sandpaper"),
-        ("Body", "pocket from the back", f"{IW:.1f} W x {IN_TOP - IN_BOT:.1f} H x {D - T_FRONT:.1f} deep",
-         f"walls {T_SIDE:.0f} mm at the sides and bottom, {T_TOP:.0f} mm at the top, front wall {T_FRONT:.0f} mm; "
+        ("Body", "edge round-over", f"R{R_EDGE:.0f}", "front perimeter, block plane and sandpaper; the back edges stay square"),
+        ("Body", "pocket from the back", f"{IW:.1f} W x {IN_TOP - IN_BOT:.1f} H x {COVER_IN - T_FRONT:.1f} deep",
+         f"walls {T_SIDE:.0f} mm at the sides, {T_BOT:.0f} mm at the bottom, {T_TOP:.0f} mm at the top, front wall {T_FRONT:.0f} mm; "
          f"R{R_IN:.0f} inside corners (6 mm drill holes, then chisel)"),
         ("Body", "windows", f"2 x {a1 - a0:.1f} W x {WIN_Z1 - WIN_Z0:.1f} H, R{WIN_R:.1f} corners",
          f"left window from {a0 + W / 2:.1f} mm, right window from {b0 + W / 2:.1f} mm (from the left edge); "
-         f"bottom edge {WIN_Z0:.1f} mm up from the bottom; {WIN_CHAMFER:.0f} mm x 45 deg chamfer on the face"),
-        ("Body", "colon pins", "2 holes 1.6 mm x 4 mm deep",
-         f"centred between the windows, {TUBE_Z - COLON_DZ:.1f} and {TUBE_Z + COLON_DZ:.1f} mm up"),
-        ("Body", "cover screws", "4 holes 3.4 mm through the sides",
-         f"{BACK_T / 2:.0f} mm in from the back face, {COVER_SCREW_Z:.0f} mm from the top and bottom"),
-        ("Body", "feet", "4 holes 4.2 mm x 6 mm deep underneath", f"{FOOT_IN_X:.0f} mm in from the sides, "
-         f"{FOOT_IN_Y:.0f} mm in from the front and back; M3 inserts"),
-        ("Back_cover", "board", f"{IW - 0.3:.1f} x {IN_TOP - IN_BOT - 0.3:.1f} x {BACK_T:.0f}, R{R_IN - 0.15:.2f} corners",
-         "fits the pocket, flush with the back face"),
-        ("Back_cover", "holes", "4 x 4.2 mm x 6 mm deep (standoff inserts); 4 pilots 2.5 mm x 10 mm in the side edges; "
-         f"{USB_HOLE[0]:.0f} x {USB_HOLE[1]:.0f} mm USB slot (R1 corners) in a {USB_RECESS[0]:.0f} x {USB_RECESS[1]:.0f} mm x "
-         f"{USB_RECESS_DEPTH:.0f} mm deep recess (R1.5 corners) on the outside", "mark the standoffs and the USB hole from the PCB"),
+         f"bottom edge {WIN_Z0:.1f} mm up from the bottom; {WIN_CHAMFER:.0f} mm x 45 deg chamfer on the face round the "
+         f"outer edges only (web between the windows left square)"),
+        ("Body", "cover screw pilots", f"4 holes {COVER_PILOT_D} mm x 12 mm deep in the back face",
+         f"{W / 2 - COVER_SCREW_X:.0f} mm in from the sides, {T_BOT / 2:.0f} mm up from the bottom and {T_TOP / 2:.0f} mm down from "
+         "the top (middle of those walls); drill through the cover"),
+        ("Body", "seam chamfer", f"{SEAM_CHAMFER} mm x 45 deg", "back outside edge, to meet the cover's"),
+        ("Body", "cradle screws", f"2 holes {CRADLE_SCREWS[0] + 0.3:.1f} mm through the bottom, countersunk 5 mm underneath",
+         ", ".join(f"{x + W / 2:.1f} mm from the left side" for x, _ in cradle_screws()) +
+         f"; both {cradle_screws()[0][1]:.1f} mm from the front face"),
+        ("Body", "feet", f"4 pilots {FOOT_PILOT_D:.0f} mm x 5 mm deep underneath; the rear two in Ø{FOOT_D + 0.5:.1f} x "
+         f"{FOOT_H - FOOT_REAR:.1f} mm counterbores", f"centres {FOOT_IN_X:.0f} mm in from the sides; front pair {FOOT_IN_Y:.0f} mm in from the front face, rear pair "
+         f"{FOOT_D / 2 + 1:.1f} mm in from the back of the block (1 mm clear of the cover); Ø{FOOT_D:.0f} x {FOOT_H:.0f} mm black rubber feet (Ø{FOOT_D_LOW:.0f} on the desk), one screw each"),
+        ("Back_cover", "panel", f"{W:.1f} x {H:.1f} x {BACK_T:.0f}, R{R_FACE:.0f} corners, R{R_BACK:.0f} round-over outside",
+         f"the block's outline, grain left to right like the body (best: resawn from the same block); "
+         f"{SEAM_CHAMFER} mm x 45 deg chamfer on the inside edge; oil both faces"),
+        ("Back_cover", "holes", f"4 blind holes {PCB_PILOT_D} mm x {PCB_PILOT_DEPTH:.0f} mm deep in the inside face (M3 x 4 "
+         f"knurled inserts pressed in); 4 x {COVER_SCREW_D} mm countersunk {COVER_CSK_D:.0f} mm for the cover screws, "
+         f"{W / 2 - COVER_SCREW_X:.0f} mm in from the sides, {T_BOT / 2:.0f} mm from the bottom edge and {T_TOP / 2:.0f} mm from the top edge; "
+         f"{USB_HOLE[0]} x {USB_HOLE[1]} mm USB slot (R1 corners) through, filed to a push fit on the receptacle, "
+         f"in a {USB_CBORE_D:.0f} mm x {USB_CBORE_DEPTH:.0f} mm counterbore on the outside",
+         "mark the inserts and the USB slot from the board itself, located by the tubes in the windows"),
+    ] + ([] if POCKET_DEPTH <= 0 else [
         ("Back_cover", "pocket inside", f"{T1_SIZE[0] + 2 * T1_POCKET_MARGIN:.1f} x {T1_SIZE[1] + 2 * T1_POCKET_MARGIN:.1f} mm "
          f"x {POCKET_DEPTH:.0f} mm deep over the transformer",
          "mark from the PCB; Forstner bits, then chisel the corners"),
-    ]
+    ])
 
 
 # ---------------------------------------------------------------- brass
 def build_brass():
     parts = {}
     feet = []
-    for x, y in feet_positions():
+    for x, y in feet_positions():   # tapered rubber feet, the rear pair partly sunk
         L = front_foot_length() if y < D / 2 else FOOT_REAR
-        f = Part.makeCylinder(FOOT_D / 2, L, V(x, y, -L))
-        feet.append(f.makeFillet(1.0, [e for e in f.Edges if abs(e.Vertexes[0].Point.z + L) < 1e-6]))
+        f = Part.makeCone(FOOT_D_LOW / 2, FOOT_D / 2, FOOT_H, V(x, y, -L))
+        f = f.cut(Part.makeCylinder(3.0, 3.0, V(x, y, -L - 0.01)))   # recess for the screw head and washer
+        feet.append(f)
     parts["Feet"] = Part.makeCompound(feet)
-    pins = []
-    xm = (WINDOWS[0][1] + WINDOWS[1][0]) / 2
-    for sz in (-1, 1):
-        c = V(xm, 0, TUBE_Z + sz * COLON_DZ)
-        pins.append(Part.makeSphere(COLON_D / 2, c).common(Part.makeBox(5, 2, 5, c - V(2.5, 2, 2.5))))
-    parts["Colon_pins"] = Part.makeCompound(pins)
     heads = []
-    for x, y, z, d in cover_screws():   # dome heads standing 1.6 mm off the side faces
-        heads.append(Part.makeSphere(2.9, V(x, y, z)).common(
-            Part.makeBox(1.6, 7, 7, V(x - (1.6 if d > 0 else 0), y - 3.5, z - 3.5))))
+    h = (COVER_CSK_D - COVER_SCREW_D) / 2
+    for x, z in cover_screws():     # M2.5 countersunk heads, flush with the back
+        heads.append(Part.makeCone(COVER_SCREW_D / 2, COVER_CSK_D / 2, h, V(x, D - h, z), V(0, 1, 0)))
     parts["Cover_screws"] = Part.makeCompound(heads)
     return parts
 
@@ -332,6 +378,12 @@ def check(wood, brass, prints, refs):
                 v = wood[a].common(wood[b]).Volume
                 if v > 1e-3:
                     print(f"  CLASH {a} x {b}: {v:.1f}")
+    for a in brass:                 # brass in the wood (feet in their counterbores, screw heads in countersinks)
+        for b in wood:
+            if brass[a].BoundBox.intersect(wood[b].BoundBox):
+                v = brass[a].common(wood[b]).Volume
+                if v > 0.05:
+                    print(f"  CLASH {a} x {b}: {v:.1f}")
     solid = dict(wood)
     solid.update(brass)
     solid.update(prints)
@@ -363,9 +415,9 @@ def check(wood, brass, prints, refs):
           f"J3 lead to the body {refs['J3_lead'].distToShape(wood['Body'])[0]:.1f} mm; "
           f"web between the windows {WINDOWS[1][0] - WINDOWS[0][1]:.1f} mm")
     j = pcb_point(*J1_XY)
-    print(f"  USB-C mouth {D - (j.y + J1_H):.1f} mm in from the back face, wood under the recess "
-          f"{j.z - USB_RECESS[1] / 2 - (IN_BOT + 0.15):.1f} mm, "
-          f"{(j.y + J1_H) - (D - USB_RECESS_DEPTH):.1f} mm proud of the floor of the {USB_RECESS_DEPTH:.0f} mm recess; standoffs M3 x {PCB_STANDOFF:.0f} "
+    print(f"  USB-C mouth {D - (j.y + J1_H):.1f} mm in from the back face (0 = flush), "
+          f"{USB_CBORE_DEPTH:.0f} mm proud of the counterbore floor; counterbore to the cover's bottom edge "
+          f"{j.z - USB_CBORE_D / 2:.1f} mm; standoffs {PCB_STANDOFF:.0f} mm "
           f"(cover to PCB); feet front {front_foot_length():.1f} / rear {FOOT_REAR:.1f} mm")
 
 
@@ -399,7 +451,7 @@ def main():
     for n, s in wood.items():
         add("Wood", n, s, WALNUT)
     for n, s in brass.items():
-        add("Brass", n, s, BRASS_C)
+        add("Brass", n, s, (0.08, 0.08, 0.08) if n == "Feet" else BRASS_C)
     for n, s in prints.items():
         add("Printed", n, s, PRINT_C)
     refcol = {"PCB": (0.05, 0.25, 0.10), "Tubes": (0.95, 0.50, 0.20), "Loop_stick": (0.2, 0.2, 0.2),
@@ -408,9 +460,9 @@ def main():
     for n, s in refs.items():
         add("Reference", n, s, refcol.get(n, (0.5, 0.5, 0.6)), 35 if n == "Tubes" else 0)
     doc.recompute()
-    bb = doc.getObject("Body").Shape.BoundBox.united(doc.getObject("Feet").Shape.BoundBox)
+    bb = Part.makeCompound([doc.getObject(n).Shape for n in ("Body", "Feet", "Back_cover")]).optimalBoundingBox()
     print(f"  block {W:.0f} W x {D:.1f} D x {H:.1f} H mm; on its feet {bb.XLength:.0f} x {bb.YLength:.0f} x "
-          f"{bb.ZLength:.0f}, tilted {TILT:.0f} deg")
+          f"{bb.ZLength:.0f}, tilted {TILT:.1f} deg")
     if App.GuiUp:
         import FreeCADGui as Gui
         Gui.ActiveDocument.ActiveView.viewIsometric()
@@ -449,7 +501,7 @@ def export_render(doc):
     import MeshPart
     out = os.path.join(HERE, "render", "meshes")
     os.makedirs(out, exist_ok=True)
-    for name in ("Body", "Back_cover", "Feet", "Colon_pins", "Cover_screws", "Tubes", "PCB", "USB_plug"):
+    for name in ("Body", "Back_cover", "Feet", "Cover_screws", "Tubes", "PCB", "USB_plug"):
         shp = doc.getObject(name).Shape
         fine = name != "PCB"
         MeshPart.meshFromShape(Shape=shp, LinearDeflection=0.02 if fine else 0.08,

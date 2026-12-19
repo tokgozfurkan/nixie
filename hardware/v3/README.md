@@ -11,7 +11,7 @@ which tube is lit. The display goes from 90 parts to 30, and the board from 115 
 (bulky hand-soldered parts on the back). The HV supply runs at **200 V**, as the IN-12A datasheet
 recommends, with a drain snubber and a split feedback divider.
 
-Case: a wooden box built from plain boards and strips with hand tools, brass feet and the MSF antenna inside, designed in FreeCAD; see [case/README.md](case/README.md).
+Case: a block of hardwood carved out with hand tools, with a 5 mm back panel, rubber feet and the MSF receiver in a printed cradle inside, designed in FreeCAD; see [case/README.md](case/README.md).
 
 ## Sheets
 
@@ -181,7 +181,7 @@ unchanged from v2 are repeated here so this file stands on its own.
 | **MSF receiver off-board on J3** with RC-filtered 5 V, series 1 kΩ and PDN | Receiver on the board (v1) | The ferrite antenna needs distance from the 100 kHz flyback. PDN lets the firmware power-cycle a hung receiver |
 | **CH340C + DTR auto-reset on the same USB-C, plus 2×3 ISP header** | ISP-only; native-USB MCU | Normal Arduino upload through the case. ISP burns Optiboot once and is there for recovery |
 | **USB-C: 16-pin, 5.1 kΩ CC pull-downs, 1.1 A polyfuse, SMBJ6.5CA** | v1 6-pin with CC open | v1 gets no power from C-to-C cables or USB-C chargers |
-| **Vertical USB-C (SHOU HAN TYPE-C 16P LTH15.0, C32713014, 15 mm tall) on the back, bottom centre; cable through the back cover** | Horizontal receptacle at the left edge (first v3); panel-mount socket with a pigtail | Clean cable exit at the back. Its signal pads are under the body, so it needs paste and hot air (a hotplate won't do: there are parts on both sides). 1.0 mm pitch, easier than the 0.8 mm alternatives. The footprint has no holes for the two plastic locating pegs (they would sit 0.14 mm from the shell-leg holes): snip the pegs off. The 15 mm tall version puts the mouth level with the inside of the case's back cover, so the plug only has to go 3 mm past the floor of the recess round the hole. The LTH10.5 (C32713011) fits the same footprint (one drawing for the series, only the height changes) but would leave the mouth 12.5 mm deep |
+| **Vertical USB-C (SHOU HAN TYPE-C 16P LTH15.0, C32713014, 15 mm tall) on the back, bottom centre; cable through the back cover** | Horizontal receptacle at the left edge (first v3); panel-mount socket with a pigtail | Clean cable exit at the back. Its signal pads are under the body, so it needs paste and hot air (a hotplate won't do: there are parts on both sides). 1.0 mm pitch, easier than the 0.8 mm alternatives. The footprint has no holes for the two plastic locating pegs (they would sit 0.14 mm from the shell-leg holes): snip the pegs off. The 15 mm tall version on 10 mm standoffs puts the mouth flush with the outside of the case's 5 mm back cover. The LTH10.5 (C32713011) fits the same footprint (one drawing for the series, only the height changes) but would leave the mouth 12.5 mm deep |
 | **Green MSF LED on PC1** | Reuse the red LED | Separate "signal" indicator for finding a spot with good reception; the red LED stays a status LED |
 | **MCU pins 3/6 tied to GND/VCC** | Leave unconnected (328PB pinout) | Required for a 328P; a 328PB still works |
 
@@ -193,7 +193,7 @@ unchanged from v2 are repeated here so this file stands on its own.
 | **Hand-solder the expensive or extended parts** (K155ID1 socket, LT3757, DA2032, IRLR3110Z, RFN1LAM6S, sense resistor, 250 V caps from stock; USB-C, CH340C, PCF8563, polyfuse, snubber cap from LCSC) | JLCPCB assembles them | Parts already owned; no extended fees |
 | **LT3757 footprint with plated holes in the exposed pad and a back-side pad** | Standard exposed pad (hot air only); KiCad's thermal-via MSOP (0.2 mm vias, too small to solder through) | The exposed pad is the LT3757's ground. Solder it from the back with an iron |
 | **JLCPCB parts on the top only; hand-soldered parts on either side** | Everything on top (v2, 115 × 87 mm) | Economic PCBA assembles the top only; the hand-soldered parts are fitted by hand anyway, so putting the bulky ones on the back costs nothing in assembly fees |
-| **Mounting standoffs taller than the back-side parts** | — | T1 is the tallest part on the back: check its height and the supercap's before choosing standoffs |
+| **Mounting standoffs taller than the back-side parts** | — | T1 is the tallest part on the back (8.89 mm); the case uses 10 mm standoffs, which also set J1's mouth flush with the back cover |
 | **Hand-solder footprints** (`_HandSolder` pads) | Standard pads | Many parts are hand-fitted or reworked; the whole board can be built by hand if needed |
 
 ### Layout (placement)
@@ -357,11 +357,14 @@ R20 changed.
 | 4 | PDN ← PC3, R20 100 kΩ pull-down | 3 PDN |
 | — | not connected (AGC on) | 2 AON, 4 OUT |
 
-J3 has no connector: under the case's tube panel there are only 17 mm above the board, and a header with a
-plug in it stands about 25 mm. Instead, take the 6-way lead (C385827, 30 cm) and cut off one of its housings.
+J3 has no connector. In the carved case there are about 28 mm between the board and the front wall at J3,
+so a header with a plug in it (about 25 mm) would only just fit; a right-angle 1×4 header with the plug lying
+along the board is the option if you want the lead detachable. The soldered lead stays lowest: take the
+6-way lead (C385827, 30 cm) and cut off one of its housings.
 The other housing goes on the receiver's six pins. At the board end cut the AON (2) and OUT (4) wires short,
 then solder VCC (1), GND (6), /OUT (5) and PDN (3) into J3 pins 1, 2, 3 and 4. Insert the wires from the top,
-bend them flat along the board towards the bottom edge, and hot-glue them for strain relief; the whole joint
+bend them flat along the board towards the bottom edge, and hold them down with Kapton tape for strain
+relief (it peels off for repairs); the whole joint
 stays under 3 mm. Run the ribbon down the right-hand margin (outside the HV outline) to below the tube band.
 Check the pin order against the receiver's silkscreen before soldering.
 

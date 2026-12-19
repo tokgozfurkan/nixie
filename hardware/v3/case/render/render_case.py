@@ -189,7 +189,7 @@ def anode_mesh():
 
 
 MAT["mesh"] = anode_mesh()
-PARTS = {"Body": "wood", "Back_cover": "wood", "Feet": "brass", "Colon_pins": "brass", "Cover_screws": "brass",
+PARTS = {"Body": "wood", "Back_cover": "wood", "Feet": "rubber", "Cover_screws": "brass",
          "Tubes": "glass", "PCB": "pcb", "USB_plug": "rubber"}
 
 

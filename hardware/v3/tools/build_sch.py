@@ -159,10 +159,11 @@ R49 = Rs(G, 'R49', 162.56, 113.03, '22k', R0603); C27 = Cs(G, 'C27', 172.72, 113
 G.wire(R48.p('2'), C27.p('1'), U3.p('19'))   # R47-R48-R49 pins touch end to end, as R41-R7-R8-R9
 G.gnd(R49, '2'); G.gnd(C27, '2'); G.label('HV_SENSE', 177.8, 109.22, 0)
 G.lab(U3, '24', 'MSF_LED', L=5.08)
-# BCD inputs of the K155ID1 are wired PB0=A, PB1=D, PB2=B, PB3=C so the four lines reach U5's pads (C, B, D, A from
-# top to bottom) without crossing; the firmware writes the BCD bits in this order.
-for pin, net, glob in (('12', 'BCD_A', 0), ('13', 'BCD_D', 0), ('14', 'BCD_B', 0), ('15', 'BCD_C', 0), ('16', 'MISO', 0), ('17', 'SCK', 0),
-                       ('32', 'AN1', 0), ('1', 'AN2', 0), ('9', 'AN3', 0), ('10', 'AN4', 0),   # AN3 on PD5, HV_EN on PD4: swapped for routing
+# BCD inputs of the K155ID1 are wired PB0=C, PB1=B, PB2=D, PB3=A: the MCU's left pin column (PB0 at the top) then
+# faces U5's pads (C, B, D, A from top to bottom) in the same order, so the four lines run side by side without
+# crossing. The firmware writes the BCD bits in this order (10-entry table).
+for pin, net, glob in (('12', 'BCD_C', 0), ('13', 'BCD_B', 0), ('14', 'BCD_D', 0), ('15', 'BCD_A', 0), ('16', 'MISO', 0), ('17', 'SCK', 0),
+                       ('1', 'AN1', 0), ('9', 'AN2', 0), ('10', 'AN3', 0), ('32', 'AN4', 0),   # pins chosen so the anode lines leave the MCU without crossing
                        ('27', 'SDA', 0), ('28', 'SCL', 0), ('29', 'MCU_RESET', 0), ('30', 'MCU_RXD', 0), ('31', 'MCU_TXD', 0), ('2', 'HV_EN', 1)):
     G.lab(U3, pin, net, glob=bool(glob), L=5.08)
 Y1 = part(G, 'Device:Crystal', 'Y1', 238.76, 123.19, '16MHz', 'Crystal:Crystal_HC49-4H_Vertical', rot=90, flip_fields=True)
@@ -189,7 +190,7 @@ G.wire((223.52, 180.34), R50.p('1')); G.label('MSF_LED', 223.52, 180.34, 180); G
 SW1 = part(G, 'Switch:SW_Push', 'SW1', 233.68, 190.5, 'BTN', 'Button_Switch_SMD:SW_SPST_TS-1088-xR020')   # spare button for development
 G.wire((223.52, 190.5), SW1.p('1')); G.label('BTN', 223.52, 190.5, 180); G.gnd(SW1, '2')
 J2 = part(G, 'Connector_Generic:Conn_02x03_Odd_Even', 'J2', 246.38, 203.2, 'ISP', 'Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical')
-G.lab(J2, '1', 'MISO'); G.lab(J2, '3', 'SCK'); G.lab(J2, '5', 'MCU_RESET'); G.lab(J2, '4', 'BCD_C'); G.vcc(J2, '2'); G.gnd(J2, '6')
+G.lab(J2, '1', 'MISO'); G.lab(J2, '3', 'SCK'); G.lab(J2, '5', 'MCU_RESET'); G.lab(J2, '4', 'BCD_A'); G.vcc(J2, '2'); G.gnd(J2, '6')
 # --- RTC
 G.offset(-38.1, 0)
 dx, dy = 66.04, 15.24
@@ -214,7 +215,11 @@ for pin, net in (('3', 'BCD_A'), ('6', 'BCD_B'), ('7', 'BCD_C'), ('4', 'BCD_D'))
 G.wire(U5.p('5'), (40.64, 259.08), (40.64, 256.54)); G.power('+5V', 40.64, 256.54); G.gnd(U5, '12')
 C23 = Cs(G, 'C23', 25.4, 264.16, '100nF'); G.wire(C23.p('1'), (25.4, 259.08), (40.64, 259.08)); G.gnd(C23, '2')
 DIGITS = '0123456789'
-K155_OUT = {d: U5.p(n) for d, n in zip(DIGITS, ['16', '15', '8', '9', '13', '14', '11', '10', '1', '2'])}
+# Which K155ID1 output drives which cathode is free (the firmware maps digit -> BCD code through a table), so the
+# outputs are assigned in the order the cathode risers reach U5 on the PCB: no crossings in the riser channel.
+# Digit d is lit by BCD code K155_CODE[d] (output number of the pin).
+K155_PIN = ['9', '16', '1', '10', '15', '11', '14', '13', '8', '2']
+K155_OUT = {d: U5.p(n) for d, n in zip(DIGITS, K155_PIN)}
 TUBE_ORDER = '1234567890'           # IN-12A cathode pins, top to bottom
 bus = {d: [K155_OUT[d]] for d in DIGITS}
 for t in range(4):

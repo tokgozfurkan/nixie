@@ -1,12 +1,12 @@
 Part,Feature,Size (mm),Notes
-Body,block,120.0 W x 91.4 H x 53.6 D,grain left to right
+Body,block,120.0 W x 93.4 H x 48.1 D,grain left to right; 53.1 deep with the back panel
 Body,front corners,R12,"seen from the front; saw off the waste, rasp to the line"
-Body,edge round-over,R3,"front and back perimeter, block plane and sandpaper"
-Body,pocket from the back,104.0 W x 71.4 H x 45.6 deep,"walls 8 mm at the sides and bottom, 12 mm at the top, front wall 8 mm; R3 inside corners (6 mm drill holes, then chisel)"
-Body,windows,"2 x 41.3 W x 30.8 H, R2.5 corners","left window from 16.5 mm, right window from 62.2 mm (from the left edge); bottom edge 48.1 mm up from the bottom; 2 mm x 45 deg chamfer on the face"
-Body,colon pins,2 holes 1.6 mm x 4 mm deep,"centred between the windows, 58.5 and 68.5 mm up"
-Body,cover screws,4 holes 3.4 mm through the sides,"4 mm in from the back face, 16 mm from the top and bottom"
-Body,feet,4 holes 4.2 mm x 6 mm deep underneath,"16 mm in from the sides, 10 mm in from the front and back; M3 inserts"
-Back_cover,board,"103.7 x 71.1 x 8, R2.85 corners","fits the pocket, flush with the back face"
-Back_cover,holes,4 x 4.2 mm x 6 mm deep (standoff inserts); 4 pilots 2.5 mm x 10 mm in the side edges; 10 x 5 mm USB slot (R1 corners) in a 14 x 8 mm x 2 mm deep recess (R1.5 corners) on the outside,mark the standoffs and the USB hole from the PCB
-Back_cover,pocket inside,17.0 x 19.2 mm x 2 mm deep over the transformer,"mark from the PCB; Forstner bits, then chisel the corners"
+Body,edge round-over,R3,"front perimeter, block plane and sandpaper; the back edges stay square"
+Body,pocket from the back,104.0 W x 71.4 H x 40.1 deep,"walls 8 mm at the sides, 10 mm at the bottom, 12 mm at the top, front wall 8 mm; R3 inside corners (6 mm drill holes, then chisel)"
+Body,windows,"2 x 41.3 W x 30.8 H, R2.5 corners","left window from 16.5 mm, right window from 62.2 mm (from the left edge); bottom edge 50.1 mm up from the bottom; 2 mm x 45 deg chamfer on the face round the outer edges only (web between the windows left square)"
+Body,cover screw pilots,4 holes 1.8 mm x 12 mm deep in the back face,"25 mm in from the sides, 5 mm up from the bottom and 6 mm down from the top (middle of those walls); drill through the cover"
+Body,seam chamfer,0.5 mm x 45 deg,"back outside edge, to meet the cover's"
+Body,cradle screws,"2 holes 2.8 mm through the bottom, countersunk 5 mm underneath","44.0 mm from the left side, 79.5 mm from the left side; both 11.5 mm from the front face"
+Body,feet,4 pilots 2 mm x 5 mm deep underneath; the rear two in Ø15.5 x 3.9 mm counterbores,"centres 24 mm in from the sides; front pair 12 mm in from the front face, rear pair 8.5 mm in from the back of the block (1 mm clear of the cover); Ø15 x 8 mm black rubber feet (Ø12 on the desk), one screw each"
+Back_cover,panel,"120.0 x 93.4 x 5, R12 corners, R1 round-over outside","the block's outline, grain left to right like the body (best: resawn from the same block); 0.5 mm x 45 deg chamfer on the inside edge; oil both faces"
+Back_cover,holes,"4 blind holes 4.0 mm x 4 mm deep in the inside face (M3 x 4 knurled inserts pressed in); 4 x 2.8 mm countersunk 5 mm for the cover screws, 25 mm in from the sides, 5 mm from the bottom edge and 6 mm from the top edge; 9.3 x 3.6 mm USB slot (R1 corners) through, filed to a push fit on the receptacle, in a 16 mm x 1 mm counterbore on the outside","mark the inserts and the USB slot from the board itself, located by the tubes in the windows"
