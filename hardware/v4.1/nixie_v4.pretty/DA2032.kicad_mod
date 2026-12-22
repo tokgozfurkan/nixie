@@ -207,7 +207,7 @@
 	)
 	(pad "11" smd rect
 		(at 20.31 2.5)
-		(size 3.43 1.79)
+		(size 3.43 1.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "004aa0a6-22c8-47b1-8e5a-4f2239e6d985")
 	)

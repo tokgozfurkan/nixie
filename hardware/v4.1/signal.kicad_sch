@@ -14315,7 +14315,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "nixie_v4:SOT-23_HV"
 			(at 132.08 237.49 0)
 			(hide yes)
 			(effects
@@ -14863,7 +14863,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "nixie_v4:SOT-23_HV"
 			(at 149.86 245.11 0)
 			(hide yes)
 			(effects
@@ -15372,7 +15372,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "nixie_v4:SOT-23_HV"
 			(at 228.6 237.49 0)
 			(hide yes)
 			(effects
@@ -15920,7 +15920,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "nixie_v4:SOT-23_HV"
 			(at 246.38 245.11 0)
 			(hide yes)
 			(effects
@@ -16429,7 +16429,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "nixie_v4:SOT-23_HV"
 			(at 325.12 237.49 0)
 			(hide yes)
 			(effects
@@ -16977,7 +16977,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "nixie_v4:SOT-23_HV"
 			(at 342.9 245.11 0)
 			(hide yes)
 			(effects
@@ -17486,7 +17486,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "nixie_v4:SOT-23_HV"
 			(at 421.64 237.49 0)
 			(hide yes)
 			(effects
@@ -18034,7 +18034,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "nixie_v4:SOT-23_HV"
 			(at 439.42 245.11 0)
 			(hide yes)
 			(effects

@@ -701,6 +701,10 @@
       },
       {
         "netclass": "Cathode",
+        "pattern": "Net-(R7-Pad2)"
+      },
+      {
+        "netclass": "Cathode",
         "pattern": "/Signal/K0"
       },
       {

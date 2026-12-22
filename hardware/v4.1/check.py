@@ -128,12 +128,15 @@ def main():
         tmp = Path(directory)
         opts = ("--format", "json", "--severity-all")
         export(tmp / "erc.json", "sch", "erc", *opts)
-        export(tmp / "drc.json", "pcb", "drc", "--refill-zones", "--schematic-parity", *opts)
+        # Gerbers use the copper saved in the file, so check that as well as a fresh fill.
+        export(tmp / "saved.json", "pcb", "drc", "--schematic-parity", *opts)
+        export(tmp / "refilled.json", "pcb", "drc", "--refill-zones", "--schematic-parity", *opts)
         erc = json.loads((tmp / "erc.json").read_text(encoding="utf8"))
-        drc = json.loads((tmp / "drc.json").read_text(encoding="utf8"))
         issues = [v for sheet in erc["sheets"] for v in sheet["violations"]]
-        for key in ("violations", "unconnected_items", "schematic_parity"):
-            issues.extend(drc[key])
+        for name in ("saved.json", "refilled.json"):
+            drc = json.loads((tmp / name).read_text(encoding="utf8"))
+            for key in ("violations", "unconnected_items", "schematic_parity"):
+                issues.extend(drc[key])
         if issues:
             raise SystemExit(json.dumps(issues, indent=2))
         check_exports(tmp)

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "policy_id": "nixie-v4.1-jlcpcb",
+  "provenance": "Pads and polarity marks of the EasyEDA drawings of C20069138, C20069146 and C7420342 compared with the KiCad footprints, 2026-12-22. Confirm in the JLCPCB placement preview.",
+  "footprint_rules": [
+    {
+      "id": "sot-23",
+      "footprint_prefix": "SOT-23",
+      "rotation_degrees": 180,
+      "offset_x_mm": 0.0,
+      "offset_y_mm": 0.0
+    },
+    {
+      "id": "d2-smaf-cathode",
+      "footprint_prefix": "D_SOD-128",
+      "rotation_degrees": 180,
+      "offset_x_mm": 0.0,
+      "offset_y_mm": 0.0
+    }
+  ],
+  "component_overrides": []
+}

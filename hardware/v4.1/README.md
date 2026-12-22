@@ -75,17 +75,25 @@ The board keeps two copper layers and the 200 V setting. It has 121 footprints a
 | C5, R4 | 1206 | 0603 | C14663 and C21190, both already in the BOM |
 | C4, C14, C17 | 10 µF, 22 µF, 100 nF | removed | |
 
-- **Flyback.** R8 is the original 220 kΩ (C22961). R41 + R7 + R8 = 1.24 MΩ above R9 (10 kΩ). The nominal regulation point is 1.6 × (1 + 124) = 200 V. The [IN-12A passport](../../docs/IN-12A_IN-12B_03.pdf#page=4) specifies a 200 V minimum supply. The 170 V figure is the maximum ignition voltage. Check the actual range under load and at startup. With an unlit tube, the anode pull-down can see about 197 V at nominal output. Each pull-down is two 150 V resistors in series, so each one sees about 98 V. Review clearance exceptions for Q2–Q9 and T1 before production.
+- **Flyback.** R8 is the original 220 kΩ (C22961). R41 + R7 + R8 = 1.24 MΩ above R9 (10 kΩ). The nominal regulation point is 1.6 × (1 + 124) = 200 V. The [IN-12A passport](../../docs/IN-12A_IN-12B_03.pdf#page=4) specifies a 200 V minimum supply. The 170 V figure is the maximum ignition voltage. Check the actual range under load and at startup. With an unlit tube, the anode pull-down can see about 197 V at nominal output. Each pull-down is two 150 V resistors in series, so each one sees about 98 V.
+- **Clearances.** All copper meets IPC-2221B Table 6-1 for bare boards below 3050 m, with the solder mask not counted as insulation and no part exempt. The voltages allow for a 10% overshoot. Q2–Q9 use `SOT-23_HV`, with pads trimmed 0.1 mm on the inside, and the unused pad 11 of T1 is 0.19 mm narrower. The DRC rules enforce these values.
+
+  | Voltage | Tracks, vias, copper areas and TP1 (B2) | Smallest | Part pads (A6) | Smallest |
+  | --- | --- | --- | --- | --- |
+  | 151–300 V | 1.25 mm | 1.25 mm | 0.8 mm | 0.80 mm |
+  | 31–150 V | 0.6 mm | 0.60 mm | 0.4–0.5 mm, 0.8 mm above 100 V | 0.50 mm |
+  | Up to 30 V | 0.1 mm | 0.21 mm | 0.13–0.25 mm | 0.20 mm |
+
 - **RTC crystal.** The PCF8563 has a built-in capacitor on OSCO only. C29 loads OSCI, giving about 13 pF with stray capacitance against the crystal's 12.5 pF. Without it the clock would gain an estimated 17–29 s a day between radio syncs. Check the rate on hardware.
 - **Current limit.** R11 and C8 give a 103 ns time constant. The [LT3757 datasheet, pp. 3 and 14](https://www.analog.com/media/en/technical-documentation/data-sheets/lt3757-3757a.pdf#page=14) gives a typical estimate of (108 mV − 65 µA × 22 Ω) / 50 mΩ ≈ 2.13 A. Applying the 100–120 mV limits and 1% shunt tolerance gives about 1.95–2.40 A before dynamic effects. At 1.95 A, 10 µH and 107 kHz the primary can take about 2 W, against a display load of about 0.9 W. [Coilcraft specifies T1 inductance at 3 A](https://www.coilcraft.com/en-us/products/transformers/power-transformers/capacitor-charging/da203x/da2032-al/). Verify startup, overload peaks and regulation under load.
 - **Measurement.** R47 now connects to HV_RAW at the converter, upstream of R51. TP1 and ADC6 measure the same supply with or without the display connected. At 200 V the ADC input is about 2.18 V. The display rail is named +200V. R51 still disconnects the display. The feedback and measurement paths both remain connected to C9 and C10.
-- **Ground.** On v4 the copper pour around U3, J2 and D1 reached the main ground through one 0.35 mm neck beside C20. Four vias and a 0.8 mm track over the USB pair now join them directly.
+- **Ground.** On v4 the copper pour around U3, J2 and D1 reached the main ground through one 0.35 mm neck beside C20. Four vias and a 0.8 mm track over the USB pair now join them directly. One via beside U3 pin 5 ties the crystal ground to the MCU, so C18 and C19 return in 16 mm or less, and one beside D1 brings the clamp return to J1 down to 13 mm.
 - **Snubber.** R42 and C24 lose about 75 mW with 1 nF. Check the drain ringing and the temperature of R42 on hardware.
 - **Routing.** The +200V bus crosses the rear between the anodes and decoder. No vias sit in the Q1 or T1 solder pads. U2 retains its intentional exposed-pad solder holes.
 
 ## Assembly and checks
 
-The BOM has 112 parts. The 93 references with a Source starting with `JLCPCB` go in the top-side assembly order. Hand-fitted parts on the tube side have no paste openings, so their pads arrive as bare gold.
+The BOM has 112 parts. The 93 references with a Source starting with `JLCPCB` go in the top-side assembly order. Hand-fitted parts on the tube side have no paste openings, so their pads arrive without solder paste.
 
 Fit the 19 hand parts in this order:
 
@@ -101,6 +109,27 @@ Fit the 19 hand parts in this order:
 
 J3 takes the C385827 lead with one housing cut off, or the 1 × 4 header C42431808. Confirm the SMD lead span of J2 (C32713283) and the USB connector fit against the purchased parts. Part choices use the local parts catalogue. Check availability before ordering.
 
+### JLCPCB order
+
+Upload these three files from [jlcpcb/](jlcpcb/):
+
+1. [nixie-clock-v4.1-gerbers.zip](jlcpcb/nixie-clock-v4.1-gerbers.zip): the board, with Gerbers and drill files.
+2. [nixie-clock-v4.1-bom.csv](jlcpcb/nixie-clock-v4.1-bom.csv): the parts list for assembly.
+3. [nixie-clock-v4.1-cpl.csv](jlcpcb/nixie-clock-v4.1-cpl.csv): the placement file for assembly.
+
+| Setting | Choice |
+| --- | --- |
+| Board | 2 layers, 110 × 68 mm, 1.6 mm, 1 oz copper, HASL, 5 pieces |
+| Assembly | Economic, top side, 2 pieces |
+| Confirm Parts Placement | Yes |
+
+- **Hand-fitted parts.** The BOM and CPL list only the 93 factory parts, so nothing should show as missing or unplaced.
+- **Rotation.** JLCPCB draws D2 and Q2–Q9 turned 180° from KiCad. [jlcpcb-rotations.json](jlcpcb-rotations.json) corrects them and Konnect corrects U4. In the placement preview, check that D2's cathode band faces C9, that the single leg of Q2–Q5 points left and of Q6–Q9 points right, and that pin 1 of U4 is at the lower right.
+- **Part fees.** C7420342, C20069138, C20069146, C22795, C17733 and C7440 are Preferred parts in the 10 December catalogue, with no loading fee. Check that the quote agrees.
+- **After any board change,** refill the zones, save, run `check.py` and export the files again. Konnect's `export_manufacturing_package` needs the board open in KiCad, the rotation file, and a copy of the schematic with the 19 hand-fitted parts excluded from the BOM.
+
+### Other parts
+
 Order for two boards, besides the factory order:
 
 | Supplier | Parts |
@@ -108,7 +137,7 @@ Order for two boards, besides the factory order:
 | LCSC | F1 C126818 × 10, J1 C32713014 × 2, J2 C32713283 × 10, J3 lead C385827 × 2, 1 × 4 header C42431808 × 20, U1 C84681 × 2 |
 | AliExpress | C21 EECS0HD224H × 5, DIP-16 sockets × 10 |
 
-Run `python hardware/v4.1/check.py` from the repo with KiCad 10 installed. It checks ERC, refilled DRC and schematic parity at all severities, 117 netlist components (including five test points), critical connections, BOM agreement and factory placements. Four board-only mounting holes bring the PCB to 121 footprints.
+Run `python hardware/v4.1/check.py` from the repo with KiCad 10 installed. It checks ERC, DRC on both the saved and the refilled copper, and schematic parity at all severities, 117 netlist components (including five test points), critical connections, BOM agreement and factory placements. Four board-only mounting holes bring the PCB to 121 footprints.
 
 ## Firmware connections
 

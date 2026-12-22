@@ -117,6 +117,14 @@ expected before routing.
 - **The IN-12 footprint's silkscreen reaches ~1.3 mm past its courtyard** on the right. Parts beside a tube
   need to clear the silk outline, not just the courtyard, or DRC reports silk over their pads.
 
+- **DRC with `--refill-zones` hides stale copper.** Gerbers are plotted from the fill saved in the file. A
+  `pcbnew` script saved v4.1 with a fill that ignored new HV net-class patterns (0.25 mm instead of 0.8 mm),
+  and the refilled DRC still passed. Run DRC on the saved file too, and save the fill with
+  `kicad-cli pcb drc --refill-zones --save-board`.
+- **CPL rotations:** Konnect corrects only a few footprints. Compare each polarised part with its EasyEDA
+  drawing (`easyeda2kicad --lcsc_id`), by pin function and not pin number: diode and LED pins 1 and 2 are
+  sometimes swapped. SOT-23 needs +180°.
+
 ## JLCPCB assembly rules used in this project
 
 - **Economic PCBA** (minimum 2 assembled boards) assembles **one side only**. Keep every JLCPCB-placed
