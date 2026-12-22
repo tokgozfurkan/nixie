@@ -1,8 +1,11 @@
 # MSF radio-controlled Nixie clock
 
 A four-tube IN-12 Nixie clock that sets itself from the UK MSF 60 kHz time signal,
-with a DS3231 RTC keeping time between syncs. The v1 design is split across two boards,
-and a single combined board is in progress:
+with an RTC keeping time between syncs. The [current v4.1 prototype](hardware/v4.1/README.md)
+is a routed 110 × 68 mm single board with a PCF8563 and a multiplexed K155ID1 display.
+The existing firmware targets the original v1 boards and must not be flashed to v4 or v4.1.
+
+The original hardware used a DS3231 and two boards, followed by an experimental combined board.
 
 - **Power board:** USB-C 5 V in, 160 V flyback supply (LT3757), four IN-12 tubes
   driven by K155ID1 BCD decoders.
@@ -15,7 +18,7 @@ and a single combined board is in progress:
 
 ```
 firmware/
-  nixieClock/          Current clock firmware (Arduino sketch; flash with MiniCore)
+  nixieClock/          v1 clock firmware (Arduino sketch; flash with MiniCore)
   experiments/         Older test sketches and bring-up code
 hardware/
   power/               Power board: KiCad 10 project
@@ -26,10 +29,11 @@ hardware/
   v2/                  Single-board v2: shift-register drivers, PCF8563, USB programming
                        (schematic done, placed, not routed; see hardware/v2/README.md)
     tools/             Scripts that generated the v2 schematic and initial PCB
-  v3/                  Single-board v3: v2 with a multiplexed K155ID1 display (current work;
-                       schematic done, placed, not routed; see hardware/v3/README.md)
-    tools/             Scripts that generated the v3 schematic and initial PCB
-    case/              Carved wooden case for hand tools (FreeCAD script, dimensions, STEP files, printed MSF cradle)
+  v3/                  Multiplexed display and intermediate layout work
+    tools/             Schematic and PCB generators, hand-routing scripts
+    case/              Earlier carved wooden case and printed MSF cradle
+  v4/                  Initial routed prototype with centred USB-C
+  v4.1/                Lower-cost power revision, BOM, checks and 1:1 tube fit sheet
   easyeda/             Original EasyEDA Pro exports the KiCad projects were imported from
 docs/
   FLASHING.md          How to flash the ATmega328P over ISP
@@ -49,10 +53,10 @@ docs/
 - `hardware/v2` is the cost-reduced single-board successor: 74HC595 + MMBTA42 instead of
   K155ID1, PCF8563 + supercap instead of DS3231, USB-C programming via CH340C. Schematic is
   complete and the PCB is placed (115 × 87 mm), but it is superseded by v3.
-- `hardware/v3` is v2 with the display multiplexed: one socketed K155ID1 drives all four tubes'
-  cathodes and four MMBTA42/MMBTA92 switches select the tube. The display drops from 90 parts
-  to 30, and the board from 115 × 87 mm to 96 × 63 mm with the bulky hand-soldered parts on the
-  back. HV is 200 V. Schematic is complete and the PCB is placed; routing is next.
+- `hardware/v3` introduced multiplexing and the 200 V supply. The main PCB is an intermediate
+  layout. The later routing work is in `hardware/v3/tools/relayout`.
+- [V4.1](hardware/v4.1/README.md) uses a nominal 200 V supply and the Canaduino V3 receiver, with 23–28–23 mm
+  tube spacing. The PCB is routed. Firmware, a matching case and hardware tests remain open.
 - Known issues and planned changes for the combined board are listed in
   [docs/firmware-and-design-review.md](docs/firmware-and-design-review.md).
 
