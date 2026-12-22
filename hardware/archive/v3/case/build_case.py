@@ -13,8 +13,8 @@ tilt it back a little. The USB-C cable plugs straight into a vertical receptacle
 the back of the board, through a hole in the cover.
 
 Run inside FreeCAD (GUI or freecadcmd):
-    exec(open(r"<repo>/hardware/v3/case/build_case.py").read(),
-         {"__file__": r"<repo>/hardware/v3/case/build_case.py", "__name__": "__main__"})
+    exec(open(r"<repo>/hardware/archive/v3/case/build_case.py").read(),
+         {"__file__": r"<repo>/hardware/archive/v3/case/build_case.py", "__name__": "__main__"})
 
 Builds the document "NixieCase", prints the fit checks and the making dimensions, and unless CASE_EXPORT=0
 writes

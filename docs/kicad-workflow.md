@@ -15,7 +15,7 @@ hardware next.
 | easyeda2kicad | `uv tool install easyeda2kicad`; `easyeda2kicad --full --lcsc_id C25804 --output <lib> --project-relative` |
 | FreeCAD 26.3 + MCP | neka-nat/freecad-mcp: add-on in `%APPDATA%\FreeCAD\v26-3\Mod\FreeCADMCP`, server `uvx freecad-mcp`, RPC on `127.0.0.1:9875` (start it from the *MCP Addon* workbench, or tick Auto-Start). Parts Library in `%APPDATA%\FreeCAD\v26-3\Mod\parts_library` |
 
-| Blender 5.3 (Microsoft Store) + MCP | Run headless through the execution alias `%LOCALAPPDATA%\Microsoft\WindowsApps\blender-launcher.exe -b --python <script>` (the `blender.exe` inside `WindowsApps` can't be run directly, and the launcher doesn't pass stdout through, so scripts log to a file). The Store app keeps its config under `%LOCALAPPDATA%\Packages\BlenderFoundation.Blender_*\LocalCache\Roaming\Blender Foundation\`. MCP: ahujasid/blender-mcp, add-on `blender_mcp_addon` (socket on `localhost:9876`, starts with Blender), server `uvx blender-mcp`. Case renders: `hardware/v3/case/render/` |
+| Blender 5.3 (Microsoft Store) + MCP | Run headless through the execution alias `%LOCALAPPDATA%\Microsoft\WindowsApps\blender-launcher.exe -b --python <script>` (the `blender.exe` inside `WindowsApps` can't be run directly, and the launcher doesn't pass stdout through, so scripts log to a file). The Store app keeps its config under `%LOCALAPPDATA%\Packages\BlenderFoundation.Blender_*\LocalCache\Roaming\Blender Foundation\`. MCP: ahujasid/blender-mcp, add-on `blender_mcp_addon` (socket on `localhost:9876`, starts with Blender), server `uvx blender-mcp`. Case renders: `hardware/archive/v3/case/render/` |
 
 MCP servers are read only when Claude Code starts: after editing `.mcp.json`, reload the window and
 approve the server. FreeCAD must be running with its RPC server on before the `freecad` tools connect.
@@ -69,7 +69,7 @@ expected before routing.
   too. Install the plugin zip from its GitHub release instead.
 - **FreeCAD Parts Library on Windows:** one folder name contains `:`. Clone with that path skipped and
   `core.protectNTFS=false` for that repo only.
-- **`pcbnew` scripts that create a board from scratch** (e.g. `hardware/v2/tools/mkpcb.py`) wipe
+- **`pcbnew` scripts that create a board from scratch** (e.g. `hardware/archive/v2/tools/mkpcb.py`) wipe
   placement, routing and the outline. Use them only before layout.
 - **Konnect file mode refuses footprints with a `point` item** (`set_component_placements`: "holds a
   `point` item, which this edit does not handle"). KiCad 10's `Package_DIP:*_Socket` footprints have one

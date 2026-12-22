@@ -4,7 +4,7 @@ Status: **schematic complete, PCB placed (115 × 87 mm, single-sided, 4× M3), n
 ERC: 0 errors / 0 warnings. Schematic ↔ PCB parity: 0 issues (162 footprints, 199 nets).
 
 v2 merges the v1 power and signal boards into one board. Compared with the work-in-progress
-`combined/` design, it replaces the K155ID1 drivers and the DS3231, removes parts that weren't needed,
+[combined](../v1/combined) design, it replaces the K155ID1 drivers and the DS3231, removes parts that weren't needed,
 and adds what the board needs to be built, programmed and debugged easily.
 
 ## Sheets

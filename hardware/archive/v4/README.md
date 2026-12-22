@@ -31,7 +31,7 @@ The dimensions use figure 1 in the 1988 IN-12A/IN-12B passport, PDF page 3. Prin
 
 ## Design review and changes
 
-The starting point was the hand-routed v3 layout from [the v3 routing spec](../v3/tools/relayout/spec_r.json) at `123ee50`. The main v3 PCB at that commit had 27 unconnected items. Rebuilding the alternate layout left a split ground, an incomplete thermal connection at C20 and 21 differences from the schematic. V4 is a standalone KiCad project. Edit these sheets and board directly. The v3 generators target v3.
+The starting point was the hand-routed v3 layout from [the v3 routing spec](https://github.com/tokgozfurkan/nixie/blob/123ee50/hardware/v3/tools/relayout/spec_r.json) at `123ee50`. The main v3 PCB at that commit had 27 unconnected items. Rebuilding the alternate layout left a split ground, an incomplete thermal connection at C20 and 21 differences from the schematic. V4 is a standalone KiCad project. Edit these sheets and board directly. The v3 generators target v3.
 
 - Kept the socketed K155ID1, four anode switches, split feedback divider, HV shutdown pull-down, removable R51 link and separate voltage sampling divider. One decoder saves parts and the trade-off is timed scanning and blanking in firmware.
 - Rerouted the 5 V feed beside U5 and the transformer secondary connection at D2 to open a continuous ground path. Added ground stitching, moved the via off C20 and trimmed the unused 5 V stub. Retained the v3 clearance rules including the intra-footprint exceptions for Q2–Q9 and T1. Review those exceptions before ordering. See the [LT3757 layout guidance, p. 26](https://www.analog.com/media/en/technical-documentation/data-sheets/lt3757-3757a.pdf#page=26).
@@ -43,7 +43,7 @@ The starting point was the hand-routed v3 layout from [the v3 routing spec](../v
 
 The BOM has 109 parts. Only the 82 references with a Source starting with `JLCPCB` go in the top-side assembly order. Hand-fit the rest, including the three rear 0603 capacitors. R51 is a hand-fitted link. The v3 power stage retains vias in hand-soldered pads at Q1, R10 and T1. Inspect these joints and the U2 exposed ground pad. Confirm the SMD lead span of J2 (C32713283), actual 10 mm supercap pitch and USB connector fit against the purchased parts. Part choices use the local parts catalogue. Check availability before ordering.
 
-Run `python hardware/v4/check.py` from the repo with KiCad 10 installed. It checks ERC, refilled DRC and schematic parity at all severities, 114 netlist components (including five test points), critical connections, BOM agreement and factory placements. Four board-only mounting holes bring the PCB to 118 footprints.
+Run `python hardware/archive/v4/check.py` from the repo with KiCad 10 installed. It checks ERC, refilled DRC and schematic parity at all severities, 114 netlist components (including five test points), critical connections, BOM agreement and factory placements. Four board-only mounting holes bring the PCB to 118 footprints.
 
 ## Firmware connections
 

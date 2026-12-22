@@ -5,7 +5,7 @@ Flash it with an Arduino Nano running the `ArduinoISP` example sketch.
 
 ## The chip is an ATmega328P
 
-Despite what `hardware/signal/v1/BOM_Signal_Stage__20240629.csv` and the header comment in
+Despite what `hardware/archive/v1/signal/ordered/BOM_Signal_Stage__20240629.csv` and the header comment in
 `firmware/nixieClock/nixieClock.ino` say, the fitted part is a plain
 **ATmega328P** (signature `1E 95 0F`), not a 328PB (`1E 95 16`).
 

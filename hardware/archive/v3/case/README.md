@@ -215,8 +215,8 @@ countersunk cover screws.
 **Model:** open FreeCAD, then in its Python console:
 
 ```python
-exec(open(r"D:/Git/nixie/hardware/v3/case/build_case.py").read(),
-     {"__file__": r"D:/Git/nixie/hardware/v3/case/build_case.py", "__name__": "__main__"})
+exec(open(r"D:/Git/nixie/hardware/archive/v3/case/build_case.py").read(),
+     {"__file__": r"D:/Git/nixie/hardware/archive/v3/case/build_case.py", "__name__": "__main__"})
 ```
 
 or without the GUI, with that line in a small script: `freecadcmd run_case.py`. It builds the `NixieCase`
@@ -228,7 +228,7 @@ and the render meshes
 
 **PCB model:** after a board change, re-export it with
 `kicad-cli pcb export step --subst-models -o case/ref/nixie-v3-pcb.step nixie-v3.kicad_pcb` (from
-`hardware/v3`), then rebuild.
+`hardware/archive/v3`), then rebuild.
 
 **Renders:** `blender -b --python render/render_case.py -- hero front back` (with the Microsoft Store
 Blender, call `blender-launcher.exe`). It reads the meshes and `render/scene.json` and writes the PNGs into

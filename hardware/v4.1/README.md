@@ -2,7 +2,7 @@
 
 [KiCad 10 project](nixie-v4.1.kicad_pro) · [PCB](nixie-v4.1.kicad_pcb) · [BOM](bom-v4.1.csv) · [Full-size tube fit sheet](tube-fit.pdf)
 
-**Routed prototype, untested on hardware.** The two-layer PCB combines USB-C power and serial programming, an LT3757 flyback, four multiplexed IN-12A tubes, an ATmega328P, a PCF8563 with supercapacitor backup and the Canaduino V3 receiver from v1.
+**Ordered from JLCPCB on 22 December 2026: five boards, two assembled. Untested on hardware.** The two-layer PCB combines USB-C power and serial programming, an LT3757 flyback, four multiplexed IN-12A tubes, an ATmega328P, a PCF8563 with supercapacitor backup and the Canaduino V3 receiver from v1.
 
 **Keep the v1 sketch off this board.** It writes display data to PD4, which enables the flyback here. The matching multiplex firmware and the new case are still outstanding.
 
@@ -27,11 +27,11 @@ Dimensions are in mm, viewed from the tube side. Measure right and down from the
 
 The dimensions use figure 1 in the 1988 IN-12A/IN-12B passport, PDF page 3. Print [tube-fit.pdf](tube-fit.pdf) at 100% and check the scale bar. Allow for socket alignment and tube tilt. Fit 11 sockets per IN-12A in the 1.7 mm holes and leave the decimal point hole empty. Check that the sockets hold the glass above the low components under its edges, especially R43, R44, R46, R52, R53 and R55. The v3 wooden case has different windows, mounting holes and USB cutout.
 
-**USB-C fit.** J1 opens through the rear panel. Centre the opening on the cross in the fit sheet and allow room for the cable housing below it. Check the [15 mm SHOU HAN C32713014](https://www.lcsc.com/product-detail/C32713014.html) against the footprint and case before cutting wood. Two 2.15 × 0.8 plated slots each take a shell leg and the locating peg beside it, so leave the pegs on. The slots follow the supplier's 3D model (0.9 × 0.3 legs, Ø0.7 pegs). Test-fit a real connector before ordering boards. Use paste and hot air for the hidden contacts.
+**USB-C fit.** J1 opens through the rear panel. Centre the opening on the cross in the fit sheet and allow room for the cable housing below it. The footprint matches the supplier's drawing for the [15 mm SHOU HAN C32713014](https://www.lcsc.com/product-detail/C32713014.html). Check the real connector against the case before cutting wood. Two 2.15 × 0.8 plated slots each take a shell leg and the locating peg beside it, so leave the pegs on. The slots follow the supplier's 3D model (0.9 × 0.3 legs, Ø0.7 pegs). Use paste and hot air for the hidden contacts.
 
 ## Changes from v3
 
-This comparison uses the [main v3 PCB](../v3/nixie-v3.kicad_pcb) for dimensions and the [v3 schematic](../v3/nixie-v3.kicad_sch) for circuit intent. Both versions use the same nominal 200 V feedback divider, 14.7 kΩ anode resistors and USB-C input circuit. v3 has 109 fitted BOM references and v4.1 has 112.
+This comparison uses the [main v3 PCB](../archive/v3/nixie-v3.kicad_pcb) for dimensions and the [v3 schematic](../archive/v3/nixie-v3.kicad_sch) for circuit intent. Both versions use the same nominal 200 V feedback divider, 14.7 kΩ anode resistors and USB-C input circuit. v3 has 109 fitted BOM references and v4.1 has 112.
 
 | Feature | Main v3 | v4.1 |
 | --- | --- | --- |
@@ -54,9 +54,9 @@ This comparison uses the [main v3 PCB](../v3/nixie-v3.kicad_pcb) for dimensions 
 | Decoder inputs on PB0 through PB3 | A, D, B, C | C, B, D, A |
 | U5 pin for each tube digit 0 through 9 | 16, 15, 8, 9, 13, 14, 11, 10, 1, 2 | 9, 16, 1, 10, 15, 11, 14, 13, 8, 2 |
 
-The [alternate v3 routing plan](../v3/tools/relayout/spec_r.json) already included the display corrections, receiver and LED pin changes, TP6 removal, SMD ISP and smaller packages. C1–C3, C15–C17, C20, C23, R1, R2, R12, R15, R16 and R20 use 0603. R47 and R48 use 0805. That plan specified a 108 × 63 mm outline.
+The [alternate v3 routing plan](https://github.com/tokgozfurkan/nixie/blob/123ee50/hardware/v3/tools/relayout/spec_r.json) already included the display corrections, receiver and LED pin changes, TP6 removal, SMD ISP and smaller packages. C1–C3, C15–C17, C20, C23, R1, R2, R12, R15, R16 and R20 use 0603. R47 and R48 use 0805. That plan specified a 108 × 63 mm outline.
 
-## Changes from [v4](../v4/README.md)
+## Changes from [v4](../archive/v4/README.md)
 
 The board keeps two copper layers and the 200 V setting. It has 121 footprints and 112 fitted BOM references. Factory placements rise from 82 to 93 and hand-fitted parts drop to 19, with no part that carries JLCPCB's Extended fee. The USB input circuit is unchanged apart from the smaller bulk capacitance.
 
@@ -111,7 +111,7 @@ J3 takes the C385827 lead with one housing cut off, or the 1 × 4 header C424318
 
 ### JLCPCB order
 
-Upload these three files from [jlcpcb/](jlcpcb/):
+The December 2026 order used these three files from [jlcpcb/](jlcpcb/). Upload the same ones to reorder:
 
 1. [nixie-clock-v4.1-gerbers.zip](jlcpcb/nixie-clock-v4.1-gerbers.zip): the board, with Gerbers and drill files.
 2. [nixie-clock-v4.1-bom.csv](jlcpcb/nixie-clock-v4.1-bom.csv): the parts list for assembly.
