@@ -1,0 +1,116 @@
+"""Run KiCad 10 checks and verify the v4 wiring and assembly exports."""
+
+import csv
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import xml.etree.ElementTree as ET
+
+
+HERE = Path(__file__).resolve().parent
+CLI = shutil.which("kicad-cli") or (
+    Path(os.environ.get("LOCALAPPDATA", "")) / "Programs/KiCad/10.0/bin/kicad-cli.exe"
+)
+
+
+def export(path, *args):
+    suffix = "sch" if args[0] == "sch" else "pcb"
+    subprocess.run(
+        [CLI, *args, "-o", path, HERE / f"nixie-v4.kicad_{suffix}"], check=True
+    )
+
+
+def check_wiring(netlist):
+    nets = {}
+    for net in netlist.findall("nets/net"):
+        for node in net:
+            nets[f"{node.get('ref')}.{node.get('pin')}"] = net.get("name")
+
+    def connected(*pins):
+        if len({nets[p] for p in pins}) != 1:
+            raise ValueError(f"Expected a common net for {pins}")
+
+    # Both plug orientations must reach the same CH340C data pins.
+    connected("J1.A6", "J1.B6", "U1.5")
+    connected("J1.A7", "J1.B7", "U1.6")
+    connected("J1.A5", "R1.1")
+    connected("J1.B5", "R2.1")
+    connected("J1.A4", "J1.B4", "J1.A9", "J1.B9", "F1.1")
+    connected("F1.2", "D1.2", "U1.16", "U3.4")
+    connected("J1.A1", "J1.B1", "J1.A12", "J1.B12", "J1.SH",
+              "R1.2", "R2.2", "D1.1", "U1.1", "U3.21")
+    usb_nets = ("J1.A6", "J1.A7", "J1.A5", "J1.B5", "F1.1", "F1.2", "J1.SH")
+    if len({nets[p] for p in usb_nets}) != len(usb_nets):
+        raise ValueError("USB data, CC, VBUS, fused supply and ground must be distinct")
+    connected("U1.2", "U3.30")
+    connected("U1.3", "U3.31")
+    connected("U3.2", "R4.1")
+    connected("U3.19", "R48.2", "R49.1", "C27.1")
+    connected("TP1.1", "R41.1", "R51.2", "D2.1")
+    connected("R51.1", "R47.1", "Q6.2", "Q7.2", "Q8.2", "Q9.2")
+    if nets["R51.1"] == nets["R51.2"]:
+        raise ValueError("R51 bypassed")
+    connected("J3.1", "R18.2", "C22.1")
+    connected("J3.2", "R20.2", "U3.21")
+    connected("J3.3", "R19.2")
+    connected("U3.26", "R19.1")  # PC3 reads /OUT
+    connected("U3.25", "J3.4", "R20.1")  # PC2 drives PDN
+    connected("U3.11", "R13.1")
+    for index, pin in enumerate((1, 9, 10, 32)):
+        connected(f"U3.{pin}", f"Q{index + 2}.1")
+    for bit, pin in enumerate((7, 6, 4, 3)):
+        connected(f"U3.{bit + 12}", f"U5.{pin}")
+    for digit, pin in enumerate((9, 16, 1, 10, 15, 11, 14, 13, 8, 2)):
+        connected(f"U5.{pin}", *(f"N{n}.{digit}" for n in range(1, 5)))
+
+
+def check_exports(tmp):
+    export(tmp / "net.xml", "sch", "export", "netlist", "--format", "kicadxml")
+    netlist = ET.parse(tmp / "net.xml")
+    parts = netlist.findall("components/comp")
+    if len(parts) != 114:
+        raise ValueError(f"Expected 114 schematic components, got {len(parts)}")
+    check_wiring(netlist)
+    expected = {
+        p.get("ref"): p.findtext("footprint").split(":")[-1]
+        for p in parts
+        if p.findtext("fields/field[@name='Source']", "").startswith("JLCPCB")
+    }
+    export(tmp / "pos.csv", "pcb", "export", "pos", "--format", "csv",
+           "--units", "mm", "--side", "both")
+    with (tmp / "pos.csv").open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    if (len(rows) != len(expected) or any(r["Side"] != "top" for r in rows)
+            or {r["Ref"]: r["Package"] for r in rows} != expected):
+        raise ValueError("Placement list differs from the top-side JLCPCB parts")
+    export(tmp / "bom.csv", "sch", "export", "bom",
+           "--fields", "Source,QUANTITY,Value,Reference,Footprint,LCSC,MPN",
+           "--labels", "Source,Qty,Value,References,Footprint,LCSC,MPN",
+           "--group-by", "Source,Value,Footprint,LCSC,MPN", "--sort-field", "Source",
+           "--exclude-dnp")
+    if (tmp / "bom.csv").read_text(encoding="utf8") != (HERE / "bom-v4.csv").read_text(encoding="utf8"):
+        raise ValueError("bom-v4.csv needs updating")
+    print(f"Checked {len(parts)} schematic components and {len(rows)} top-side placements.")
+
+
+def main():
+    with tempfile.TemporaryDirectory() as directory:
+        tmp = Path(directory)
+        opts = ("--format", "json", "--severity-all")
+        export(tmp / "erc.json", "sch", "erc", *opts)
+        export(tmp / "drc.json", "pcb", "drc", "--refill-zones", "--schematic-parity", *opts)
+        erc = json.loads((tmp / "erc.json").read_text(encoding="utf8"))
+        drc = json.loads((tmp / "drc.json").read_text(encoding="utf8"))
+        issues = [v for sheet in erc["sheets"] for v in sheet["violations"]]
+        for key in ("violations", "unconnected_items", "schematic_parity"):
+            issues.extend(drc[key])
+        if issues:
+            raise SystemExit(json.dumps(issues, indent=2))
+        check_exports(tmp)
+
+
+if __name__ == "__main__":
+    main()

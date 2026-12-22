@@ -1,0 +1,101 @@
+(footprint "C_Supercap_Coin_H_D10.5mm_P10.00mm"
+  (version 20240108)
+  (generator "konnect")
+  (layer "F.Cu")
+  (descr "Coin supercap, horizontal (H) leads, D10.5 x 6.0 mm, 10.0 mm pitch, 0.8 mm leads (Panasonic EECS0HD224H SD series and clones)")
+  (attr through_hole)
+  (pad "1" thru_hole rect (at 0 0) (size 2 2) (drill 1.1) (layers "*.Cu" "*.Mask"))
+  (pad "2" thru_hole circle (at 10 0) (size 2 2) (drill 1.1) (layers "*.Cu" "*.Mask"))
+  (fp_poly
+    (pts
+      (xy -1.5 -5.75) (xy 11.5 -5.75) (xy 11.5 5.75) (xy -1.5 5.75)
+    )
+    (stroke
+      (width 0.05)
+      (type solid)
+    )
+    (fill no)
+    (layer "F.CrtYd")
+    (uuid "06100ebb-0fe2-4e6e-910f-ad6b9199e9eb")
+  )
+  (fp_arc
+    (start -0.126 -1.6)
+    (mid 5 -5.37)
+    (end 10.126 -1.6)
+    (stroke
+      (width 0.12)
+      (type solid)
+    )
+    (layer "F.SilkS")
+    (uuid "d2824ec5-003f-494b-b1b5-17c5330d7453")
+  )
+  (fp_arc
+    (start 10.126 1.6)
+    (mid 5 5.37)
+    (end -0.126 1.6)
+    (stroke
+      (width 0.12)
+      (type solid)
+    )
+    (layer "F.SilkS")
+    (uuid "38cd1dec-db79-4dc7-94a7-74389dc829f9")
+  )
+  (fp_line
+    (start -2.4 -2.4)
+    (end -1.4 -2.4)
+    (stroke
+      (width 0.12)
+      (type solid)
+    )
+    (layer "F.SilkS")
+    (uuid "7e5fe791-bf87-4b1b-8c24-9c5df09e24fe")
+  )
+  (fp_line
+    (start -1.9 -2.9)
+    (end -1.9 -1.9)
+    (stroke
+      (width 0.12)
+      (type solid)
+    )
+    (layer "F.SilkS")
+    (uuid "1fedd452-22f9-4755-8bd9-b7de4ea390c8")
+  )
+  (fp_circle
+    (center 5 0)
+    (end 10.25 0)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (fill no)
+    (layer "F.Fab")
+    (uuid "697106a6-8840-452d-96fb-e4eb4926a7d2")
+  )
+  (fp_line
+    (start 1.6 -2.2)
+    (end 2.6 -2.2)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (layer "F.Fab")
+    (uuid "da5ada5e-9a6c-4012-9d26-458a51f1a363")
+  )
+  (fp_line
+    (start 2.1 -2.7)
+    (end 2.1 -1.7)
+    (stroke
+      (width 0.1)
+      (type solid)
+    )
+    (layer "F.Fab")
+    (uuid "841a7cd2-86f5-465c-920e-5c19eb03b954")
+  )
+  (property "Reference" "REF**" (at 5.0000 -2.5000 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+  (property "Value" "C_Supercap_Coin_H_D10.5mm_P10.00mm" (at 5.0000 2.5000 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+  (model "${KIPRJMOD}/nixie_v4.3dshapes/C_Supercap_Coin_H_D10.5mm_P10.00mm.step"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz 0 0 0))
+  )
+)
