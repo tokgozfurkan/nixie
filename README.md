@@ -8,7 +8,7 @@ supply, four multiplexed tubes, an ATmega328P and a PCF8563. Five boards, two of
 ordered from JLCPCB on 22 December 2026. The design has not been tested on hardware yet.
 
 > **Don't flash the sketch in `firmware/nixieClock` to v4.1.** It was written for the v1 boards, and on
-> v4.1 it would switch on the 200 V supply.
+> v4.1 it would switch on the 200 V supply. Use [firmware/nixieClock-v4.1](firmware/nixieClock-v4.1/README.md).
 
 ## Repository layout
 
@@ -17,8 +17,9 @@ hardware/
   v4.1/           Current board: KiCad 10 project, BOM, checks, JLCPCB order files
   archive/        Earlier versions, kept for reference
 firmware/
-  nixieClock/     Clock firmware for the v1 boards (Arduino sketch)
-  experiments/    Test sketches
+  nixieClock-v4.1/  Clock firmware for v4.1, with first power-up steps and a simulator test
+  nixieClock/       Clock firmware for the v1 boards (Arduino sketch)
+  experiments/      Test sketches
 docs/
   FLASHING.md                    Programming the v1 signal board
   firmware-and-design-review.md  Review notes for the v1 firmware and the combined board
@@ -28,10 +29,11 @@ docs/
 
 ## Still to do
 
-- Firmware for v4.1, starting from its [connection table](hardware/v4.1/README.md#firmware-connections).
 - A case for v4.1. The [v3 case](hardware/archive/v3/case/README.md) has different windows, mounting
   holes and USB opening.
-- Bring-up and the [open hardware checks](hardware/v4.1/README.md#open-validation).
+- [First power-up](firmware/nixieClock-v4.1/README.md#first-power-up) and the
+  [open hardware checks](hardware/v4.1/README.md#open-validation). The v4.1 firmware has only run in a
+  simulator so far.
 
 ## Earlier versions
 

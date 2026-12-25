@@ -12,3 +12,7 @@ _autosave-*
 ~*.lck
 *.bak
 __pycache__/
+
+# Arduino: build output, and the listing that MiniCore writes into the sketch folder
+/build/
+*.lst

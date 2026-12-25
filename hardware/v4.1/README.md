@@ -1,10 +1,10 @@
 # Nixie clock v4.1
 
-[KiCad 10 project](nixie-v4.1.kicad_pro) · [PCB](nixie-v4.1.kicad_pcb) · [BOM](bom-v4.1.csv) · [Full-size tube fit sheet](tube-fit.pdf)
+[KiCad 10 project](nixie-v4.1.kicad_pro) · [PCB](nixie-v4.1.kicad_pcb) · [BOM](bom-v4.1.csv) · [Parts ordered](parts-ordered.md) · [Full-size tube fit sheet](tube-fit.pdf)
 
 **Ordered from JLCPCB on 22 December 2026: five boards, two assembled. Untested on hardware.** The two-layer PCB combines USB-C power and serial programming, an LT3757 flyback, four multiplexed IN-12A tubes, an ATmega328P, a PCF8563 with supercapacitor backup and the Canaduino V3 receiver from v1.
 
-**Keep the v1 sketch off this board.** It writes display data to PD4, which enables the flyback here. The matching multiplex firmware and the new case are still outstanding.
+**Keep the v1 sketch off this board.** It writes display data to PD4, which enables the flyback here. Use [firmware/nixieClock-v4.1](../../firmware/nixieClock-v4.1/README.md), which has only run in a simulator so far. A case for this board is still outstanding.
 
 | Tube side | Back |
 | --- | --- |
@@ -104,7 +104,7 @@ Fit the 19 hand parts in this order:
 5. **T1**, on the rear, after J1.
 6. **Y1 and the U5 socket**, from the top.
 7. **C21 and the J3 connection.** Check C21's polarity and its 10 mm pin spacing first.
-8. Test the 5 V supply, then the 200 V supply at TP1 with R51 open.
+8. Test the 5 V supply, then load the firmware and test the 200 V supply at TP1 with R51 open. Follow the [first power-up steps](../../firmware/nixieClock-v4.1/README.md#first-power-up).
 9. **R51**, then the tube sockets, K155ID1 and tubes.
 
 J3 takes the C385827 lead with one housing cut off, or the 1 × 4 header C42431808. Confirm the SMD lead span of J2 (C32713283) and the USB connector fit against the purchased parts. Part choices use the local parts catalogue. Check availability before ordering.
@@ -130,16 +130,13 @@ The December 2026 order used these three files from [jlcpcb/](jlcpcb/). Upload t
 
 ### Other parts
 
-Order for two boards, besides the factory order:
-
-| Supplier | Parts |
-| --- | --- |
-| LCSC | F1 C126818 × 10, J1 C32713014 × 2, J2 C32713283 × 10, J3 lead C385827 × 2, 1 × 4 header C42431808 × 20, U1 C84681 × 2 |
-| AliExpress | C21 EECS0HD224H × 5, DIP-16 sockets × 10 |
+[parts-ordered.md](parts-ordered.md) lists everything bought for two boards, where each part goes, and what comes from stock.
 
 Run `python hardware/v4.1/check.py` from the repo with KiCad 10 installed. It checks ERC, DRC on both the saved and the refilled copper, and schematic parity at all severities, 117 netlist components (including five test points), critical connections, BOM agreement and factory placements. Four board-only mounting holes bring the PCB to 121 footprints.
 
 ## Firmware connections
+
+The firmware for this board is in [firmware/nixieClock-v4.1](../../firmware/nixieClock-v4.1/README.md).
 
 | Function | ATmega328P connection |
 | --- | --- |
@@ -153,7 +150,7 @@ Run `python hardware/v4.1/check.py` from the repo with KiCad 10 installed. It ch
 
 **Canaduino V3 lead.** Connect J3 pins 1 through 4 to module pins 1 (filtered VCC), 6 (GND), 5 (/OUT) and 3 (PDN), respectively. Leave AON and OUT unused. PDN low enables reception. Verify the module silkscreen before fitting the lead.
 
-Both the BCD inputs and decoder outputs are permuted. For digits 0 through 9, the BCD codes are `3 0 8 7 1 6 5 4 2 9`. The corresponding low nibbles of PORTB are `A 0 4 B 8 3 9 1 2 C` in hex. Preserve the upper nibble. Blank all anodes between digits. Initialise with anodes off, HV disabled and BCD blank. Include a watchdog and fault shutdown in the new firmware.
+Both the BCD inputs and decoder outputs are permuted. For digits 0 through 9, the BCD codes are `3 0 8 7 1 6 5 4 2 9`. The corresponding low nibbles of PORTB are `A 0 4 B 8 3 9 1 2 C` in hex. Preserve the upper nibble. Any other firmware must blank all anodes between digits and start with anodes off, HV disabled and BCD blank.
 
 ## Open validation
 
